@@ -27,18 +27,32 @@ class TNCSearchApp extends Component {
   }
 
   do_on_connect(json_browser_id) {
-    fetch(
-      global.server_url +
-        "?" +
-        "title=Proximity_Search" +
-        "&op=first_request" +
-        "&browser_id=" +
-        json_browser_id,
-      {
-        method: "post",
-        headers: { "Content-Type": "text/html" },
-      }
-    );
+    const url = global.server_url +
+      "?" +
+      "title=Proximity_Search" +
+      "&op=first_request" +
+      "&browser_id=" +
+      json_browser_id;
+    
+    console.log("TNCSearchApp: Sending first_request to:", url);
+    
+    fetch(url, {
+      method: "post",
+      headers: { "Content-Type": "application/json" },
+    })
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error(`HTTP error! status: ${res.status}`);
+        }
+        return res.text(); // first_request doesn't return JSON
+      })
+      .then(() => {
+        console.log("TNCSearchApp: first_request successful");
+      })
+      .catch((err) => {
+        console.error("TNCSearchApp: Error in first_request:", err);
+        // Don't show error to user, just log it
+      });
   }
 
   onSubmit(e) {
@@ -71,26 +85,30 @@ class TNCSearchApp extends Component {
     });
     var tnc_app = this;
     var start_time_ms = new Date().getTime();
-    fetch(
-      global.server_url +
-        "?" +
-        "title=Proximity_Search" +
-        "&op=get_verses" +
-        "&browser_id=" +
-        this.state.browser_id,
-      {
-        method: "post",
-        headers: { "Content-Type": "text/html" },
-        body: JSON.stringify({
-          words: words,
-          max_distance: max_distance,
-          min_words: min_words,
-          stop_less_words: stop_less_words,
-          stop_more_distance: stop_more_distance,
-        }),
-      }
-    )
-      .then((res) => res.json())
+    const url = global.server_url +
+      "?" +
+      "title=Proximity_Search" +
+      "&op=get_verses" +
+      "&browser_id=" +
+      this.state.browser_id;
+    
+    fetch(url, {
+      method: "post",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        words: words,
+        max_distance: max_distance,
+        min_words: min_words,
+        stop_less_words: stop_less_words,
+        stop_more_distance: stop_more_distance,
+      }),
+    })
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error(`HTTP error! status: ${res.status}`);
+        }
+        return res.json();
+      })
       .then((res) => {
         if (res.error) {
           tnc_app.setState({ status_txt: "error", error: res.error });

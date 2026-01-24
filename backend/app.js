@@ -79,8 +79,31 @@ MongoClient.connect(
 const url = require("url");
 const express = require("express");
 const http_server = express();
-// Use environment variable PORT with safe default 3000 for non-privileged port
-http_server.set("port", process.env.PORT || 3000);
+// Use environment variable PORT with safe default 8089 for non-privileged port (matches frontend expectation)
+http_server.set("port", process.env.PORT || 8089);
+
+// CORS middleware - allow requests from frontend
+http_server.use((req, res, next) => {
+  // Allow requests from localhost:3001 (React dev server) and other origins
+  const origin = req.headers.origin;
+  if (origin && (origin.includes('localhost') || origin.includes('127.0.0.1'))) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+  } else {
+    res.setHeader('Access-Control-Allow-Origin', '*'); // In production, specify exact origins
+  }
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS, PATCH');
+  res.setHeader('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization, content-type');
+  res.setHeader('Access-Control-Allow-Credentials', 'true');
+  res.setHeader('Access-Control-Max-Age', '86400'); // 24 hours
+  
+  // Handle preflight requests
+  if (req.method === 'OPTIONS') {
+    res.status(200).end();
+    return;
+  }
+  next();
+});
+
 http_server.use(express.text({ type: "text/html" }));
 http_server.use(express.json());
 http_server.use(express.urlencoded({ extended: false }));
@@ -476,28 +499,60 @@ function handle_http_request(req, res) {
   var browser_id = req.query.browser_id;
 
   if (op == "comment_added") {
-    var comment_json = JSON.parse(req.body);
-    comment_json._id = uuidv1();
-    comment_json.time = new Date().toUTCString();
-    comment_json.user_ip = rAddr_to_ip(req.connection.remoteAddress);
-    // comment_json.browser_id = browser_id;
-    //
-    fb_dbo.collection("comments").updateOne(
-      { room_title: room_title },
-      {
-        $push: { comments_ar: comment_json },
-      },
-      function (err, result) {
-        broadcast(room_title, browser_id, {
-          op: op,
-          browser_id: browser_id,
-          comment: comment_json,
-        });
-        res.write(JSON.stringify(comment_json));
+    try {
+      // Handle both cases: req.body might be already parsed (object) or a string
+      var comment_json = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
+      console.log("Received comment_added request:", {
+        room_title: room_title,
+        browser_id: browser_id,
+        comment: comment_json
+      });
+      
+      if (!room_title) {
+        console.error("Error: room_title is undefined");
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.write(JSON.stringify({ error: 'Room title is required' }));
         res.end();
+        return;
       }
-    );
-    return;
+      
+      comment_json._id = uuidv1();
+      comment_json.time = new Date().toUTCString();
+      comment_json.user_ip = rAddr_to_ip(req.connection.remoteAddress);
+      // comment_json.browser_id = browser_id;
+      //
+      fb_dbo.collection("comments").updateOne(
+        { room_title: room_title },
+        {
+          $push: { comments_ar: comment_json },
+        },
+        function (err, result) {
+          if (err) {
+            console.error("Database error:", err);
+            res.writeHead(500, { 'Content-Type': 'application/json' });
+            res.write(JSON.stringify({ error: 'Database error: ' + err.message }));
+            res.end();
+            return;
+          }
+          
+          broadcast(room_title, browser_id, {
+            op: op,
+            browser_id: browser_id,
+            comment: comment_json,
+          });
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.write(JSON.stringify(comment_json));
+          res.end();
+        }
+      );
+      return;
+    } catch (err) {
+      console.error("Error processing comment_added:", err);
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.write(JSON.stringify({ error: 'Server error: ' + err.message }));
+      res.end();
+      return;
+    }
   } else if (op == "get_all_comments") {
     handle_first_http_request(req);
     broadcast(room_title, browser_id, {
@@ -566,7 +621,8 @@ function handle_http_request(req, res) {
     );
     return;
   } else if (op == "comment_updated") {
-    var updated_comment = JSON.parse(req.body);
+    // Handle both cases: req.body might be already parsed (object) or a string
+    var updated_comment = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
 
     fb_dbo.collection("comments").updateOne(
       { room_title: room_title, "comments_ar._id": updated_comment._id },
@@ -585,7 +641,9 @@ function handle_http_request(req, res) {
     );
     return;
   } else if (op == "get_verses") {
-    tnc.handle_get_verses(JSON.parse(req.body), res);
+    // Handle both cases: req.body might be already parsed (object) or a string
+    var verses_data = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
+    tnc.handle_get_verses(verses_data, res);
     return;
   } else if (op == "first_request") {
     handle_first_http_request(req);

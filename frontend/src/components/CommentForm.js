@@ -33,9 +33,10 @@ export default class CommentForm extends Component {
       JSON.stringify({
         op: op,
         entered_message: entered_message,
+        room_title: global.title,
       })
     );
-    console.log("ws.send op: " + op + " entered_message: " + entered_message);
+    console.log("ws.send op: " + op + " entered_message: " + entered_message + " room_title: " + global.title);
   }
 
   handle_message_field_changed = (event) => {
@@ -67,10 +68,11 @@ export default class CommentForm extends Component {
           JSON.stringify({
             op: op,
             entered_message: entered_message,
+            room_title: global.title,
           })
         );
         console.log(
-          "ws.send op: " + op + " entered_message: " + entered_message
+          "ws.send op: " + op + " entered_message: " + entered_message + " room_title: " + global.title
         );
         //
       }
@@ -118,21 +120,59 @@ export default class CommentForm extends Component {
       message: this.props.primary_app.state.my_comment_message,
       ref: undefined,
     };
-    fetch(
-      global.server_url +
-        "?" +
-        window.location.title_arg +
-        "op=comment_added" +
-        "&browser_id=" +
-        this.props.browser_id,
-      {
-        method: "post",
-        headers: { "Content-Type": "text/html" },
-        body: JSON.stringify(my_comment),
+    
+    // Ensure title is included - construct from window.location.search if title_arg is missing
+    let title_param = window.location.title_arg;
+    if (!title_param && window.location.search) {
+      // Extract title from query string directly
+      const searchParams = new URLSearchParams(window.location.search);
+      const title = searchParams.get('title');
+      if (title) {
+        title_param = `title=${encodeURIComponent(title)}&`;
       }
-    )
-      .then((res) => res.json())
+    }
+    // Fallback to global.title if still no title
+    if (!title_param && global.title && global.title !== "Root") {
+      title_param = `title=${encodeURIComponent(global.title)}&`;
+    }
+    
+    const url = global.server_url +
+      "?" +
+      (title_param || '') +
+      "op=comment_added" +
+      "&browser_id=" +
+      this.props.browser_id;
+    
+    console.log("Submitting comment to URL:", url);
+    console.log("Comment data:", my_comment);
+    console.log("window.location.search:", window.location.search);
+    console.log("window.location.title_arg:", window.location.title_arg);
+    console.log("global.title:", global.title);
+    console.log("title_param:", title_param);
+    
+    fetch(url, {
+      method: "post",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(my_comment),
+    })
+      .then(async (res) => {
+        console.log("Response status:", res.status);
+        console.log("Response headers:", res.headers);
+        const text = await res.text();
+        console.log("Response body:", text);
+        
+        if (!res.ok) {
+          throw new Error(`HTTP error! status: ${res.status}, body: ${text}`);
+        }
+        
+        try {
+          return JSON.parse(text);
+        } catch (e) {
+          throw new Error(`Failed to parse JSON response: ${text}`);
+        }
+      })
       .then((res) => {
+        console.log("Parsed response:", res);
         if (res.error) {
           this.setState({ loading: false, error: res.error });
         } else {
@@ -149,15 +189,19 @@ export default class CommentForm extends Component {
           });
           this.do_my_comment_ceased_message(this, this.props.primary_app);
           //
-          my_comment.ref.current.scrollIntoView({
-            block: "end",
-            behavior: "smooth",
-          });
+          if (my_comment.ref && my_comment.ref.current) {
+            my_comment.ref.current.scrollIntoView({
+              block: "end",
+              behavior: "smooth",
+            });
+          }
         }
       })
       .catch((err) => {
+        console.error("Error submitting comment:", err);
+        console.error("Error stack:", err.stack);
         this.setState({
-          error: "Something went wrong while submitting form.",
+          error: "Something went wrong while submitting form: " + err.message,
           loading: false,
         });
       });

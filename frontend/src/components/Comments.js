@@ -225,6 +225,7 @@ class Comments extends Component {
                 JSON.stringify({
                   op: "client_changed_name",
                   name: my_name,
+                  room_title: global.title,
                 })
               ),
             2000
