@@ -3,9 +3,9 @@ import styled, { css } from "styled-components";
 import React, { Component } from "react";
 import { Button } from "reactstrap";
 import EdiText from "react-editext";
-const reactStringReplace = require("react-string-replace");
-const dateFormat = require("dateformat");
-var parse = require("html-react-parser");
+import reactStringReplace from "react-string-replace";
+import dateFormat from "dateformat";
+import parse from "html-react-parser";
 
 const StyledEdiText = styled(EdiText)`
   button,
