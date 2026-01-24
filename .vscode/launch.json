@@ -2,54 +2,60 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "type": "pwa-chrome",
-      "request": "launch",
-      "name": "Debug React (Frontend Dev Server)",
-      "url": "http://localhost:3001",
-      "webRoot": "${workspaceFolder}/frontend",
-
-      "sourceMaps": true,
-
-      "sourceMapPathOverrides": {
-        "components/*": "${workspaceFolder}/frontend/src/components/*",
-        "webpack:///components/*": "${workspaceFolder}/frontend/src/components/*",
-        "webpack://./components/*": "${workspaceFolder}/frontend/src/components/*",
-        "../components/*": "${workspaceFolder}/frontend/src/components/*"
-      }
-    },
-    {
-      "type": "pwa-chrome",
-      "request": "launch",
-      "name": "Debug React (Backend Served)",
-      "url": "http://localhost:8089",
-      "webRoot": "${workspaceFolder}/frontend",
-
-      "sourceMaps": true,
-
-      "sourceMapPathOverrides": {
-        "components/*": "${workspaceFolder}/frontend/src/components/*",
-        "webpack:///components/*": "${workspaceFolder}/frontend/src/components/*",
-        "webpack://./components/*": "${workspaceFolder}/frontend/src/components/*",
-        "../components/*": "${workspaceFolder}/frontend/src/components/*"
-      }
-    },
-    {
+      "name": "Debug Backend",
       "type": "node",
       "request": "launch",
-      "name": "Debug Node",
+      "runtimeExecutable": "node",
+      "cwd": "${workspaceFolder}/backend",
+      "env": {
+        "NODE_ENV": "development"
+      },
+      "envFile": "${workspaceFolder}/.env",
       "program": "${workspaceFolder}/backend/app.js",
-      "cwd": "${workspaceFolder}",
-      "skipFiles": ["<node_internals>/**"]
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen",
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
+      "sourceMaps": true,
+      "outputCapture": "std"
+    },
+    {
+      "name": "Debug Frontend",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:3000",
+      "webRoot": "${workspaceFolder}/frontend/src",
+      "sourceMaps": true,
+      "sourceMapPathOverrides": {
+        "webpack:///src/*": "${webRoot}/*",
+        "webpack:///./*": "${webRoot}/*",
+        "webpack:///./~/*": "${webRoot}/node_modules/*"
+      }
+    },
+    {
+      "name": "Debug Frontend (Attach)",
+      "type": "chrome",
+      "request": "attach",
+      "port": 9222,
+      "url": "http://localhost:3000",
+      "webRoot": "${workspaceFolder}/frontend/src",
+      "sourceMaps": true,
+      "sourceMapPathOverrides": {
+        "webpack:///src/*": "${webRoot}/*",
+        "webpack:///./*": "${webRoot}/*",
+        "webpack:///./~/*": "${webRoot}/node_modules/*"
+      }
     }
   ],
   "compounds": [
     {
-      "name": "Debug Frontend Dev + Backend",
-      "configurations": ["Debug React (Frontend Dev Server)", "Debug Node"]
-    },
-    {
-      "name": "Debug Backend Served Frontend + Backend",
-      "configurations": ["Debug React (Backend Served)", "Debug Node"]
+      "name": "Debug Both",
+      "configurations": [
+        "Debug Backend",
+        "Debug Frontend"
+      ],
+      "stopAll": true
     }
   ]
 }

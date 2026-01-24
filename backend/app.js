@@ -389,7 +389,40 @@ http_server.get("*", function (req, res, next) {
   if (rel_url == "/handle_comments/") {
     handle_http_request(req, res);
   } else if (/^\/(tnc|comments|monitor)[\/]?$/i.test(rel_url)) {
-    const filePath = path.join(__dirname, "..", "frontend", "src", "comments", "index.html"); // where the <div id="root"> is.
+    // Prefer built HTML if build directory exists, otherwise use src
+    const buildHtmlPath = path.join(__dirname, "..", "frontend", "build", "comments", "index.html");
+    const srcHtmlPath = path.join(__dirname, "..", "frontend", "src", "comments", "index.html");
+    const buildDir = path.join(__dirname, "..", "frontend", "build");
+    
+    // Check if we're trying to use a built HTML but build doesn't exist
+    if (fs.existsSync(srcHtmlPath) && !fs.existsSync(buildDir)) {
+      // In development without build, suggest using React dev server
+      const devMessage = `
+        <!DOCTYPE html>
+        <html>
+        <head><title>Development Mode - React Dev Server Required</title></head>
+        <body style="font-family: Arial; padding: 40px; max-width: 800px; margin: 0 auto;">
+          <h1>Development Mode</h1>
+          <p>The frontend needs to be built or run via the React development server.</p>
+          <h2>Option 1: Run React Dev Server (Recommended for Development)</h2>
+          <p>In a separate terminal, run:</p>
+          <pre style="background: #f5f5f5; padding: 15px; border-radius: 5px;">cd frontend
+npm start</pre>
+          <p>Then access the app at: <a href="http://localhost:3000/comments?title=${req.query.title || 'public_room'}&from=homepage">http://localhost:3000/comments?title=${req.query.title || 'public_room'}&from=homepage</a></p>
+          <h2>Option 2: Build Frontend for Production</h2>
+          <p>Run:</p>
+          <pre style="background: #f5f5f5; padding: 15px; border-radius: 5px;">cd frontend
+npm run build</pre>
+          <p><strong>Note:</strong> The build may fail due to outdated dependencies. Consider updating react-scripts.</p>
+        </body>
+        </html>
+      `;
+      res.send(devMessage);
+      res.end();
+      return;
+    }
+    
+    const filePath = fs.existsSync(buildHtmlPath) ? buildHtmlPath : srcHtmlPath;
     var html = fs.readFileSync(filePath, "utf8");
 
     var html = replace_html(
@@ -459,12 +492,22 @@ http_server.get("*", function (req, res, next) {
   }
 });
 
-// Static file serving - serve frontend build in production, src in development
-const frontendStaticDir = process.env.NODE_ENV === "production"
-  ? path.join(__dirname, "..", "frontend", "build")
-  : path.join(__dirname, "..", "frontend", "src");
+// Static file serving - prefer build directory if it exists, otherwise use src
+const buildDir = path.join(__dirname, "..", "frontend", "build");
+const srcDir = path.join(__dirname, "..", "frontend", "src");
+const frontendStaticDir = (process.env.NODE_ENV === "production" || fs.existsSync(buildDir))
+  ? buildDir
+  : srcDir;
+
+// Serve static files from the determined directory
 http_server.use(express.static(frontendStaticDir));
 console.log(`Frontend static files served from: ${frontendStaticDir}`);
+
+// If build directory exists, also serve static assets from it (for /static/js/, /static/css/, etc.)
+if (fs.existsSync(buildDir)) {
+  http_server.use("/static", express.static(path.join(buildDir, "static")));
+  console.log(`Build static assets served from: ${path.join(buildDir, "static")}`);
+}
 
 // Media directory configurable via MEDIA_DIR environment variable
 // Defaults to ../MM (project root) if not specified, allowing future relocation to external storage
