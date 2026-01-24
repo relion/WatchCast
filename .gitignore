@@ -24,6 +24,12 @@ yarn-error.log*
 .env
 
 /frontend/node_modules
+/frontend/src/static/
+/frontend/build
+
 /backend/node_modules
+/frontend/src/pages/ZONE-TRAC-rotating-baseball/static/
+
+
 /src/pages/ZONE-TRAC-rotating-baseball/static/
 /src/static/

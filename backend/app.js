@@ -195,18 +195,45 @@ wss.on("connection", function connection(ws, req) {
       sender_name = p.name;
     }
     console.log(
-      `got msg from browser_id: ${ws.browser_id} room: \`${ws.room_title}\` op: \`${json.op}\` name: \`${sender_name}\``
+      `got msg from browser_id: ${ws.browser_id} room: \`${ws.room_title}\` op: \`${json.op}\` name: \`${sender_name}\` json.room_title: \`${json.room_title || 'undefined'}\``
     );
     //
     switch (json.op) {
       case "client_changed_name":
         all_participants[browser_id].name = json.name;
-        broadcast(ws.room_title, ws.browser_id, {
-          op: json.op,
-          browser_id: ws.browser_id,
-          name: json.name,
-          ip: all_participants[browser_id].ip,
-        });
+        // Get room_title: first from ws.room_title, then from message, then search
+        var room_title = ws.room_title;
+        if (!room_title && json.room_title) {
+          room_title = json.room_title;
+          ws.room_title = room_title;
+          // Initialize the room if it doesn't exist
+          if (browsers_ids_by_title[room_title] == undefined) {
+            browsers_ids_by_title[room_title] = {};
+          }
+          browsers_ids_by_title[room_title][browser_id] = null;
+        }
+        // If still undefined, try to find it from browsers_ids_by_title
+        if (!room_title) {
+          for (var rt in browsers_ids_by_title) {
+            if (browsers_ids_by_title[rt][browser_id] !== undefined) {
+              room_title = rt;
+              ws.room_title = rt;
+              break;
+            }
+          }
+        }
+        // If still undefined, we can't broadcast - log warning with more details
+        if (!room_title) {
+          console.warn(`Warning: Cannot broadcast client_changed_name - room_title is undefined for browser_id: ${browser_id}, json.room_title: ${json.room_title}, ws.room_title: ${ws.room_title}`);
+          // Don't break - still update the name in all_participants
+        } else {
+          broadcast(room_title, ws.browser_id, {
+            op: json.op,
+            browser_id: ws.browser_id,
+            name: json.name,
+            ip: all_participants[browser_id].ip,
+          });
+        }
         break;
       case "client_message_entered_changed":
       case "client_message_entered_ceased":

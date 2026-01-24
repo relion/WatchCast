@@ -175,7 +175,14 @@ class Comments extends Component {
   }
 
   ws_send_user_changed_name(name) {
-    this.ws.send(JSON.stringify({ op: "client_changed_name", name: name }));
+    // Include room_title in the message so backend knows which room
+    var room_title = global.title || "Root";
+    console.log("ws_send_user_changed_name - name:", name, "room_title:", room_title);
+    this.ws.send(JSON.stringify({ 
+      op: "client_changed_name", 
+      name: name,
+      room_title: room_title
+    }));
     //alert("name changed to: " + name);
   }
 

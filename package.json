@@ -4,7 +4,7 @@
   "private": true,
   "description": "React Comments Application - Full Stack",
   "scripts": {
-    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "install:all": "npm install && cd backend && npm install --legacy-peer-deps && cd ../frontend && npm install",
     "build": "cd frontend && npm run build",
     "start:backend": "cd backend && npm start",
     "start:frontend": "cd frontend && npm start",
