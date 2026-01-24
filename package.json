@@ -35,6 +35,10 @@
   },
   "scripts": {
     "start": "react-scripts start",
+    "server": "node app.js",
+    "server:pm2": "pm2 start ecosystem.config.js",
+    "server:pm2:stop": "pm2 stop react-comments-server",
+    "server:pm2:restart": "pm2 restart react-comments-server",
     "build": "react-scripts build",
     "test": "react-scripts test --env=jsdom",
     "eject": "react-scripts eject"

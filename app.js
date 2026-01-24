@@ -44,15 +44,17 @@ function sendmail(from, to, subject, text) {
   );
 }
 
-if (!process.execPath.startsWith("C:\\")) {
+// Email notification on server start (optional, controlled by environment)
+if (process.env.SEND_STARTUP_EMAIL === "true") {
   dns.lookup(os.hostname(), function (err, local_host_ip, fam) {
-    // console.log(`WatchCast Server has Started on ${local_host_ip} ...`);
-    sendmail(
-      "WatchCast Sever <watchcast.project@gmail.com>",
-      "Aryeh Tuchfeld <watchcast.project@gmail.com>",
-      "WatchCast Server has Started",
-      "Server at IP: " + local_host_ip + " hostname: " + os.hostname()
-    );
+    if (!err) {
+      sendmail(
+        "WatchCast Sever <faithbit@gmail.com>",
+        "Aryeh Tuchfeld <faithbit@gmail.com>",
+        "WatchCast Server has Started",
+        "Server at IP: " + local_host_ip + " hostname: " + os.hostname()
+      );
+    }
   });
 }
 
@@ -76,10 +78,8 @@ MongoClient.connect(
 const url = require("url");
 const express = require("express");
 const http_server = express();
-http_server.set(
-  "port",
-  process.execPath.startsWith("C:\\") ? 8088 : process.env.PORT || 80
-);
+// Use environment variable PORT with safe default 3000 for non-privileged port
+http_server.set("port", process.env.PORT || 3000);
 http_server.use(express.text({ type: "text/html" }));
 http_server.use(express.json());
 http_server.use(express.urlencoded({ extended: false }));
@@ -101,7 +101,8 @@ const uuidv1 = require("uuid/v1");
 
 const WebSocket = require("ws");
 
-const ws_port = 3030;
+// WebSocket port configurable via environment variable
+const ws_port = process.env.WS_PORT || 3030;
 const wss = new WebSocket.Server({ port: ws_port, pingTimeout: 60000 });
 console.log("WebSocket Server is listening on port: " + ws_port);
 
@@ -232,25 +233,16 @@ wss.on("connection", function connection(ws, req) {
   });
 });
 
-var scheme = require("http"); // later: https
+const http = require("http");
 const { default: Avatar } = require("react-avatar");
 const { Console } = require("console");
 
-// for https, use listen to port: 443
-// var privateKey = fs.readFileSync('privatekey.pem').toString();
-// var certificate = fs.readFileSync('certificate.pem').toString();
-
-scheme
-  .createServer(
-    {
-      key: "",
-      cert: "",
-    },
-    http_server
-  )
+// HTTP server only - HTTPS will be terminated by Nginx reverse proxy
+http
+  .createServer(http_server)
   .listen(http_server.get("port"), () => {
     console.log(
-      `Http Server is running at: http://localhost:${http_server.get("port")}/`
+      `HTTP Server is running at: http://localhost:${http_server.get("port")}/`
     );
   });
 
@@ -401,10 +393,16 @@ http_server.get("*", function (req, res, next) {
   }
 });
 
-//http_server.use(express.static("/MM/"), express.static("MM"));
+// Static file serving
 http_server.use(express.static("/"), express.static("src"));
 // todo: should be: http_server.use(express.static("/"), express.static("public"));
-http_server.use("/MM", express.static(path.join(__dirname, "MM")));
+
+// Media directory configurable via MEDIA_DIR environment variable
+// Defaults to ./MM if not specified, allowing future relocation to external storage
+const media_dir = process.env.MEDIA_DIR || path.join(__dirname, "MM");
+http_server.use("/MM", express.static(media_dir));
+console.log(`Media directory configured at: ${media_dir}`);
+
 http_server.use(
   "/.well-known",
   express.static(path.join(__dirname, ".well-known"))
