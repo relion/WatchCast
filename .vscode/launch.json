@@ -4,17 +4,33 @@
     {
       "type": "pwa-chrome",
       "request": "launch",
-      "name": "Debug React (served by Node 8088)",
-      "url": "http://localhost:8088",
-      "webRoot": "${workspaceFolder}",
+      "name": "Debug React (Frontend Dev Server)",
+      "url": "http://localhost:3001",
+      "webRoot": "${workspaceFolder}/frontend",
 
       "sourceMaps": true,
 
       "sourceMapPathOverrides": {
-        "components/*": "${workspaceFolder}/src/components/*",
-        "webpack:///components/*": "${workspaceFolder}/src/components/*",
-        "webpack://./components/*": "${workspaceFolder}/src/components/*",
-        "../components/*": "${workspaceFolder}/src/components/*"
+        "components/*": "${workspaceFolder}/frontend/src/components/*",
+        "webpack:///components/*": "${workspaceFolder}/frontend/src/components/*",
+        "webpack://./components/*": "${workspaceFolder}/frontend/src/components/*",
+        "../components/*": "${workspaceFolder}/frontend/src/components/*"
+      }
+    },
+    {
+      "type": "pwa-chrome",
+      "request": "launch",
+      "name": "Debug React (Backend Served)",
+      "url": "http://localhost:8089",
+      "webRoot": "${workspaceFolder}/frontend",
+
+      "sourceMaps": true,
+
+      "sourceMapPathOverrides": {
+        "components/*": "${workspaceFolder}/frontend/src/components/*",
+        "webpack:///components/*": "${workspaceFolder}/frontend/src/components/*",
+        "webpack://./components/*": "${workspaceFolder}/frontend/src/components/*",
+        "../components/*": "${workspaceFolder}/frontend/src/components/*"
       }
     },
     {
@@ -28,8 +44,12 @@
   ],
   "compounds": [
     {
-      "name": "Debug Client + Server",
-      "configurations": ["Debug React (served by Node 8088)", "Debug Node"]
+      "name": "Debug Frontend Dev + Backend",
+      "configurations": ["Debug React (Frontend Dev Server)", "Debug Node"]
+    },
+    {
+      "name": "Debug Backend Served Frontend + Backend",
+      "configurations": ["Debug React (Backend Served)", "Debug Node"]
     }
   ]
 }

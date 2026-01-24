@@ -4,9 +4,19 @@ global.time_sec_jump = 10;
 global.formatted_since_just_added = "just added";
 
 global.host = window.location.hostname; // "testcomments5-env.vip8dhubmp.us-west-2.elasticbeanstalk.com";
-var port = ":" + (global.host == "localhost" ? process.env.HTTP_PORT : 80);
+// In development: frontend runs on 3001, backend on 8089 (different ports)
+// In production: backend serves frontend, so same port
+// Use REACT_APP_API_PORT env var if set, otherwise:
+// - localhost: use 8089 (backend port)
+// - production: use same port as frontend (window.location.port or 80)
+var apiPort = process.env.REACT_APP_API_PORT 
+  ? process.env.REACT_APP_API_PORT 
+  : (global.host == "localhost" || global.host == "127.0.0.1" 
+      ? "8089" 
+      : (window.location.port || "80"));
+var port = ":" + apiPort;
 global.server_url = "http://" + global.host + port + "/handle_comments/"; // "http://www.thevcard.net/cms/cms_json.aspx";
-global.ws_port = 3030;
+global.ws_port = process.env.REACT_APP_WS_PORT || 3030;
 
 function handle_win_title() {
   var title_arg = window.location.search;
