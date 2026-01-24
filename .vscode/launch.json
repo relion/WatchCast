@@ -21,7 +21,8 @@
       "type": "node",
       "request": "launch",
       "name": "Debug Node",
-      "program": "${workspaceFolder}/app.js",
+      "program": "${workspaceFolder}/backend/app.js",
+      "cwd": "${workspaceFolder}",
       "skipFiles": ["<node_internals>/**"]
     }
   ],

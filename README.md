@@ -7,11 +7,16 @@ Also, the pre-typed text is (optionally) previewed in real-time in all other par
 ### Installation
 
 1.  Clone this repo and cd into it.
-2.  Run `node app.js`
-3.  Run `npm start`
-4.  Use the link with a title: http://localhost/comments/?title=test_room
-5.  or possibly for a pre set user: http://localhost/comments/?title=test_room&name=jonny
-6.  also browse : http://localhost/monitor
+2.  Install dependencies: `npm run install:all`
+3.  Configure environment: Copy `.env.example` to `.env` and set your values
+4.  Run backend: `npm run start:backend` (or `cd backend && npm start`)
+5.  Run frontend (development): `npm run start:frontend` (or `cd frontend && npm start`)
+6.  Or run both: `npm run start:dev`
+7.  Use the link with a title: http://localhost:8089/comments/?title=test_room
+8.  or possibly for a pre set user: http://localhost:8089/comments/?title=test_room&name=jonny
+9.  also browse : http://localhost:8089/monitor
+
+**Note:** The project has been restructured with `backend/` and `frontend/` folders. See `README-STRUCTURE.md` for details.
 
 ## App snapshots
 

@@ -249,8 +249,6 @@ wss.on("connection", function connection(ws, req) {
 });
 
 const http = require("http");
-const { default: Avatar } = require("react-avatar");
-const { Console } = require("console");
 
 // HTTP server only - HTTPS will be terminated by Nginx reverse proxy
 http
@@ -348,7 +346,7 @@ http_server.get("*", function (req, res, next) {
       req,
       html,
       (/^\/comments/i.test(rel_url)
-        ? req.query.title.replace(/_/g, " ")
+        ? (req.query.title ? req.query.title.replace(/_/g, " ") : "Comments")
         : /^\/monitor/i.test(rel_url)
         ? "Monitor"
         : /^\/tnc/i.test(rel_url)
