@@ -135,6 +135,13 @@ http_server.use(
   })
 );
 
+// Frontend directory configuration
+const buildDir = path.join(__dirname, "..", "frontend", "build");
+const srcDir = path.join(__dirname, "..", "frontend", "src");
+const frontendStaticDir = (process.env.NODE_ENV === "production" || fs.existsSync(buildDir))
+  ? buildDir
+  : srcDir;
+
 const uuidv1 = require("uuid/v1");
 
 const WebSocket = require("ws");
@@ -372,12 +379,9 @@ http_server.get("*", function (req, res, next) {
     return;
   }
 
-  // Check if file exists in frontend directory (development: src, production: build)
-  const frontendDir = process.env.NODE_ENV === "production" 
-    ? path.join(__dirname, "..", "frontend", "build")
-    : path.join(__dirname, "..", "frontend", "src");
+  // Check if file exists in frontend directory
   var url_file_path = path.join(
-    frontendDir,
+    frontendStaticDir,
     rel_url.replace(/\/$/, "").replace(/\//g, path.sep)
   );
   var is_file = false;
@@ -390,9 +394,8 @@ http_server.get("*", function (req, res, next) {
     handle_http_request(req, res);
   } else if (/^\/(tnc|comments|monitor)[\/]?$/i.test(rel_url)) {
     // Prefer built HTML if build directory exists, otherwise use src
-    const buildHtmlPath = path.join(__dirname, "..", "frontend", "build", "comments", "index.html");
-    const srcHtmlPath = path.join(__dirname, "..", "frontend", "src", "comments", "index.html");
-    const buildDir = path.join(__dirname, "..", "frontend", "build");
+    const buildHtmlPath = path.join(buildDir, "comments", "index.html");
+    const srcHtmlPath = path.join(srcDir, "comments", "index.html");
     
     // Check if we're trying to use a built HTML but build doesn't exist
     if (fs.existsSync(srcHtmlPath) && !fs.existsSync(buildDir)) {
@@ -491,13 +494,6 @@ npm run build</pre>
     next();
   }
 });
-
-// Static file serving - prefer build directory if it exists, otherwise use src
-const buildDir = path.join(__dirname, "..", "frontend", "build");
-const srcDir = path.join(__dirname, "..", "frontend", "src");
-const frontendStaticDir = (process.env.NODE_ENV === "production" || fs.existsSync(buildDir))
-  ? buildDir
-  : srcDir;
 
 // Serve static files from the determined directory
 http_server.use(express.static(frontendStaticDir));
