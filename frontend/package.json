@@ -5,6 +5,7 @@
   "description": "Frontend React application for Comments system",
   "dependencies": {
     "bootstrap": "^4.4.1",
+    "dateformat": "^4.6.3",
     "html-react-parser": "^1.1.1",
     "prop-types": "^15.7.2",
     "query-string": "^6.12.1",
