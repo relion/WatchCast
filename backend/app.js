@@ -1,4 +1,5 @@
-require("dotenv").config();
+// Load environment variables from project root .env file
+require("dotenv").config({ path: require("path").join(__dirname, "..", ".env") });
 var os = require("os");
 console.log(`WatchCast Server has Started on ${os.hostname()} ...`);
 const fs = require("fs");
@@ -166,7 +167,7 @@ wss.on("connection", function connection(ws, req) {
   if (app_name == "/Monitor/") {
     ws_by_id[browser_id].room_title = app_name;
     browsers_ids_by_title[app_name][browser_id] = ws;
-    var fname = process.cwd() + "/src/aryeh_ip.txt";
+    var fname = path.join(__dirname, "..", "frontend", "src", "aryeh_ip.txt");
     //console.log("Writing to: " + fname);
     fs.writeFileSync(fname, app_ip);
   }
@@ -309,11 +310,14 @@ http_server.get("*", function (req, res, next) {
     return;
   }
 
-  var url_file_path =
-    process.cwd() +
-    path.sep +
-    "src" +
-    rel_url.replace(/\/$/, "").replace(/\//g, path.sep); // lilo: is it needed?..
+  // Check if file exists in frontend directory (development: src, production: build)
+  const frontendDir = process.env.NODE_ENV === "production" 
+    ? path.join(__dirname, "..", "frontend", "build")
+    : path.join(__dirname, "..", "frontend", "src");
+  var url_file_path = path.join(
+    frontendDir,
+    rel_url.replace(/\/$/, "").replace(/\//g, path.sep)
+  );
   var is_file = false;
   try {
     var stats = fs.lstatSync(url_file_path);
@@ -323,7 +327,7 @@ http_server.get("*", function (req, res, next) {
   if (rel_url == "/handle_comments/") {
     handle_http_request(req, res);
   } else if (/^\/(tnc|comments|monitor)[\/]?$/i.test(rel_url)) {
-    const filePath = process.cwd() + "/src/comments/index.html"; // where the <div id="root"> is.
+    const filePath = path.join(__dirname, "..", "frontend", "src", "comments", "index.html"); // where the <div id="root"> is.
     var html = fs.readFileSync(filePath, "utf8");
 
     var html = replace_html(
@@ -354,7 +358,7 @@ http_server.get("*", function (req, res, next) {
     var html;
     if (rel_url == "/") {
       var html = fs.readFileSync(
-        process.cwd() + "/src/pages/home-page.html",
+        path.join(__dirname, "..", "frontend", "src", "pages", "home-page.html"),
         "utf8"
       );
       html = replace_html(
@@ -369,7 +373,7 @@ http_server.get("*", function (req, res, next) {
       );
     } else {
       var html = fs.readFileSync(
-        process.cwd() + "/src/pages/default-page.html",
+        path.join(__dirname, "..", "frontend", "src", "pages", "default-page.html"),
         "utf8"
       );
       replace_html(req, html, "WatchCast Default page", "");
@@ -393,20 +397,24 @@ http_server.get("*", function (req, res, next) {
   }
 });
 
-// Static file serving
-http_server.use(express.static("/"), express.static("src"));
-// todo: should be: http_server.use(express.static("/"), express.static("public"));
+// Static file serving - serve frontend build in production, src in development
+const frontendStaticDir = process.env.NODE_ENV === "production"
+  ? path.join(__dirname, "..", "frontend", "build")
+  : path.join(__dirname, "..", "frontend", "src");
+http_server.use(express.static(frontendStaticDir));
+console.log(`Frontend static files served from: ${frontendStaticDir}`);
 
 // Media directory configurable via MEDIA_DIR environment variable
-// Defaults to ./MM if not specified, allowing future relocation to external storage
-const media_dir = process.env.MEDIA_DIR || path.join(__dirname, "MM");
+// Defaults to ../MM (project root) if not specified, allowing future relocation to external storage
+const media_dir = process.env.MEDIA_DIR || path.join(__dirname, "..", "MM");
 http_server.use("/MM", express.static(media_dir));
 console.log(`Media directory configured at: ${media_dir}`);
 
-http_server.use(
-  "/.well-known",
-  express.static(path.join(__dirname, ".well-known"))
-);
+// Well-known directory (for SSL verification, etc.)
+const wellKnownDir = path.join(__dirname, "..", ".well-known");
+if (fs.existsSync(wellKnownDir)) {
+  http_server.use("/.well-known", express.static(wellKnownDir));
+}
 
 http_server.get("/tnc_query", (req, res) => {
   // yishay

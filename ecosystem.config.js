@@ -16,7 +16,8 @@ module.exports = {
   apps: [
     {
       name: "react-comments-server",
-      script: "app.js",
+      script: "backend/app.js",
+      cwd: "./",
       instances: 1,
       exec_mode: "fork",
       env: {
@@ -26,6 +27,7 @@ module.exports = {
         // WebSocket port
         WS_PORT: 3030,
         // Media directory - can be overridden to point to external storage
+        // Defaults to ./MM (project root)
         MEDIA_DIR: "./MM",
         // Other environment variables should be set in .env file
         // or via system environment variables

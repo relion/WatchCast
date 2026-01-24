@@ -2,9 +2,19 @@ const fs = require("fs");
 const path = require("path");
 var MongoClient = require("mongodb").MongoClient;
 
-var mongo_url = `mongodb://${fs.readFileSync(
-  process.cwd() + path.sep + "mongo-auth.txt"
-)}localhost:27017/`;
+// MongoDB URL - prefer environment variable, fallback to file in project root
+var mongo_url;
+if (process.env.DB_MONGO_AUTH) {
+  mongo_url = `mongodb://${process.env.DB_MONGO_AUTH}localhost:27017/`;
+} else {
+  // Try to read from mongo-auth.txt in project root
+  const mongoAuthFile = path.join(__dirname, "..", "mongo-auth.txt");
+  if (fs.existsSync(mongoAuthFile)) {
+    mongo_url = `mongodb://${fs.readFileSync(mongoAuthFile, "utf8").trim()}localhost:27017/`;
+  } else {
+    mongo_url = "mongodb://localhost:27017/";
+  }
+}
 
 var fb_dbo;
 MongoClient.connect(
