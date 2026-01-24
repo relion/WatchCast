@@ -22,15 +22,8 @@ module.exports = {
       exec_mode: "fork",
       env: {
         NODE_ENV: "production",
-        // Port configuration - use non-privileged port
-        PORT: 3000,
-        // WebSocket port
-        WS_PORT: 3030,
-        // Media directory - can be overridden to point to external storage
-        // Defaults to ./MM (project root)
-        MEDIA_DIR: "./MM",
-        // Other environment variables should be set in .env file
-        // or via system environment variables
+        // Environment variables (PORT, WS_PORT, MEDIA_DIR, etc.) are loaded from .env file
+        // by dotenv in app.js. Do not hardcode them here to allow .env file to work.
       },
       // Logging configuration
       error_file: "./logs/pm2-error.log",

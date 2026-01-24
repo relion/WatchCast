@@ -50,7 +50,7 @@ if (process.env.SEND_STARTUP_EMAIL === "true") {
   dns.lookup(os.hostname(), function (err, local_host_ip, fam) {
     if (!err) {
       sendmail(
-        "WatchCast Sever <faithbit@gmail.com>",
+        "WatchCast Sever <watchcast.project@gmail.com>",
         "Aryeh Tuchfeld <faithbit@gmail.com>",
         "WatchCast Server has Started",
         "Server at IP: " + local_host_ip + " hostname: " + os.hostname()
@@ -84,9 +84,23 @@ http_server.set("port", process.env.PORT || 3000);
 http_server.use(express.text({ type: "text/html" }));
 http_server.use(express.json());
 http_server.use(express.urlencoded({ extended: false }));
+
+// Validate SESSION_SECRET - required for express-session
+const sessionSecret = process.env.SESSION_SECRET;
+if (!sessionSecret) {
+  console.error("ERROR: SESSION_SECRET environment variable is required!");
+  console.error("Please set SESSION_SECRET in your .env file or environment variables.");
+  console.error("Example: SESSION_SECRET=your-random-secret-key-here");
+  if (process.env.NODE_ENV === "production") {
+    process.exit(1);
+  } else {
+    console.warn("WARNING: Using default session secret for development. This is insecure for production!");
+  }
+}
+
 http_server.use(
   session({
-    secret: process.env.SESSION_SECRET,
+    secret: sessionSecret || "default-dev-secret-change-in-production",
     resave: false,
     saveUninitialized: true,
     store: MongoStore.create({
