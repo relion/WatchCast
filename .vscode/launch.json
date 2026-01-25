@@ -25,11 +25,35 @@
       "type": "chrome",
       "request": "launch",
       "url": "http://localhost:3000",
-      "webRoot": "${workspaceFolder}/frontend/src",
+      "webRoot": "${workspaceFolder}/frontend",
+      "sourceMaps": true,
+      "preLaunchTask": "Start Frontend Dev Server",
+      "timeout": 60000,
+      "serverReadyAction": {
+        "pattern": "(Compiled successfully|webpack compiled|Local:.*http://localhost:3000)",
+        "uriFormat": "http://localhost:3000",
+        "action": "openExternally"
+      },
+      "sourceMapPathOverrides": {
+        "webpack:///src/*": "${webRoot}/src/*",
+        "webpack:///./*": "${webRoot}/*",
+        "webpack:///./~/*": "${webRoot}/node_modules/*",
+        "webpack:///*": "*",
+        "webpack:///./~/*": "${webRoot}/node_modules/*"
+      }
+    },
+    {
+      "name": "Debug Frontend (Manual Start)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:3000",
+      "webRoot": "${workspaceFolder}/frontend",
       "sourceMaps": true,
       "sourceMapPathOverrides": {
-        "webpack:///src/*": "${webRoot}/*",
+        "webpack:///src/*": "${webRoot}/src/*",
         "webpack:///./*": "${webRoot}/*",
+        "webpack:///./~/*": "${webRoot}/node_modules/*",
+        "webpack:///*": "*",
         "webpack:///./~/*": "${webRoot}/node_modules/*"
       }
     },
@@ -39,11 +63,13 @@
       "request": "attach",
       "port": 9222,
       "url": "http://localhost:3000",
-      "webRoot": "${workspaceFolder}/frontend/src",
+      "webRoot": "${workspaceFolder}/frontend",
       "sourceMaps": true,
       "sourceMapPathOverrides": {
-        "webpack:///src/*": "${webRoot}/*",
+        "webpack:///src/*": "${webRoot}/src/*",
         "webpack:///./*": "${webRoot}/*",
+        "webpack:///./~/*": "${webRoot}/node_modules/*",
+        "webpack:///*": "*",
         "webpack:///./~/*": "${webRoot}/node_modules/*"
       }
     }

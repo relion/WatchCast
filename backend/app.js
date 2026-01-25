@@ -1,5 +1,12 @@
 // Load environment variables from project root .env file
-require("dotenv").config({ path: require("path").join(__dirname, "..", ".env") });
+const envPath = require("path").join(__dirname, "..", ".env");
+const envResult = require("dotenv").config({ path: envPath });
+if (envResult.error) {
+  console.warn(`⚠ Warning: Could not load .env file from ${envPath}:`, envResult.error.message);
+} else if (envResult.parsed) {
+  const loadedVars = Object.keys(envResult.parsed).length;
+  console.log(`✓ Loaded ${loadedVars} variable(s) from .env file`);
+}
 var os = require("os");
 console.log(`WatchCast Server has Started on ${os.hostname()} ...`);
 const fs = require("fs");
@@ -80,7 +87,13 @@ const url = require("url");
 const express = require("express");
 const http_server = express();
 // Use environment variable PORT with safe default 8089 for non-privileged port (matches frontend expectation)
-http_server.set("port", process.env.PORT || 8089);
+const port = process.env.PORT || 8089;
+if (process.env.PORT) {
+  console.log(`PORT from environment (.env file): ${process.env.PORT}`);
+} else {
+  console.log(`PORT not set in environment, using default: ${port}`);
+}
+http_server.set("port", port);
 
 // CORS middleware - allow requests from frontend
 http_server.use((req, res, next) => {
