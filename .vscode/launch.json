@@ -24,7 +24,7 @@
       "name": "Debug Frontend",
       "type": "chrome",
       "request": "launch",
-      "url": "http://localhost:4000/comments?title=public_room&from=homepage",
+      "url": "http://localhost:4000/comments?title=test_room",
       "webRoot": "${workspaceFolder}/frontend",
       "sourceMaps": true,
       "preLaunchTask": "Start Frontend Dev Server",
