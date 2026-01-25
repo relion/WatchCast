@@ -73,9 +73,13 @@ Edit `.env` with your configuration:
 - `MEDIA_DIR=./MM` - Media files directory (can be absolute path)
 - `DB_MONGO_AUTH=` - MongoDB authentication string
 - `DB_MONGO_LOCAL_PORT=27017` - MongoDB local port (default: 27017)
-- `SESSION_SECRET=` - Session secret key
+- `SESSION_SECRET=` - Session secret key (required in production)
 - `ADMIN_GMAIL=` - Admin Gmail for email notifications
 - `ADMIN_GMAIL_PWD=` - Admin Gmail password
+- `NODE_ENV=development` - (Optional) Environment mode: `development` or `production`
+  - For development: Usually left unset or set to `development`
+  - For production: Set to `production` (PM2 already sets this in `ecosystem.config.js`)
+  - Controls whether backend serves from `frontend/build` (production) or `frontend/src` (development)
 - Other variables as needed
 
 ### 3. Development
