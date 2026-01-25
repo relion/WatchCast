@@ -1,4 +1,12 @@
-import queryString from "query-string";
+// Simple query string parser using native URLSearchParams
+function parseQueryString(search) {
+  const params = new URLSearchParams(search);
+  const result = {};
+  for (const [key, value] of params.entries()) {
+    result[key] = value;
+  }
+  return result;
+}
 
 global.time_sec_jump = 10;
 global.formatted_since_just_added = "just added";
@@ -22,7 +30,7 @@ function handle_win_title() {
   var title_arg = window.location.search;
   if (title_arg !== "") title_arg = title_arg.substr(1) + "&";
   window.location.title_arg = title_arg;
-  global.title = queryString.parse(window.location.search).title;
+  global.title = parseQueryString(window.location.search).title;
   if (global.title === undefined || global.title === "") {
     global.title = "Root";
   }

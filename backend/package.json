@@ -17,6 +17,7 @@
     "mongodb": "^3.5.5",
     "nodemailer": "^6.4.17",
     "nodemailer-smtp-transport": "^2.7.4",
+    "query-string": "^4.3.4",
     "uuid": "^3.4.0",
     "ws": "^7.2.1"
   },

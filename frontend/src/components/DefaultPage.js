@@ -62,6 +62,22 @@ export default class DefaultPage extends React.Component {
                 Monitor active rooms and participants
               </div>
             </li>
+            <li style={{ marginBottom: "15px" }}>
+              <a 
+                href="/csm/Aryeh_FL_Songs.htm" 
+                style={{ 
+                  fontSize: "1.2em", 
+                  textDecoration: "none",
+                  color: "#007bff",
+                  fontWeight: "bold"
+                }}
+              >
+                🎵 My Songs Productions
+              </a>
+              <div style={{ fontSize: "0.9em", color: "#666", marginTop: "5px" }}>
+                FL Studio songs and Karaokes with presentation clips
+              </div>
+            </li>
           </ul>
         </div>
       </div>

@@ -5,11 +5,19 @@ import EnableAudio from "./EnableAudio.js";
 import "./CommentsApp.css";
 import "./global.js";
 //import Websocket from "react-websocket";
-import queryString from "query-string";
 import AutosizeInput from "react-input-autosize";
 import cookie from "react-cookies";
-
 import Comments from "./Comments";
+
+// Simple query string parser using native URLSearchParams
+function parseQueryString(search) {
+  const params = new URLSearchParams(search);
+  const result = {};
+  for (const [key, value] of params.entries()) {
+    result[key] = value;
+  }
+  return result;
+}
 
 class CommentsApp extends Component {
   constructor(props) {
@@ -68,7 +76,7 @@ class CommentsApp extends Component {
   componentDidMount() {
     var name = "";
     var name_coockie = cookie.load("my_name");
-    var name_query = queryString.parse(window.location.search).name;
+    var name_query = parseQueryString(window.location.search).name;
     if (name_coockie != undefined) {
       name = name_coockie;
     } else if (name == undefined) {

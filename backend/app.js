@@ -472,38 +472,55 @@ npm run build</pre>
     next();
     return;
   } else if (rel_url == "/" || !is_file) {
-    var html;
+    // For root path, serve React app (DefaultPage component)
+    // For other unknown paths, serve default page template
     if (rel_url == "/") {
-      var html = fs.readFileSync(
-        path.join(templatesDir, "pages", "home-page.html"),
-        "utf8"
-      );
-      html = replace_html(
-        req,
-        html,
-        "WatchCast",
-        "This site is meant to serve discussions..."
-      );
-      html = html.replace(
-        /\$DATE/g,
-        dateFormat(new Date().toUTCString(), "dd-mmm-yyyy")
-      );
+      // Serve React app - prefer build/index.html, then public/index.html
+      const buildIndexPath = path.join(buildDir, "index.html");
+      const publicIndexPath = path.join(__dirname, "..", "frontend", "public", "index.html");
+      
+      let html;
+      if (fs.existsSync(buildIndexPath)) {
+        html = fs.readFileSync(buildIndexPath, "utf8");
+      } else if (fs.existsSync(publicIndexPath)) {
+        html = fs.readFileSync(publicIndexPath, "utf8");
+      } else {
+        // Fallback to template if React app not available
+        html = fs.readFileSync(
+          path.join(templatesDir, "pages", "home-page.html"),
+          "utf8"
+        );
+        html = replace_html(
+          req,
+          html,
+          "WatchCast",
+          "This site is meant to serve discussions..."
+        );
+        html = html.replace(
+          /\$DATE/g,
+          dateFormat(new Date().toUTCString(), "dd-mmm-yyyy")
+        );
+      }
+      res.send(html);
+      res.end();
     } else {
+      // Unknown paths - serve default page template
       var html = fs.readFileSync(
         path.join(templatesDir, "pages", "default-page.html"),
         "utf8"
       );
-      replace_html(req, html, "WatchCast Default page", "");
+      html = replace_html(req, html, "WatchCast Default page", "");
+      res.send(html);
+      res.end();
     }
-    res.send(html);
-    res.end();
 
     var ip = rAddr_to_ip(req.connection.remoteAddress);
 
     dns.reverse(ip, (err, hostnames) => {
       var hostnames_str = "";
-      if (!err) {
-        hostnames_str = " hostname: " + hostnames;
+      if (!err && hostnames && hostnames.length > 0) {
+        // dns.reverse returns an array, take the first hostname
+        hostnames_str = " hostname: " + hostnames[0];
       }
       console.log(
         `default request. path: ${rel_url} from: ${ip}` + hostnames_str

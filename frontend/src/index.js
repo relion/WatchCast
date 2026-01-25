@@ -5,8 +5,8 @@ import CommentsApp from "./components/CommentsApp";
 import TNCSearchApp from "./components/TNCSearchApp";
 import MonitorApp from "./components/MonitorApp";
 import DefaultPage from "./components/DefaultPage";
+import HomePage from "./components/HomePage";
 //import registerServiceWorker from "./registerServiceWorker";
-import queryString from "query-string";
 
 var root_el = document.getElementById("root");
 if (/^\/tnc[\/]?$/i.test(window.location.pathname)) {
