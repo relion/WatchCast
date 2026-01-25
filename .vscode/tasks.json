@@ -18,7 +18,7 @@
         "background": {
           "activeOnStart": true,
           "beginsPattern": ".*",
-          "endsPattern": "(Compiled successfully|Compiled with warnings|Failed to compile|webpack compiled|Local:.*http://localhost:3000|On Your Network:)"
+          "endsPattern": "(Compiled successfully|Compiled with warnings|Failed to compile|webpack compiled|Local:.*http://localhost:4000|On Your Network:)"
         }
       },
       "presentation": {

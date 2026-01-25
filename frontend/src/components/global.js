@@ -4,15 +4,15 @@ global.time_sec_jump = 10;
 global.formatted_since_just_added = "just added";
 
 global.host = window.location.hostname; // "testcomments5-env.vip8dhubmp.us-west-2.elasticbeanstalk.com";
-// In development: frontend runs on 3000 (React dev server), backend on 3001 (from .env)
+// In development: frontend runs on 4000 (React dev server), backend on 8089 (default port)
 // In production: backend serves frontend, so same port
 // Use REACT_APP_API_PORT env var if set, otherwise:
-// - localhost: use 3001 (backend port from .env)
+// - localhost: use 8089 (backend default port)
 // - production: use same port as frontend (window.location.port or 80)
 var apiPort = process.env.REACT_APP_API_PORT 
   ? process.env.REACT_APP_API_PORT 
   : (global.host == "localhost" || global.host == "127.0.0.1" 
-      ? "3001" 
+      ? "8089" 
       : (window.location.port || "80"));
 var port = ":" + apiPort;
 global.server_url = "http://" + global.host + port + "/handle_comments/"; // "http://www.thevcard.net/cms/cms_json.aspx";
