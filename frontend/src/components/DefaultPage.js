@@ -16,7 +16,7 @@ export default class DefaultPage extends React.Component {
           <ul style={{ listStyleType: "none", padding: 0 }}>
             <li style={{ marginBottom: "15px" }}>
               <a 
-                href="/comments" 
+                href="/comments/?title=test_room" 
                 style={{ 
                   fontSize: "1.2em", 
                   textDecoration: "none",
