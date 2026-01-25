@@ -172,7 +172,7 @@ function add_videos(parent) {
         : v_json.GId.startsWith("/MM/")
         ? (location.hostname === "localhost" ||
           location.hostname === "127.0.0.1"
-            ? "http://localhost:8088"
+            ? "http://localhost:" + (window.location.port || "8089")
             : "http://watchcast.live") + v_json.GId
         : "https://drive.google.com/uc?export=download&id=" + v_json.GId
     );
@@ -701,7 +701,7 @@ function read_or_save_vid_json(do_read) {
   };
 
   var url = "cms_json.aspx?page_id=" + page_id;
-  var port = "80";
+  var port = window.location.port || "80";
   console.log("location.hostname: " + location.hostname);
   if (
     location.hostname === "localhost" ||
@@ -709,7 +709,7 @@ function read_or_save_vid_json(do_read) {
     // || window.location.href.indexOf("www.thevcard-local.net") > 0
   ) {
     // url = "http://www.thevcard.net/cms/" + url + "&caller=localhost";
-    port = "8088";
+    port = window.location.port || "8089";
   }
 
   url =

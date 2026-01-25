@@ -375,23 +375,10 @@ http_server.get("*", function (req, res, next) {
     console.log("Rejected: " + req.ip);
     return;
   }
-  var rel_url = req.params[0];
+  var rel_url = req.params[0] || req.url;
 
   // Skip static asset paths - let static middleware handle them
-  if (/^\/(static|audio|images|manifest\.json|favicon\.ico)/.test(rel_url)) {
-    next();
-    return;
-  }
-
-  if (/^\/MM\//.test(rel_url)) {
-    var ip = rAddr_to_ip(req.connection.remoteAddress);
-    dns.reverse(ip, (err, hostnames) => {
-      var hostnames_str = "";
-      if (!err && hostnames.length > 0) {
-        hostnames_str = " hostname: " + hostnames[0];
-      }
-      console.log(`get: ${rel_url} from: ${ip}` + hostnames_str);
-    });
+  if (/^\/(static|audio|images|manifest\.json|favicon\.ico|csm|DATA|frequency-test|MM)/.test(rel_url)) {
     next();
     return;
   }
@@ -546,17 +533,27 @@ if (fs.existsSync(frontendPublicDir)) {
   console.log(`Frontend public assets served from: ${frontendPublicDir}`);
 }
 
+// Media directory configurable via MEDIA_DIR environment variable
+// Defaults to ../MM (project root) if not specified, allowing future relocation to external storage
+// Use path.resolve() to ensure absolute path (required on Windows)
+// If MEDIA_DIR is set, resolve it relative to project root (one level up from backend/)
+// Go up one level from backend/ to project root, then into MM/
+const projectRoot = path.resolve(__dirname, "..");
+const media_dir = process.env.MEDIA_DIR 
+  ? path.resolve(projectRoot, process.env.MEDIA_DIR)
+  : path.resolve(path.normalize(path.join(__dirname, "..", "MM")));
+if (fs.existsSync(media_dir)) {
+  http_server.use("/MM", express.static(media_dir));
+  console.log(`Media directory configured at: ${media_dir}`);
+} else {
+  console.error(`Media directory not found at: ${media_dir}`);
+}
+
 // If build directory exists, also serve static assets from it (for /static/js/, /static/css/, etc.)
 if (fs.existsSync(buildDir)) {
   http_server.use("/static", express.static(path.join(buildDir, "static")));
   console.log(`Build static assets served from: ${path.join(buildDir, "static")}`);
 }
-
-// Media directory configurable via MEDIA_DIR environment variable
-// Defaults to ../MM (project root) if not specified, allowing future relocation to external storage
-const media_dir = process.env.MEDIA_DIR || path.join(__dirname, "..", "MM");
-http_server.use("/MM", express.static(media_dir));
-console.log(`Media directory configured at: ${media_dir}`);
 
 // Well-known directory (for SSL verification, etc.)
 const wellKnownDir = path.join(__dirname, "..", ".well-known");
