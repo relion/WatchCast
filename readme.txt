@@ -17,3 +17,8 @@ Debug Backend
 Debug Frontend
 
 http://localhost:4000/comments?title=test_room
+
+*text* → Bold text
+#text# → Aquamarine background
+^text^ → Darksalmon background
+|text| → Yellow background

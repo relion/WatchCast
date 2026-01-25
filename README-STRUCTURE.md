@@ -10,18 +10,37 @@ react-comments-master-new/
 │   ├── app.js              # Main server file
 │   ├── tnc.js              # TNC (Bible search) module
 │   ├── mongo_utils.js      # MongoDB utilities
-│   └── package.json        # Backend dependencies
+│   ├── package.json        # Backend dependencies
+│   ├── public/             # Backend public assets
+│   │   ├── csm/           # CMS-related files
+│   │   ├── DATA/          # Data files
+│   │   └── frequency-test/ # Frequency test files
+│   └── templates/          # Template files
+│       └── pages/         # Page templates
 │
 ├── frontend/                # Frontend React application
 │   ├── src/                # React source code
-│   ├── public/            # Public assets
+│   │   ├── components/    # React components
+│   │   │   ├── Comment.js
+│   │   │   ├── CommentForm.js
+│   │   │   ├── CommentList.js
+│   │   │   ├── CommentsApp.js
+│   │   │   ├── MonitorApp.js
+│   │   │   ├── TNCSearchApp.js
+│   │   │   └── ...        # Other components
+│   │   ├── index.js       # Entry point
+│   │   └── ...            # Other source files
+│   ├── public/            # Public assets (audio, images, etc.)
+│   ├── build/             # Production build (generated)
 │   └── package.json       # Frontend dependencies
 │
 ├── MM/                     # Media files directory (configurable)
 ├── api/                    # Legacy PHP API (if needed)
-├── .env.example           # Environment variables template
-├── ecosystem.config.js    # PM2 configuration
-└── package.json           # Root workspace configuration
+├── public/                 # Root public directory
+├── readme_images/          # README documentation images
+├── .env                    # Environment variables (create from template)
+├── ecosystem.config.js     # PM2 configuration
+└── package.json            # Root workspace configuration
 ```
 
 ## Setup Instructions
@@ -40,18 +59,23 @@ cd ../frontend && npm install  # Frontend dependencies
 
 ### 2. Environment Configuration
 
-Copy `.env.example` to `.env` in the project root and configure:
+Create a `.env` file in the project root and configure:
 
 ```bash
-cp .env.example .env
+# Create .env file (if .env.example exists, copy it)
+# cp .env.example .env
+# Otherwise, create .env manually
 ```
 
 Edit `.env` with your configuration:
-- `PORT=3000` - Backend HTTP server port
-- `WS_PORT=3030` - WebSocket server port
+- `PORT=8089` - Backend HTTP server port (default: 8089)
+- `WS_PORT=3030` - WebSocket server port (default: 3030)
 - `MEDIA_DIR=./MM` - Media files directory (can be absolute path)
 - `DB_MONGO_AUTH=` - MongoDB authentication string
+- `DB_MONGO_LOCAL_PORT=27017` - MongoDB local port (default: 27017)
 - `SESSION_SECRET=` - Session secret key
+- `ADMIN_GMAIL=` - Admin Gmail for email notifications
+- `ADMIN_GMAIL_PWD=` - Admin Gmail password
 - Other variables as needed
 
 ### 3. Development
@@ -135,7 +159,7 @@ The media directory (`MM/`) is located at the project root by default. To change
 - **Backend** (`backend/`): Express.js server with WebSocket support
 - **Frontend** (`frontend/`): React application using Create React App
 - **Media Files**: Configurable location via `MEDIA_DIR` environment variable
-- **Ports**: Backend runs on non-privileged ports (3000, 3030) for Nginx reverse proxy
+- **Ports**: Backend runs on non-privileged ports (default: 8089 for HTTP, 3030 for WebSocket) for Nginx reverse proxy
 
 ## Migration from Old Structure
 
