@@ -1,5 +1,5 @@
 ﻿var tm_img = new Image();
-tm_img.src = "images/time_mark.png";
+tm_img.src = "/csm/images/time_mark.png";
 var tm_img_half_width = 7.5;
 
 function time_bar_video_durationchanged_handler(vid_el) {

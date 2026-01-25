@@ -1,14 +1,15 @@
 import React, { Component } from "react";
-import logo_blue from "../images/logo-blue.svg";
-import logo_red from "../images/logo-red.svg";
-import edit_image from "../images/edit.gif";
 import "./Comments.css";
 import "bootstrap/dist/css/bootstrap.css";
 import handle_win_title from "./global.js";
-
 import CommentList from "./CommentList";
 import CommentForm from "./CommentForm";
 import WSUtils from "./WebSocketsUtils.js";
+
+// Images are now in public/images/ and served as static assets
+const logo_blue = "/images/logo-blue.svg";
+const logo_red = "/images/logo-red.svg";
+const edit_image = "/images/edit.gif";
 
 class Comments extends Component {
   constructor(props) {

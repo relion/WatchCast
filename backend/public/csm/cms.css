@@ -117,25 +117,25 @@ ul,
 }
 
 .addFileBtn:before {
-  content: url(images/blank-file-2.png);
+  content: url(/csm/images/blank-file-2.png);
   position: relative;
   top: 1px;
 }
 
 .addDirBtn:before {
-  content: url(images/open-folder-outline.png);
+  content: url(/csm/images/open-folder-outline.png);
   position: relative;
   top: 1px;
 }
 
 .deleteBtn:before {
-  content: url(images/delete.png);
+  content: url(/csm/images/delete.png);
   position: relative;
   top: 1px;
 }
 
 .editBtn:before {
-  content: url(images/edit-button.png);
+  content: url(/csm/images/edit-button.png);
   position: relative;
   top: 1px;
 }

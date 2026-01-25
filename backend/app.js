@@ -142,6 +142,9 @@ const frontendStaticDir = (process.env.NODE_ENV === "production" || fs.existsSyn
   ? buildDir
   : srcDir;
 
+// Templates directory for server-side HTML templates
+const templatesDir = path.join(__dirname, "templates");
+
 const uuidv1 = require("uuid/v1");
 
 const WebSocket = require("ws");
@@ -361,6 +364,12 @@ http_server.get("*", function (req, res, next) {
   }
   var rel_url = req.params[0];
 
+  // Skip static asset paths - let static middleware handle them
+  if (/^\/(static|audio|images|manifest\.json|favicon\.ico)/.test(rel_url)) {
+    next();
+    return;
+  }
+
   if (/^\/MM\//.test(rel_url)) {
     var ip = rAddr_to_ip(req.connection.remoteAddress);
     dns.reverse(ip, (err, hostnames) => {
@@ -394,7 +403,9 @@ http_server.get("*", function (req, res, next) {
     handle_http_request(req, res);
   } else if (/^\/(tnc|comments|monitor)[\/]?$/i.test(rel_url)) {
     // Prefer built HTML if build directory exists, otherwise use src
-    const buildHtmlPath = path.join(buildDir, "comments", "index.html");
+    // Check for build/comments/index.html first, then build/index.html, then src/comments/index.html
+    const buildCommentsHtmlPath = path.join(buildDir, "comments", "index.html");
+    const buildRootHtmlPath = path.join(buildDir, "index.html");
     const srcHtmlPath = path.join(srcDir, "comments", "index.html");
     
     // Check if we're trying to use a built HTML but build doesn't exist
@@ -425,7 +436,15 @@ npm run build</pre>
       return;
     }
     
-    const filePath = fs.existsSync(buildHtmlPath) ? buildHtmlPath : srcHtmlPath;
+    // Prefer build/comments/index.html, then build/index.html, then src/comments/index.html
+    let filePath;
+    if (fs.existsSync(buildCommentsHtmlPath)) {
+      filePath = buildCommentsHtmlPath;
+    } else if (fs.existsSync(buildRootHtmlPath)) {
+      filePath = buildRootHtmlPath;
+    } else {
+      filePath = srcHtmlPath;
+    }
     var html = fs.readFileSync(filePath, "utf8");
 
     var html = replace_html(
@@ -456,7 +475,7 @@ npm run build</pre>
     var html;
     if (rel_url == "/") {
       var html = fs.readFileSync(
-        path.join(__dirname, "..", "frontend", "src", "pages", "home-page.html"),
+        path.join(templatesDir, "pages", "home-page.html"),
         "utf8"
       );
       html = replace_html(
@@ -471,7 +490,7 @@ npm run build</pre>
       );
     } else {
       var html = fs.readFileSync(
-        path.join(__dirname, "..", "frontend", "src", "pages", "default-page.html"),
+        path.join(templatesDir, "pages", "default-page.html"),
         "utf8"
       );
       replace_html(req, html, "WatchCast Default page", "");
@@ -498,6 +517,21 @@ npm run build</pre>
 // Serve static files from the determined directory
 http_server.use(express.static(frontendStaticDir));
 console.log(`Frontend static files served from: ${frontendStaticDir}`);
+
+// Serve backend public assets (csm, DATA, frequency-test)
+const backendPublicDir = path.join(__dirname, "public");
+if (fs.existsSync(backendPublicDir)) {
+  http_server.use(express.static(backendPublicDir));
+  console.log(`Backend public files served from: ${backendPublicDir}`);
+}
+
+// Serve audio and images from frontend/public (if not in build)
+const frontendPublicDir = path.join(__dirname, "..", "frontend", "public");
+if (fs.existsSync(frontendPublicDir)) {
+  http_server.use("/audio", express.static(path.join(frontendPublicDir, "audio")));
+  http_server.use("/images", express.static(path.join(frontendPublicDir, "images")));
+  console.log(`Frontend public assets served from: ${frontendPublicDir}`);
+}
 
 // If build directory exists, also serve static assets from it (for /static/js/, /static/css/, etc.)
 if (fs.existsSync(buildDir)) {
