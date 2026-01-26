@@ -701,7 +701,7 @@ function read_or_save_vid_json(do_read) {
   };
 
   var url = "cms_json.aspx?page_id=" + page_id;
-  var port = window.location.port || "80";
+  var port = window.location.port || (window.location.protocol === "https:" ? "443" : "80");
   console.log("location.hostname: " + location.hostname);
   if (
     location.hostname === "localhost" ||
@@ -712,11 +712,14 @@ function read_or_save_vid_json(do_read) {
     port = window.location.port || "8089";
   }
 
+  // Use the same protocol as the current page to avoid Mixed Content errors
+  var protocol = window.location.protocol;
+  var portStr = (port === "80" && protocol === "http:") || (port === "443" && protocol === "https:") || !port ? "" : ":" + port;
+  
   url =
-    "http://" +
+    protocol + "//" +
     location.hostname +
-    ":" +
-    port +
+    portStr +
     "/DATA/CMStudio/" +
     page_id +
     ".json";
