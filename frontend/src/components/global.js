@@ -23,7 +23,9 @@ var apiPort = process.env.REACT_APP_API_PORT
       ? "8089" 
       : (window.location.port || "80"));
 var port = ":" + apiPort;
-global.server_url = "http://" + global.host + port + "/handle_comments/"; // "http://www.thevcard.net/cms/cms_json.aspx";
+// Use https:// for secure connections (HTTPS), http:// for insecure (HTTP)
+const httpProtocol = window.location.protocol === "https:" ? "https://" : "http://";
+global.server_url = httpProtocol + global.host + port + "/handle_comments/"; // "http://www.thevcard.net/cms/cms_json.aspx";
 global.ws_port = process.env.REACT_APP_WS_PORT || 3030;
 
 function handle_win_title() {

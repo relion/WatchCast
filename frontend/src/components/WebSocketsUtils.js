@@ -13,8 +13,10 @@ class WSUtils {
       status_txt: "Connecting...",
       status_color: "limegreen",
     });
+    // Use wss:// for secure connections (HTTPS), ws:// for insecure (HTTP)
+    const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
     ws_obj.app.ws = new WebSocket(
-      "ws://" + global.host + ":" + global.ws_port + ws_obj.app_str
+      wsProtocol + global.host + ":" + global.ws_port + ws_obj.app_str
     );
     console.log("opening WebSocket on port:" + global.ws_port);
     ws_obj.app.ws.primary_app = ws_obj.app;
