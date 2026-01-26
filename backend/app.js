@@ -498,8 +498,22 @@ npm run build</pre>
       let html;
       if (fs.existsSync(buildIndexPath)) {
         html = fs.readFileSync(buildIndexPath, "utf8");
+        // Replace template variables in React app's index.html
+        html = replace_html(
+          req,
+          html,
+          "WatchCast",
+          "This site is meant to serve discussions and real-time chat rooms"
+        );
       } else if (fs.existsSync(publicIndexPath)) {
         html = fs.readFileSync(publicIndexPath, "utf8");
+        // Replace template variables in React app's index.html
+        html = replace_html(
+          req,
+          html,
+          "WatchCast",
+          "This site is meant to serve discussions and real-time chat rooms"
+        );
       } else {
         // Fallback to template if React app not available
         html = fs.readFileSync(
