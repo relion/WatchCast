@@ -15,10 +15,15 @@ class WSUtils {
     });
     // Use wss:// for secure connections (HTTPS), ws:// for insecure (HTTP)
     const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
-    ws_obj.app.ws = new WebSocket(
-      wsProtocol + global.host + ":" + global.ws_port + ws_obj.app_str
-    );
-    console.log("opening WebSocket on port:" + global.ws_port);
+    
+    // Always use path-based routing (same for dev and production)
+    // Backend serves WebSocket on /ws path through the same HTTP server
+    // In development (localhost), include port (e.g., :8089) since frontend and backend are on different ports
+    // In production, no port (uses default 443 for HTTPS, proxied through Nginx)
+    const wsUrl = wsProtocol + global.host + global.ws_port_suffix + global.ws_path + ws_obj.app_str;
+    
+    ws_obj.app.ws = new WebSocket(wsUrl);
+    console.log("opening WebSocket:", wsUrl);
     ws_obj.app.ws.primary_app = ws_obj.app;
     ws_obj.app.ws.onmessage = ws_obj.handleWebsocketReceivedData.bind(ws_obj);
     ws_obj.app.ws.onopen = ws_obj.app.ws.onclose = ws_obj.app.ws.onerror = ws_obj.handleWebsocketEvent.bind(

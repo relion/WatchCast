@@ -26,7 +26,11 @@ var port = ":" + apiPort;
 // Use https:// for secure connections (HTTPS), http:// for insecure (HTTP)
 const httpProtocol = window.location.protocol === "https:" ? "https://" : "http://";
 global.server_url = httpProtocol + global.host + port + "/handle_comments/"; // "http://www.thevcard.net/cms/cms_json.aspx";
-global.ws_port = process.env.REACT_APP_WS_PORT || 3030;
+// WebSocket path prefix (same for dev and production)
+// Backend serves WebSocket on /ws path through the same HTTP server (port 8089 in dev, proxied through Nginx in production)
+global.ws_path = process.env.REACT_APP_WS_PATH || "/ws";
+// WebSocket port: same as API port (8089 in dev, no port in production)
+global.ws_port_suffix = (global.host == "localhost" || global.host == "127.0.0.1") ? port : "";
 
 function handle_win_title() {
   var title_arg = window.location.search;

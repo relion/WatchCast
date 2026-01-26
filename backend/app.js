@@ -163,14 +163,9 @@ const uuidv1 = require("uuid/v1");
 
 const WebSocket = require("ws");
 
-// WebSocket port configurable via environment variable
-const ws_port = process.env.WS_PORT || 3030;
-const wss = new WebSocket.Server({ port: ws_port, pingTimeout: 60000 });
-console.log("WebSocket Server is listening on port: " + ws_port);
-
-wss.on("error", (error) => {
-  console.log("WebSocket.Server Error.");
-});
+// WebSocket will be attached to HTTP server below (after server creation)
+// Uses path-based routing (no separate port needed)
+const ws_path = process.env.WS_PATH || "/ws";
 
 var ws_by_id = {};
 var all_participants = {};
@@ -209,10 +204,40 @@ function check_rooms_status() {
 }
 setTimeout(check_rooms_status, 2000);
 
+const http = require("http");
+
+// HTTP server only - HTTPS will be terminated by Nginx reverse proxy
+const server = http
+  .createServer(http_server)
+  .listen(http_server.get("port"), () => {
+    console.log(
+      `HTTP Server is running at: http://localhost:${http_server.get("port")}/`
+    );
+  });
+
+// WebSocket server attached to HTTP server (same port, path-based routing)
+// Note: We don't use the 'path' option because it only matches exact paths
+// Instead, we accept all WebSocket connections and filter by path in the handler
+const wss = new WebSocket.Server({ 
+  server: server,
+  verifyClient: (info) => {
+    // Only accept WebSocket connections that start with /ws
+    return info.req.url && info.req.url.startsWith(ws_path);
+  },
+  pingTimeout: 60000 
+});
+console.log(`WebSocket Server is attached to HTTP server, accepting connections on path: ${ws_path}/* (port ${http_server.get("port")})`);
+
+wss.on("error", (error) => {
+  console.log("WebSocket.Server Error.");
+});
+
 wss.on("connection", function connection(ws, req) {
-  var app_name = req.url;
+  // Strip the /ws path prefix from req.url to get the actual app path
+  // e.g., "/ws/Comments/" becomes "/Comments/"
+  var app_name = req.url.startsWith(ws_path) ? req.url.substring(ws_path.length) : req.url;
   var app_ip = rAddr_to_ip(ws._socket.remoteAddress);
-  console.log(`got WS connection from: ${app_ip} ${app_name}`);
+  console.log(`got WS connection from: ${app_ip} ${app_name} (original URL: ${req.url})`);
   var browser_id = uuidv1();
   ws.browser_id = browser_id;
   var ws_connected_json_data = {
@@ -321,17 +346,6 @@ wss.on("connection", function connection(ws, req) {
     });
   });
 });
-
-const http = require("http");
-
-// HTTP server only - HTTPS will be terminated by Nginx reverse proxy
-http
-  .createServer(http_server)
-  .listen(http_server.get("port"), () => {
-    console.log(
-      `HTTP Server is running at: http://localhost:${http_server.get("port")}/`
-    );
-  });
 
 function broadcast(room_title, by_browser_id, data) {
   var bids = browsers_ids_by_title[room_title];
