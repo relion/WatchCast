@@ -33,3 +33,5 @@ yarn-error.log*
 
 /src/pages/ZONE-TRAC-rotating-baseball/static/
 /src/static/
+
+/logs/
