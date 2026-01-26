@@ -16,6 +16,7 @@ Rebuild the frontend: cd frontend && npm run build
 Debug Backend
 Debug Frontend
 
+http://localhost:8089/comments?title=test_room
 http://localhost:4000/comments?title=test_room
 
 *text* → Bold text
