@@ -16,7 +16,7 @@ const dateFormat = require("dateformat");
 const DB_MONGO_LOCAL_PORT = process.env.DB_MONGO_LOCAL_PORT || 27017;
 
 var MongoClient = require("mongodb").MongoClient;
-var mongo_url = `mongodb://${process.env.DB_MONGO_AUTH}@localhost:${DB_MONGO_LOCAL_PORT}/`;
+var mongo_url = `mongodb://${process.env.DB_MONGO_AUTH}localhost:${DB_MONGO_LOCAL_PORT}/`;
 
 const session = require("express-session");
 const MongoStore = require("connect-mongo");
