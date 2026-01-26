@@ -769,26 +769,6 @@ do_edit = false;
 // Set page_id for this page (global variable)
 page_id = "1";
 
-// Set the Facebook like button iframe src dynamically using current location
-(function() {
-  // Wait for DOM to be ready
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initFbLike);
-  } else {
-    initFbLike();
-  }
-  
-  function initFbLike() {
-    var fbLikeIframe = document.getElementById('fb-like-iframe');
-    if (fbLikeIframe) {
-      var currentUrl = window.location.origin + window.location.pathname;
-      var encodedUrl = encodeURIComponent(currentUrl);
-      var iframeSrc = 'https://www.facebook.com/plugins/like.php?href=' + encodedUrl + '&width=450&layout=standard&action=like&size=small&share=true&height=35&appId';
-      fbLikeIframe.setAttribute('src', iframeSrc);
-    }
-  }
-})();
-
 // Initialize videos after page_id is set
 if (typeof page_id !== 'undefined' && typeof read_or_save_vid_json === 'function') {
   // Wait for DOM to be ready before calling read_or_save_vid_json

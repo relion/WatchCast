@@ -96,6 +96,29 @@ if (process.env.PORT) {
 }
 http_server.set("port", port);
 
+// Log all requests for debugging (especially Facebook crawler)
+http_server.use((req, res, next) => {
+  const userAgent = req.headers['user-agent'] || '';
+  const ip = req.connection.remoteAddress || req.ip || 'unknown';
+  
+  // Log Facebook crawler requests
+  if (userAgent.includes('facebookexternalhit') || userAgent.includes('Facebot')) {
+    console.log('=== Facebook crawler detected ===');
+    console.log('User-Agent:', userAgent);
+    console.log('URL:', req.url);
+    console.log('IP:', ip);
+    console.log('Headers:', JSON.stringify(req.headers, null, 2));
+    console.log('================================');
+  }
+  
+  // Log all requests to /csm/ path for debugging
+  if (req.url.includes('/csm/')) {
+    console.log('Request to /csm/ - User-Agent:', userAgent.substring(0, 100), 'IP:', ip);
+  }
+  
+  next();
+});
+
 // CORS middleware - allow requests from frontend
 http_server.use((req, res, next) => {
   // Allow requests from localhost:3001 (React dev server) and other origins
@@ -379,6 +402,17 @@ function broadcast(room_title, by_browser_id, data) {
   );
 }
 
+// Serve robots.txt explicitly (must be before catch-all route)
+http_server.get("/robots.txt", (req, res) => {
+  const robotsPath = path.join(__dirname, "public", "robots.txt");
+  if (fs.existsSync(robotsPath)) {
+    res.type('text/plain');
+    res.sendFile(robotsPath);
+  } else {
+    res.status(404).send('robots.txt not found');
+  }
+});
+
 http_server.get("*", function (req, res, next) {
   // if (/(?<![0-9])(84\.228\.233\.54)$/i.test(req.ip)) {
   //   console.log("Hi, it's me..." + req.ip);
@@ -607,6 +641,21 @@ const wellKnownDir = path.join(__dirname, "..", ".well-known");
 if (fs.existsSync(wellKnownDir)) {
   http_server.use("/.well-known", express.static(wellKnownDir));
 }
+
+// Test endpoint to verify Facebook crawler can reach the server
+http_server.get("/test-facebook-crawler", (req, res) => {
+  const userAgent = req.headers['user-agent'] || '';
+  const isFacebookCrawler = userAgent.includes('facebookexternalhit') || userAgent.includes('Facebot');
+  
+  res.json({
+    success: true,
+    message: 'Server is reachable',
+    userAgent: userAgent,
+    isFacebookCrawler: isFacebookCrawler,
+    timestamp: new Date().toISOString(),
+    ip: req.ip || req.connection.remoteAddress
+  });
+});
 
 http_server.get("/tnc_query", (req, res) => {
   // yishay

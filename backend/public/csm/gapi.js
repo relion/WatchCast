@@ -1,9 +1,29 @@
 ﻿function init_gapi() {
-    gapi.load('auth2', function () {
-        auth2 = gapi.auth2.init({});
-        auth2.currentUser.listen(onUserChanged);
-    });
+    if (typeof gapi !== 'undefined' && gapi.load) {
+        gapi.load('auth2', function () {
+            auth2 = gapi.auth2.init({});
+            auth2.currentUser.listen(onUserChanged);
+        });
+    }
 }
+
+// Initialize Google API when platform.js loads (CSP-compliant, no inline onload)
+(function() {
+    function checkGapi() {
+        if (typeof gapi !== 'undefined' && gapi.load) {
+            init_gapi();
+        } else {
+            // Retry after a short delay if gapi not yet loaded
+            setTimeout(checkGapi, 100);
+        }
+    }
+    // Start checking when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', checkGapi);
+    } else {
+        checkGapi();
+    }
+})();
 
 function onSignIn(googleUser) {
     update_signed_in(googleUser);
