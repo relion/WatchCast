@@ -568,14 +568,13 @@ npm run build</pre>
       res.send(html);
       res.end();
     } else {
-      // Unknown paths - serve default page template
-      var html = fs.readFileSync(
-        path.join(templatesDir, "pages", "default-page.html"),
-        "utf8"
-      );
-      html = replace_html(req, html, "WatchCast Default page", "");
-      res.send(html);
+      // Unknown paths - return 404 instead of trying to serve non-existent template
+      // This path should rarely be reached as most requests should be handled by
+      // static middleware or other route handlers above
+      console.log(`404: Unknown non-file path requested: ${rel_url}`);
+      res.status(404).send('Page not found');
       res.end();
+      return;
     }
 
     var ip = rAddr_to_ip(req.connection.remoteAddress);
