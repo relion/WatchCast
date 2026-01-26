@@ -762,6 +762,13 @@ function smooth_scroll(v) {
   });
 }
 
+// Initialize page-specific settings
+// Set do_edit to false for this page (overrides default true set earlier)
+do_edit = false;
+
+// Set page_id for this page (global variable)
+page_id = "1";
+
 // Set the Facebook like button href dynamically using current location
 (function() {
   // Wait for DOM to be ready
@@ -778,3 +785,15 @@ function smooth_scroll(v) {
     }
   }
 })();
+
+// Initialize videos after page_id is set
+if (typeof page_id !== 'undefined' && typeof read_or_save_vid_json === 'function') {
+  // Wait for DOM to be ready before calling read_or_save_vid_json
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() {
+      read_or_save_vid_json(true);
+    });
+  } else {
+    read_or_save_vid_json(true);
+  }
+}
