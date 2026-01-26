@@ -173,7 +173,7 @@ function add_videos(parent) {
         ? (location.hostname === "localhost" ||
           location.hostname === "127.0.0.1"
             ? "http://localhost:" + (window.location.port || "8089")
-            : "http://watchcast.live") + v_json.GId
+            : window.location.origin) + v_json.GId
         : "https://drive.google.com/uc?export=download&id=" + v_json.GId
     );
     v_canvas_src.setAttribute("type", v_json.mime_type);
