@@ -16,15 +16,24 @@ global.host = window.location.hostname; // "testcomments5-env.vip8dhubmp.us-west
 // In production: backend serves frontend, so same port
 // Use REACT_APP_API_PORT env var if set, otherwise:
 // - localhost: use 8089 (backend default port)
-// - production: use same port as frontend (window.location.port or 80)
+// - production: use same port as frontend, or omit port (browsers default to 80 for HTTP, 443 for HTTPS)
+const httpProtocol = window.location.protocol === "https:" ? "https://" : "http://";
 var apiPort = process.env.REACT_APP_API_PORT 
   ? process.env.REACT_APP_API_PORT 
   : (global.host == "localhost" || global.host == "127.0.0.1" 
       ? "8089" 
-      : (window.location.port || "80"));
-var port = ":" + apiPort;
-// Use https:// for secure connections (HTTPS), http:// for insecure (HTTP)
-const httpProtocol = window.location.protocol === "https:" ? "https://" : "http://";
+      : window.location.port); // Use explicit port if available, otherwise undefined (default port)
+// Only include port in URL if it's explicitly specified and non-standard
+// Standard ports: 80 for HTTP, 443 for HTTPS (browsers handle these automatically)
+var port = "";
+if (apiPort) {
+  // Only add port if it's non-standard (not 80 for HTTP, not 443 for HTTPS)
+  const isStandardPort = (httpProtocol === "https://" && apiPort === "443") || 
+                         (httpProtocol === "http://" && apiPort === "80");
+  if (!isStandardPort) {
+    port = ":" + apiPort;
+  }
+}
 global.server_url = httpProtocol + global.host + port + "/handle_comments/"; // "http://www.thevcard.net/cms/cms_json.aspx";
 // WebSocket path prefix (same for dev and production)
 // Backend serves WebSocket on /ws path through the same HTTP server (port 8089 in dev, proxied through Nginx in production)
