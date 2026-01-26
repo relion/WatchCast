@@ -761,3 +761,20 @@ function smooth_scroll(v) {
     block: "start",
   });
 }
+
+// Set the Facebook like button href dynamically using current location
+(function() {
+  // Wait for DOM to be ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFbLike);
+  } else {
+    initFbLike();
+  }
+  
+  function initFbLike() {
+    var fbLikeDiv = document.querySelector('.fb-like');
+    if (fbLikeDiv) {
+      fbLikeDiv.setAttribute('data-href', window.location.origin + window.location.pathname);
+    }
+  }
+})();
