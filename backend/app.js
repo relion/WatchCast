@@ -224,7 +224,8 @@ const wss = new WebSocket.Server({
     // Only accept WebSocket connections that start with /ws
     return info.req.url && info.req.url.startsWith(ws_path);
   },
-  pingTimeout: 60000 
+  pingInterval: 25000,  // Send ping every 25 seconds to keep connection alive (prevents proxy timeouts)
+  pingTimeout: 60000    // Wait 60 seconds for pong response before closing
 });
 console.log(`WebSocket Server is attached to HTTP server, accepting connections on path: ${ws_path}/* (port ${http_server.get("port")})`);
 
