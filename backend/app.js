@@ -864,7 +864,7 @@ function rAddr_to_ip(ip_long) {
 function replace_html(req, data, title, description) {
   var html = data.replace(/\$OG_TITLE/g, title);
   html = html.replace(/\$OG_DESCRIPTION/g, description);
-  html = html.replace(/\$OG_IMAGE/g, "/images/WC_Logo.png");
+  html = html.replace(/\$OG_IMAGE/g, "/images/WC_Logo-400x400.png");
   html = html.replace(/\$LOCALHOST/g, req.headers.host);
   // Replace favicon.ico references with WC_Logo.png (handles both single and double quotes)
   html = html.replace(/href=["'][^"']*favicon\.ico["']/g, 'href="/images/WC_Logo.png"');
