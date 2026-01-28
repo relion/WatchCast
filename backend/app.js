@@ -166,6 +166,7 @@ http_server.use(
     store: MongoStore.create({
       mongoUrl: mongo_url,
       dbName: faithbit_db_name,
+      mongoOptions: { useUnifiedTopology: true },
       // collectionName: "sessions",
     }),
     cookie: { maxAge: 1000 * 60 * 60 * 24 /* one day */ },
