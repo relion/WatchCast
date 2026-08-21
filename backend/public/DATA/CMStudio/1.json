@@ -8,7 +8,12 @@
         "GId": "/MM/FLStudio/Shirim Ad Kan 02.mp4",
         "start_time": null,
         "floating_msg": {},
-        "time_marks": [],
+        "time_marks": [
+            {
+                "time": 128,
+                "text": "שעון השמש והחול הגיע עד לקו"
+            }
+        ],
         "cat_path_str": null
     },
     {
