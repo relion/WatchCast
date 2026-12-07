@@ -1,6 +1,6 @@
 {
   "include": ["client/src/**/*", "server/**/*", "shared/**/*"],
-  "exclude": ["node_modules", "dist", "legacy", "frontend", "backend"],
+  "exclude": ["node_modules", "dist", "legacy", "frontend"],
   "compilerOptions": {
     "incremental": true,
     "tsBuildInfoFile": "./node_modules/typescript/tsbuildinfo",

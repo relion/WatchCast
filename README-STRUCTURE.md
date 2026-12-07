@@ -14,7 +14,9 @@ watchcast/
 │   ├── index.js            # Bundled server
 │   └── public/             # Vite client build
 ├── MM/                     # Media files (MEDIA_DIR)
-├── legacy/                 # Old frontend/ + backend/ (reference only)
+├── legacy/                 # Archived frontend/ + backend/ (reference only)
+│   ├── frontend/           # Old CRA client
+│   └── backend/            # Old standalone Express app + public/ (duplicate of server/)
 └── package.json            # npm run dev | build | start
 ```
 

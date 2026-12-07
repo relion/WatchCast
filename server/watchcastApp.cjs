@@ -468,11 +468,11 @@ http_server.get("/", function (req, res) {
   res.send(html);
 });
 
-// Serve backend public assets (csm, DATA, frequency-test)
-const backendPublicDir = path.join(__dirname, "public");
-if (fs.existsSync(backendPublicDir)) {
-  http_server.use(express.static(backendPublicDir));
-  console.log(`Backend public files served from: ${backendPublicDir}`);
+// Static CMS assets (csm, DATA, frequency-test)
+const serverPublicDir = path.join(__dirname, "public");
+if (fs.existsSync(serverPublicDir)) {
+  http_server.use(express.static(serverPublicDir));
+  console.log(`Server public files served from: ${serverPublicDir}`);
 }
 
 if (fs.existsSync(clientPublicDir)) {
@@ -484,8 +484,7 @@ if (fs.existsSync(clientPublicDir)) {
 // Media directory configurable via MEDIA_DIR environment variable
 // Defaults to ../MM (project root) if not specified, allowing future relocation to external storage
 // Use path.resolve() to ensure absolute path (required on Windows)
-// If MEDIA_DIR is set, resolve it relative to project root (one level up from backend/)
-// Go up one level from backend/ to project root, then into MM/
+// If MEDIA_DIR is set, resolve relative to project root; default ../MM
 const media_dir = process.env.MEDIA_DIR 
   ? path.resolve(projectRoot, process.env.MEDIA_DIR)
   : path.resolve(path.normalize(path.join(__dirname, "..", "MM")));

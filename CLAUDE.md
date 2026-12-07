@@ -18,7 +18,7 @@ npm run server:pm2   # after build
 - `client/` — SPA (`/comments`, `/monitor`, `/tnc`)
 - `server/` — `index.ts`, `vite.ts`, `watchcastApp.cjs`, `home-page.html`, `public/` (csm, DATA)
 - `shared/` — shared TS utilities
-- `legacy/` — old CRA `frontend/` (if moved); old `backend/` may remain until IDE releases lock
+- `legacy/` — archived CRA `frontend/` and pre-Vite `backend/` (not used by `npm run dev`)
 
 Home `/` is static `server/home-page.html` (not React).
 

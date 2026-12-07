@@ -763,8 +763,19 @@ function smooth_scroll(v) {
 }
 
 // Initialize page-specific settings
-// Set do_edit to false for this page (overrides default true set earlier)
+// Public page: view-only. Local dev: add ?edit=1 to enable time-marks UI (Mark, edit, save).
 do_edit = false;
+(function () {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("edit") !== "1") return;
+    var host = window.location.hostname;
+    if (host === "localhost" || host === "127.0.0.1") {
+      do_edit = true;
+      console.log("[cms] edit mode enabled (?edit=1 on localhost)");
+    }
+  } catch (e) {}
+})();
 
 // Set page_id for this page (global variable)
 page_id = "AryehFLKaraokeVideo";

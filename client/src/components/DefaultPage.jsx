@@ -2,7 +2,7 @@ import React from "react";
 
 /**
  * Fallback when the root URL is served by the CRA dev server (npm start).
- * Production / backend serves frontend/public/home-page.html instead.
+ * Production serves server/home-page.html at / instead.
  */
 export default class DefaultPage extends React.Component {
   render() {
