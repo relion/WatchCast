@@ -462,8 +462,6 @@ function add_mark_button_click_handler() {
   add_mark(this);
 }
 
-do_edit = true;
-
 function create_time_marks_buttons(v, edit_time) {
   var v_i = v.v_i;
   //var v = mb_el.v; // vid_json[i];
@@ -568,8 +566,9 @@ function create_time_marks_buttons(v, edit_time) {
     //
     v.mark_container.appendChild(mark_container_div);
 
-    if (m_o.time == edit_time) {
+    if (edit_time != null && Math.abs(m_o.time - edit_time) < 0.05) {
       mark_button_el.readOnly = false;
+      mark_button_el.style.backgroundColor = "white";
       mark_button_el.focus();
       mark_button_el.select();
     }
@@ -597,7 +596,15 @@ function mark_edit_button_click_handler() {
   el.style.backgroundColor = "white";
 }
 
+function cmsConfirmBeforeDelete(itemLabel) {
+  var label = itemLabel || "this item";
+  return window.confirm("Are you sure you want to delete " + label + "?");
+}
+
 function mark_delete_button_click_handler() {
+  if (!cmsConfirmBeforeDelete("this time mark")) {
+    return;
+  }
   this.mark_container_div.style.display = "none";
   var v = this.v;
   var m_i = get_m_i(v, this.m_o);

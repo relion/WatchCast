@@ -82,6 +82,11 @@ function do_cat_helper(json, ul) {
     node.appendChild(deleteBtn);
     node.appendChild(editBtn);
     deleteBtn.onclick = function () {
+      if (typeof cmsConfirmBeforeDelete === "function") {
+        if (!cmsConfirmBeforeDelete("this category item")) return;
+      } else if (!window.confirm("Are you sure you want to delete this category item?")) {
+        return;
+      }
       node.remove();
       this.editBtn.remove();
       this.remove();

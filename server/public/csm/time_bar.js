@@ -153,8 +153,6 @@ function add_mark(mark_button_el) {
   _update_time_bar_marks(v);
   //
   create_time_marks_buttons(v, time);
-  //
-  read_or_save_vid_json(false);
 }
 
 function update_time_mark_buttons_ar(vid_el) {
