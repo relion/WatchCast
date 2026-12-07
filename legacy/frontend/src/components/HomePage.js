@@ -68,7 +68,7 @@ class HomePage extends Component {
             <b>Public Chat Room</b>
           </a>{" "}
           (see description at{" "}
-          <a href="https://github.com/relion/react-comments-chat" target="_blank" rel="noopener noreferrer">
+          <a href="https://github.com/relion/WatchCast" target="_blank" rel="noopener noreferrer">
             <b>github</b>
           </a>
           ) and my{" "}

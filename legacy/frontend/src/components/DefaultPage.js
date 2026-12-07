@@ -67,7 +67,7 @@ export default class DefaultPage extends React.Component {
               </div>
               <div style={{ fontSize: "0.9em", color: "#666", marginTop: "5px" }}>
                 The project is on{" "}
-                <a href="https://github.com/relion/react-comments-chat">GitHub</a>
+                <a href="https://github.com/relion/WatchCast">GitHub</a>
               </div>
             </li>
             <li style={{ marginBottom: "15px" }}>

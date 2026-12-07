@@ -4,6 +4,10 @@
   "private": true,
   "type": "module",
   "description": "WatchCast — React comments/chat (FaithBit-style stack)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/relion/WatchCast.git"
+  },
   "scripts": {
     "dev": "cross-env NODE_ENV=development tsx server/index.ts",
     "build": "vite build && esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist --sourcemap",

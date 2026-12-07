@@ -9,7 +9,7 @@ PM2: **`WatchCast`** → `dist/index.js` (אחרי `npm run build`)
 
 ```bash
 cd ~/apps
-git clone <URL-הריפו> WatchCast
+git clone https://github.com/relion/WatchCast.git WatchCast
 cd WatchCast
 
 npm install --legacy-peer-deps

@@ -6,7 +6,7 @@ Also, the pre-typed text is (optionally) previewed in real-time in all other par
 
 ### Installation
 
-1. Clone this repo and cd into it.
+1. Clone: `git clone https://github.com/relion/WatchCast.git` and `cd WatchCast`
 2. Install dependencies: `npm install --legacy-peer-deps`
 3. Configure environment: copy `.env.example` to `.env` and set your values
 4. Development (single server + Vite HMR): `npm run dev`
