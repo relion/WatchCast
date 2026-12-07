@@ -37,6 +37,25 @@ pm2 startup             # פעם אחת — הרץ את הפקודה ש-PM2 מד
 
 ודא ש־MongoDB רץ והאתר מאחורי Nginx (אם יש) מפנה ל־`PORT` מ־`.env` ותומך ב־WebSocket על `/ws`.
 
+דוגמה ל־Nginx (בלי זה חיבור WS עלול להינתק אחרי ~60 שניות):
+
+```nginx
+location /ws/ {
+    proxy_pass http://127.0.0.1:PORT;   # PORT מ-.env
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_read_timeout 3600s;
+    proxy_send_timeout 3600s;
+}
+
+location / {
+    proxy_pass http://127.0.0.1:PORT;
+    proxy_set_header Host $host;
+}
+```
+
 ---
 
 ## עדכון שוטף

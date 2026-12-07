@@ -221,7 +221,7 @@ class WSUtils {
           status_color: "lightcoral",
           participants: {},
         });
-        setTimeout(this.connect_ws, 4000, this);
+        setTimeout(() => this.connect_ws(this), 4000);
         break;
       case "open":
         this.app.setState({

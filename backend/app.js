@@ -259,6 +259,31 @@ const server = http
     );
   });
 
+// ws@7 ignores WebSocket.Server pingInterval — use explicit ping/pong (see ws README).
+const WS_HEARTBEAT_MS = 25000;
+
+function markWebSocketAlive(ws) {
+  ws.isAlive = true;
+  ws.on("pong", function () {
+    ws.isAlive = true;
+  });
+}
+
+function startWebSocketHeartbeat(wss) {
+  const interval = setInterval(function () {
+    wss.clients.forEach(function (ws) {
+      if (ws.isAlive === false) {
+        return ws.terminate();
+      }
+      ws.isAlive = false;
+      ws.ping();
+    });
+  }, WS_HEARTBEAT_MS);
+  wss.on("close", function () {
+    clearInterval(interval);
+  });
+}
+
 // WebSocket server attached to HTTP server (same port, path-based routing)
 // Note: We don't use the 'path' option because it only matches exact paths
 // Instead, we accept all WebSocket connections and filter by path in the handler
@@ -268,8 +293,6 @@ const wss = new WebSocket.Server({
     // Only accept WebSocket connections that start with /ws
     return info.req.url && info.req.url.startsWith(ws_path);
   },
-  pingInterval: 25000,  // Send ping every 25 seconds to keep connection alive (prevents proxy timeouts)
-  pingTimeout: 60000    // Wait 60 seconds for pong response before closing
 });
 console.log(`WebSocket Server is attached to HTTP server, accepting connections on path: ${ws_path}/* (port ${http_server.get("port")})`);
 
@@ -277,7 +300,10 @@ wss.on("error", (error) => {
   console.error("WebSocket server error:", error.message);
 });
 
+startWebSocketHeartbeat(wss);
+
 wss.on("connection", function connection(ws, req) {
+  markWebSocketAlive(ws);
   // Strip the /ws path prefix from req.url to get the actual app path
   // e.g., "/ws/Comments/" becomes "/Comments/"
   var app_name = req.url.startsWith(ws_path) ? req.url.substring(ws_path.length) : req.url;
