@@ -767,7 +767,7 @@ function smooth_scroll(v) {
 do_edit = false;
 
 // Set page_id for this page (global variable)
-page_id = "1";
+page_id = "AryehFLKaraoke";
 
 // Initialize videos after page_id is set
 if (typeof page_id !== 'undefined' && typeof read_or_save_vid_json === 'function') {
