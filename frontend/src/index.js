@@ -16,7 +16,7 @@ if (/^\/tnc[\/]?$/i.test(window.location.pathname)) {
 } else if (/^\/monitor[\/]?$/i.test(window.location.pathname)) {
   ReactDOM.render(<MonitorApp />, root_el);
 } else if (/^\/$/i.test(window.location.pathname)) {
-  // Root path shows default page
+  // Backend serves static frontend/public/home-page.html at /. CRA dev uses DefaultPage.
   ReactDOM.render(<DefaultPage />, root_el);
 } else {
   // Unknown routes show default page (like default-page.html)

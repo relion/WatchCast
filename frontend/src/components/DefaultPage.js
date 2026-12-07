@@ -1,5 +1,9 @@
 import React from "react";
 
+/**
+ * Fallback when the root URL is served by the CRA dev server (npm start).
+ * Production / backend serves frontend/public/home-page.html instead.
+ */
 export default class DefaultPage extends React.Component {
   render() {
     return (
@@ -15,64 +19,64 @@ export default class DefaultPage extends React.Component {
           <h2>Available Pages:</h2>
           <ul style={{ listStyleType: "none", padding: 0 }}>
             <li style={{ marginBottom: "15px" }}>
-              <a 
-                href="/comments/?title=test_room" 
-                style={{ 
-                  fontSize: "1.2em", 
+              <a
+                href="/comments/?title=test_room"
+                style={{
+                  fontSize: "1.2em",
                   textDecoration: "none",
                   color: "#007bff",
-                  fontWeight: "bold"
+                  fontWeight: "bold",
                 }}
               >
-                💬 Comments Room
+                💬 Comments Room (2021)
               </a>
               <div style={{ fontSize: "0.9em", color: "#666", marginTop: "5px" }}>
                 Join discussion rooms and leave comments
               </div>
             </li>
             <li style={{ marginBottom: "15px" }}>
-              <a 
-                href="/tnc" 
-                style={{ 
-                  fontSize: "1.2em", 
+              <a
+                href="/tnc"
+                style={{
+                  fontSize: "1.2em",
                   textDecoration: "none",
                   color: "#007bff",
-                  fontWeight: "bold"
+                  fontWeight: "bold",
                 }}
               >
-                📖 Bible English Search (TNC)
+                📖 Bible English Search (2021)
               </a>
               <div style={{ fontSize: "0.9em", color: "#666", marginTop: "5px" }}>
                 Search the Bible in English
               </div>
             </li>
             <li style={{ marginBottom: "15px" }}>
-              <a 
-                href="/monitor" 
-                style={{ 
-                  fontSize: "1.2em", 
+              <a
+                href="/monitor"
+                style={{
+                  fontSize: "1.2em",
                   textDecoration: "none",
                   color: "#007bff",
-                  fontWeight: "bold"
+                  fontWeight: "bold",
                 }}
               >
-                📊 Monitor
+                📊 Monitor (2021)
               </a>
               <div style={{ fontSize: "0.9em", color: "#666", marginTop: "5px" }}>
                 Monitor active rooms and participants
               </div>
             </li>
             <li style={{ marginBottom: "15px" }}>
-              <a 
-                href="/csm/Aryeh_FL_Songs.htm" 
-                style={{ 
-                  fontSize: "1.2em", 
+              <a
+                href="/csm/Aryeh_FL_Songs.htm"
+                style={{
+                  fontSize: "1.2em",
                   textDecoration: "none",
                   color: "#007bff",
-                  fontWeight: "bold"
+                  fontWeight: "bold",
                 }}
               >
-                🎵 My Songs Productions
+                🎵 My Songs Productions (2019-2026)
               </a>
               <div style={{ fontSize: "0.9em", color: "#666", marginTop: "5px" }}>
                 FL Studio songs and Karaokes with presentation clips

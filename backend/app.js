@@ -526,46 +526,27 @@ npm run build</pre>
     // For root path, serve React app (DefaultPage component)
     // For other unknown paths, serve default page template
     if (rel_url == "/") {
-      // Serve React app - prefer build/index.html, then public/index.html
-      const buildIndexPath = path.join(buildDir, "index.html");
-      const publicIndexPath = path.join(__dirname, "..", "frontend", "public", "index.html");
-      
-      let html;
-      if (fs.existsSync(buildIndexPath)) {
-        html = fs.readFileSync(buildIndexPath, "utf8");
-        // Replace template variables in React app's index.html
-        html = replace_html(
-          req,
-          html,
-          "WatchCast",
-          "This site is meant to serve discussions and real-time chat rooms"
-        );
-      } else if (fs.existsSync(publicIndexPath)) {
-        html = fs.readFileSync(publicIndexPath, "utf8");
-        // Replace template variables in React app's index.html
-        html = replace_html(
-          req,
-          html,
-          "WatchCast",
-          "This site is meant to serve discussions and real-time chat rooms"
-        );
-      } else {
-        // Fallback to template if React app not available
-        html = fs.readFileSync(
-          path.join(templatesDir, "pages", "home-page.html"),
-          "utf8"
-        );
-        html = replace_html(
-          req,
-          html,
-          "WatchCast",
-          "This site is meant to serve discussions..."
-        );
-        html = html.replace(
-          /\$DATE/g,
-          dateFormat(new Date().toUTCString(), "dd-mmm-yyyy")
-        );
-      }
+      // Static homepage (normal document scroll; React shell is for /comments, /tnc, /monitor)
+      const homePagePath = path.join(
+        __dirname,
+        "..",
+        "frontend",
+        "public",
+        "home-page.html"
+      );
+      const legacyHomePath = path.join(templatesDir, "pages", "home-page.html");
+      const filePath = fs.existsSync(homePagePath)
+        ? homePagePath
+        : legacyHomePath;
+
+      let html = fs.readFileSync(filePath, "utf8");
+      html = replace_html(
+        req,
+        html,
+        "WatchCast",
+        "This site is meant to serve discussions and real-time chat rooms"
+      );
+      res.header("Cache-Control", "private, no-cache, no-store, must-revalidate");
       res.send(html);
       res.end();
     } else {
