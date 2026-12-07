@@ -12,6 +12,19 @@ export default class DefaultPage extends React.Component {
           Welcome to <b>WatchCast</b> by{" "}
           <a href="mailto:faithbit@gmail.com">Aryeh Tuchfeld</a>.
         </div>
+        <p style={{ color: "#444", lineHeight: 1.55, marginBottom: "24px" }}>
+          This project was built in <b>2021</b> with{" "}
+          <b>Node.js</b>, <b>React</b>, and <b>MongoDB</b> — real-time
+          discussion and comments for everyone in the same room, over WebSocket.
+          The project is on{" "}
+          <a
+            href="https://github.com/relion/WatchCast"
+            style={{ fontWeight: "normal", textDecoration: "underline" }}
+          >
+            GitHub
+          </a>
+          .
+        </p>
         <div style={{ paddingTop: "4px", marginBottom: "30px" }}>
           <img src="/images/WC_Logo.png" alt="WatchCast Logo" />
         </div>
@@ -64,10 +77,6 @@ export default class DefaultPage extends React.Component {
               </a>
               <div style={{ fontSize: "0.9em", color: "#666", marginTop: "5px" }}>
                 Monitor active rooms and participants
-              </div>
-              <div style={{ fontSize: "0.9em", color: "#666", marginTop: "5px" }}>
-                The project is on{" "}
-                <a href="https://github.com/relion/WatchCast">GitHub</a>
               </div>
             </li>
             <li style={{ marginBottom: "15px" }}>
