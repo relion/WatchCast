@@ -734,7 +734,7 @@ function cmsIsLocalhost() {
   return host === "localhost" || host === "127.0.0.1";
 }
 
-function cmsLocalhostEditQuery() {
+function cmsUrlHasEditParam() {
   try {
     return new URLSearchParams(window.location.search).get("edit") === "1";
   } catch (e) {
@@ -742,24 +742,46 @@ function cmsLocalhostEditQuery() {
   }
 }
 
-function cmsRefreshEditModeAfterAuth() {
-  do_edit = false;
+function cmsLocalhostEditQuery() {
+  return cmsIsLocalhost() && cmsUrlHasEditParam();
+}
+
+function cmsMayEditWithAccount(email) {
+  if (cmsIsEditorEmail(email)) {
+    return true;
+  }
   if (cmsIsLocalhost() && cmsLocalhostEditQuery()) {
-    do_edit = true;
+    return true;
   }
-  if (
-    typeof google_user_profile !== "undefined" &&
-    google_user_profile &&
-    cmsIsEditorEmail(google_user_profile.getEmail())
-  ) {
-    do_edit = true;
+  return false;
+}
+
+function cmsRefreshEditModeAfterAuth() {
+  var signedIn =
+    typeof google_user_profile !== "undefined" && google_user_profile;
+  var email = signedIn ? google_user_profile.getEmail() : "";
+  var mayUseEditToggle = signedIn && cmsMayEditWithAccount(email);
+  var cb =
+    typeof cmsEditModeCheckboxEl !== "undefined" && cmsEditModeCheckboxEl;
+
+  if (cb) {
+    cb.disabled = !mayUseEditToggle;
+    if (!signedIn) {
+      cb.checked = false;
+    }
   }
+
+  do_edit = mayUseEditToggle && cb && cb.checked;
+}
+
+function cmsOnEditModeCheckboxChanged() {
+  cmsRefreshEditModeAfterAuth();
+  read_or_save_vid_json(true);
 }
 
 function cmsOnGoogleSignedIn(email) {
   cmsRefreshEditModeAfterAuth();
-  if (!cmsIsEditorEmail(email)) {
-    do_edit = false;
+  if (!cmsMayEditWithAccount(email)) {
     if (typeof gsi !== "undefined" && gsi) {
       var displayName = email;
       if (
@@ -854,7 +876,7 @@ function smooth_scroll(v) {
 // Initialize page-specific settings
 // View-only until localhost ?edit=1 or allowed Google sign-in (production).
 do_edit = false;
-cms_show_google_signin = true;
+cms_show_google_signin = false;
 cmsRefreshEditModeAfterAuth();
 if (do_edit && cmsIsLocalhost()) {
   console.log("[cms] edit mode enabled (?edit=1 on localhost)");

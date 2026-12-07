@@ -51,6 +51,26 @@
   white-space: nowrap;
 }
 
+.cms-auth-bar__edit-toggle {
+  padding-inline-end: 12px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.cms-auth-bar__edit-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  color: #5a3068;
+  cursor: pointer;
+}
+
+.cms-auth-bar__edit-toggle-label:has(input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .cms-auth-bar__sign-in-cell {
   vertical-align: middle;
 }

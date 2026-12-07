@@ -2,6 +2,8 @@
 var gso = undefined;
 var google_user_profile;
 var cmsGoogleSignInBtnEl = undefined;
+var cmsEditModeCheckboxEl = undefined;
+var cmsAuthBarEl = undefined;
 
 function cmsGetGoogleClientId() {
   var meta = document.querySelector('meta[name="google-signin-client_id"]');
@@ -63,7 +65,47 @@ function cmsRenderGoogleSignInButton() {
   });
 }
 
+function cmsHasValidStoredCredential() {
+  var token;
+  try {
+    token = sessionStorage.getItem("cms_google_credential");
+  } catch (e) {
+    return false;
+  }
+  if (!token) return false;
+  var data = cmsParseGoogleJwt(token);
+  if (!data || !data.email) return false;
+  if (data.exp && data.exp * 1000 < Date.now()) {
+    return false;
+  }
+  return true;
+}
+
+function cmsIsSignedIn() {
+  return typeof google_user_profile !== "undefined" && !!google_user_profile;
+}
+
+function cmsShouldShowAuthBar() {
+  if (typeof cmsUrlHasEditParam === "function" && cmsUrlHasEditParam()) {
+    return true;
+  }
+  return cmsIsSignedIn() || cmsHasValidStoredCredential();
+}
+
+function cmsUpdateAuthBarVisibility() {
+  if (cmsShouldShowAuthBar()) {
+    if (!cmsAuthBarEl) {
+      create_signin_top_el();
+    } else {
+      cmsAuthBarEl.hidden = false;
+    }
+  } else if (cmsAuthBarEl) {
+    cmsAuthBarEl.hidden = true;
+  }
+}
+
 function cmsShowSignedInUi(email, name) {
+  cmsUpdateAuthBarVisibility();
   if (!gsi) return;
   gsi.innerHTML =
     "Signed in as <b>" +
@@ -118,8 +160,10 @@ function cmsTryRestoreGoogleSession() {
 }
 
 function cmsInitGoogleSignIn() {
+  cmsUpdateAuthBarVisibility();
   cmsRenderGoogleSignInButton();
   cmsTryRestoreGoogleSession();
+  cmsUpdateAuthBarVisibility();
 }
 
 function signOut() {
@@ -133,17 +177,38 @@ function signOut() {
   cmsSetSignInButtonVisible(true);
   cmsRenderGoogleSignInButton();
   update_not_signed_in();
+  cmsUpdateAuthBarVisibility();
 }
 
 function create_signin_top_el() {
+  if (cmsAuthBarEl) return;
   var st = document.createElement("table");
   st.setAttribute("class", "cms-auth-bar");
+  cmsAuthBarEl = st;
   var tr = document.createElement("tr");
   st.appendChild(tr);
 
   var td = document.createElement("td");
   td.setAttribute("class", "cms-auth-bar__label");
   td.textContent = "CMS editor:";
+  tr.appendChild(td);
+
+  td = document.createElement("td");
+  td.setAttribute("class", "cms-auth-bar__edit-toggle");
+  var editLabel = document.createElement("label");
+  editLabel.setAttribute("class", "cms-auth-bar__edit-toggle-label");
+  cmsEditModeCheckboxEl = document.createElement("input");
+  cmsEditModeCheckboxEl.setAttribute("type", "checkbox");
+  cmsEditModeCheckboxEl.setAttribute("class", "cms-auth-bar__edit-checkbox");
+  cmsEditModeCheckboxEl.disabled = true;
+  cmsEditModeCheckboxEl.addEventListener("change", function () {
+    if (typeof cmsOnEditModeCheckboxChanged === "function") {
+      cmsOnEditModeCheckboxChanged();
+    }
+  });
+  editLabel.appendChild(cmsEditModeCheckboxEl);
+  editLabel.appendChild(document.createTextNode(" Enable editing"));
+  td.appendChild(editLabel);
   tr.appendChild(td);
 
   td = document.createElement("td");
@@ -185,13 +250,6 @@ function create_signin_top_el() {
     document.body.insertBefore(st, document.body.firstChild);
   }
   cmsRenderGoogleSignInButton();
-}
-
-if (
-  (typeof cms_show_google_signin !== "undefined" && cms_show_google_signin) ||
-  do_edit
-) {
-  create_signin_top_el();
 }
 
 function update_not_signed_in() {
