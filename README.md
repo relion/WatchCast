@@ -37,7 +37,7 @@ Based on the [QCode.in](https://www.qcode.in/learn-react-by-creating-a-comment-a
 
 ## Keywords
 
-chat, comments, full-stack, react, node.js, mongodb, websocket, watchcast
+chat, comments, full-stack, react, node.js, mongodb, websocket
 
 ## Live demo
 
