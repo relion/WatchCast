@@ -478,11 +478,20 @@ function cmStudioJsonFilePath(pageId) {
   return path.join(serverPublicDir, "DATA", "CMStudio", pageId + ".json");
 }
 
+const cmsEditorEmails = (process.env.CMS_EDITOR_EMAIL || "aryeh.tuchfeld@gmail.com")
+  .split(",")
+  .map((e) => e.trim().toLowerCase())
+  .filter(Boolean);
+
 function allowCmStudioJsonWrite(req) {
   const host = (req.hostname || "").toLowerCase();
   if (host === "localhost" || host === "127.0.0.1") return true;
   const ip = req.ip || req.socket?.remoteAddress || "";
-  return ip === "127.0.0.1" || ip === "::1" || ip.includes("127.0.0.1");
+  if (ip === "127.0.0.1" || ip === "::1" || ip.includes("127.0.0.1")) {
+    return true;
+  }
+  const headerEmail = (req.get("x-cms-editor-email") || "").trim().toLowerCase();
+  return cmsEditorEmails.includes(headerEmail);
 }
 
 http_server.get("/DATA/CMStudio/:pageId.json", (req, res) => {
@@ -501,7 +510,10 @@ http_server.post(
   express.text({ type: "*/*", limit: "32mb" }),
   (req, res) => {
     if (!allowCmStudioJsonWrite(req)) {
-      res.status(403).type("text/plain").send("CMS save is allowed on localhost only");
+      res
+        .status(403)
+        .type("text/plain")
+        .send("CMS save denied (localhost or authorized editor email required)");
       return;
     }
     const fp = cmStudioJsonFilePath(req.params.pageId);

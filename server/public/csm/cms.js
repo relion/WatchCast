@@ -712,6 +712,61 @@ function cmStudioJsonUrl(pageId) {
   );
 }
 
+var CMS_EDITOR_EMAILS = ["aryeh.tuchfeld@gmail.com"];
+
+function cmsNormalizeEmail(email) {
+  return (email || "").trim().toLowerCase();
+}
+
+function cmsIsEditorEmail(email) {
+  return CMS_EDITOR_EMAILS.indexOf(cmsNormalizeEmail(email)) >= 0;
+}
+
+function cmsIsLocalhost() {
+  var host = window.location.hostname;
+  return host === "localhost" || host === "127.0.0.1";
+}
+
+function cmsLocalhostEditQuery() {
+  try {
+    return new URLSearchParams(window.location.search).get("edit") === "1";
+  } catch (e) {
+    return false;
+  }
+}
+
+function cmsRefreshEditModeAfterAuth() {
+  do_edit = false;
+  if (cmsIsLocalhost() && cmsLocalhostEditQuery()) {
+    do_edit = true;
+  }
+  if (
+    typeof google_user_profile !== "undefined" &&
+    google_user_profile &&
+    cmsIsEditorEmail(google_user_profile.getEmail())
+  ) {
+    do_edit = true;
+  }
+}
+
+function cmsOnGoogleSignedIn(email) {
+  cmsRefreshEditModeAfterAuth();
+  if (!cmsIsEditorEmail(email)) {
+    do_edit = false;
+    if (typeof gsi !== "undefined" && gsi) {
+      gsi.textContent =
+        "Signed in, but this Google account does not have CMS edit access.";
+    }
+  }
+  read_or_save_vid_json(true);
+}
+
+function cmsOnGoogleSignedOut() {
+  google_user_profile = undefined;
+  cmsRefreshEditModeAfterAuth();
+  read_or_save_vid_json(true);
+}
+
 function read_or_save_vid_json(do_read) {
   var xhttp = new XMLHttpRequest();
 
@@ -744,6 +799,16 @@ function read_or_save_vid_json(do_read) {
     xhttp.op = "write";
     xhttp.open("POST", url, true);
     xhttp.setRequestHeader("Content-Type", "application/json");
+    if (
+      typeof google_user_profile !== "undefined" &&
+      google_user_profile &&
+      google_user_profile.getEmail
+    ) {
+      xhttp.setRequestHeader(
+        "X-CMS-Editor-Email",
+        google_user_profile.getEmail()
+      );
+    }
     var json_str = JSON.stringify(global_vid_json);
     xhttp.send(json_str);
   }
@@ -768,19 +833,13 @@ function smooth_scroll(v) {
 }
 
 // Initialize page-specific settings
-// Public page: view-only. Local dev: add ?edit=1 to enable time-marks UI (Mark, edit, save).
+// View-only until localhost ?edit=1 or allowed Google sign-in (production).
 do_edit = false;
-(function () {
-  try {
-    var params = new URLSearchParams(window.location.search);
-    if (params.get("edit") !== "1") return;
-    var host = window.location.hostname;
-    if (host === "localhost" || host === "127.0.0.1") {
-      do_edit = true;
-      console.log("[cms] edit mode enabled (?edit=1 on localhost)");
-    }
-  } catch (e) {}
-})();
+cms_show_google_signin = true;
+cmsRefreshEditModeAfterAuth();
+if (do_edit && cmsIsLocalhost()) {
+  console.log("[cms] edit mode enabled (?edit=1 on localhost)");
+}
 
 // Set page_id for this page (global variable)
 page_id = "AryehFLKaraokeVideo";

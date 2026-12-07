@@ -1,8 +1,23 @@
-﻿function init_gapi() {
+﻿function cmsRenderGoogleSignInButton() {
+    var el = document.querySelector(".cms-auth-bar .g-signin2");
+    if (!el || el.getAttribute("data-cms-rendered")) return;
+    if (typeof gapi === "undefined" || !gapi.signin2 || !gapi.signin2.render) {
+        return;
+    }
+    gapi.signin2.render(el, { onsuccess: onSignIn });
+    el.setAttribute("data-cms-rendered", "1");
+}
+
+function init_gapi() {
     if (typeof gapi !== 'undefined' && gapi.load) {
-        gapi.load('auth2', function () {
+        gapi.load('auth2:signin2', function () {
             auth2 = gapi.auth2.init({});
+            cmsRenderGoogleSignInButton();
             auth2.currentUser.listen(onUserChanged);
+            var current = auth2.currentUser.get();
+            if (current.isSignedIn()) {
+                update_signed_in(current);
+            }
         });
     }
 }
@@ -36,8 +51,10 @@ function signOut() {
 }
 
 function onUserChanged(googleUser) {
-    if (!googleUser.getId()) {
+    if (!googleUser.isSignedIn()) {
         update_not_signed_in();
+    } else {
+        update_signed_in(googleUser);
     }
 };
 
@@ -54,7 +71,7 @@ function create_signin_top_el()
     //
     var td = document.createElement("td");
     td.setAttribute("class", "cms-auth-bar__label");
-    td.textContent = "Edit mode:";
+    td.textContent = "CMS editor:";
     tr.appendChild(td);
     //
     td = document.createElement("td");
@@ -69,7 +86,7 @@ function create_signin_top_el()
     gsi = document.createElement("div");
     gsi.setAttribute("id", "gsi");
     gsi.setAttribute("class", "cms-auth-bar__status");
-    gsi.textContent = "Sign in with Google to save time-mark edits.";
+    gsi.textContent = "Sign in with Google to edit and save time marks.";
     td.appendChild(gsi);
     tr.appendChild(td);
     //
@@ -77,6 +94,7 @@ function create_signin_top_el()
     gso = document.createElement("div");
     gso.setAttribute("id", "gso");
     gso.setAttribute("class", "cms-auth-bar__sign-out");
+    gso.hidden = "hidden";
     var a = document.createElement("a");
     a.setAttribute("href", "#");
     a.innerHTML = "Sign out";
@@ -91,28 +109,40 @@ function create_signin_top_el()
     } else {
       document.body.insertBefore(st, document.body.firstChild);
     }
+    cmsRenderGoogleSignInButton();
 }
 
-if (do_edit) create_signin_top_el();
+if (
+  (typeof cms_show_google_signin !== "undefined" && cms_show_google_signin) ||
+  do_edit
+) {
+  create_signin_top_el();
+}
 
 function update_not_signed_in() {
     if (!gsi) return;
-    gsi.textContent = "Sign in with Google to save time-mark edits.";
-    gso.hidden = "hidden";
+    gsi.textContent = "Sign in with Google to edit and save time marks.";
+  if (gso) gso.hidden = "hidden";
+    if (typeof cmsOnGoogleSignedOut === "function") {
+      cmsOnGoogleSignedOut();
+    }
 }
 
 var google_user_profile;
 
 function update_signed_in(googleUser) {
     google_user_profile = googleUser.getBasicProfile();
+    var email = google_user_profile.getEmail();
     gsi.innerHTML =
       "Signed in as <b>" +
       google_user_profile.getName() +
       "</b> (<span style='color:blue'>" +
-      google_user_profile.getEmail() +
+      email +
       "</span>)";
     gso.hidden = "";
-    //
-    read_or_save_vid_json(true);
-    //
+    if (typeof cmsOnGoogleSignedIn === "function") {
+      cmsOnGoogleSignedIn(email);
+    } else {
+      read_or_save_vid_json(true);
+    }
 }
