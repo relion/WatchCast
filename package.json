@@ -14,7 +14,7 @@
     "start": "cross-env NODE_ENV=production node dist/index.js",
     "check": "tsc",
     "install:all": "npm install --legacy-peer-deps",
-    "server:pm2": "pm2 start ecosystem.config.js",
+    "server:pm2": "pm2 start ecosystem.config.cjs",
     "server:pm2:stop": "pm2 stop WatchCast",
     "server:pm2:restart": "pm2 restart WatchCast",
     "server:pm2:logs": "pm2 logs WatchCast"
