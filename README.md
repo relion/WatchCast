@@ -1,21 +1,27 @@
-# React and Node.js Advanced Comment support - full implementation
+# WatchCast
 
-This is a simple fully working example, AWS compatible, Websockets based chat application written in Node.js and React.
-Comments can be added, removed and edited, all being reflected in real-time in all participant browsers using the same application URL.
-Also, the pre-typed text is (optionally) previewed in real-time in all other participants browsers.
+**WatchCast** was built in **2021** with **Node.js**, **React**, and **MongoDB** — real-time discussion and comments for everyone in the same room, over WebSocket. Comments can be added, edited, and removed; changes appear immediately in every browser using the same room URL. Optionally, text being typed is previewed live for other participants.
+
+Repository: [github.com/relion/WatchCast](https://github.com/relion/WatchCast)
+
+The home page (`/`) lists the main apps:
+
+- **Comments** — chat rooms keyed by `?title=…`
+- **Bible English Search (TNC)** — Tanach search UI
+- **Monitor** — active rooms and participants
 
 ### Installation
 
 1. Clone: `git clone https://github.com/relion/WatchCast.git` and `cd WatchCast`
 2. Install dependencies: `npm install --legacy-peer-deps`
-3. Configure environment: copy `.env.example` to `.env` and set your values
+3. Configure environment: copy `.env.example` to `.env` and set your values (MongoDB, `PORT`, etc.)
 4. Development (single server + Vite HMR): `npm run dev`
-5. Open: http://localhost:8089/comments?title=test_room (home: http://localhost:8089/)
+5. Open: [http://localhost:8089/comments?title=test_room](http://localhost:8089/comments?title=test_room) (home: [http://localhost:8089/](http://localhost:8089/))
 6. Production: `npm run build` then `npm start` (or PM2 via `npm run server:pm2`)
 
-**VPS deployment (install, PM2, updates):** see [`DEPLOY-VPS.md`](DEPLOY-VPS.md).
+**VPS deployment (install, PM2, Nginx, updates):** see [`DEPLOY-VPS.md`](DEPLOY-VPS.md).
 
-**Note:** Modern layout is `client/` + `server/` + `shared/` (FaithBit-style). Legacy `frontend/` and `backend/` are under `legacy/` if present. See `README-STRUCTURE.md`.
+**Layout:** `client/` + `server/` + `shared/` (Vite + React 18, Express, WebSocket). Legacy CRA code may live under `legacy/`. Details: [`README-STRUCTURE.md`](README-STRUCTURE.md).
 
 ## App snapshots
 
@@ -25,28 +31,20 @@ Also, the pre-typed text is (optionally) previewed in real-time in all other par
 
 ## Author
 
-Aryeh Tuchfeld (relion)
+Aryeh Tuchfeld ([relion](https://github.com/relion))
 
-based on [QCode.in](https://www.qcode.in/learn-react-by-creating-a-comment-app) tutorial.
+Based on the [QCode.in](https://www.qcode.in/learn-react-by-creating-a-comment-app) comment-app tutorial.
 
 ## Keywords
 
-chat, comments, solved, working, full-stack, react, node.js, websocket.
+chat, comments, full-stack, react, node.js, mongodb, websocket, watchcast
 
-### Enabling Browser Notifications
+### Enabling browser notifications
 
-For testing the Notifications on real hostname, you can enable: Insecure origins treated as secure in chrome://flags/
-or (when available) simpliy right click here:
+For testing notifications on a non-HTTPS hostname, you can use Chrome’s “Insecure origins treated as secure” flag (`chrome://flags/`), or allow the site when Chrome prompts:
 
 <img src="readme_images/enable_notifications_in_chrome.png" title="Enable Notifications in Chrome">
 
-### Configure on AWS WebSocekt
+## Live demo
 
-1. The WebSocket Server is set to port: 3030 (you can choose a differnt number).
-2. See my video instructions on How to Configure the Node.js with WebSocket on AWS Elastic Beanstalk:
-
-   [![](http://img.youtube.com/vi/E_-mBnRHsYc/0.jpg)](http://www.youtube.com/watch?v=E_-mBnRHsYc "Configuring Node.js Server with WebSocket on AWS Elastic Beanstalk")
-
-## Live Demo
-
-[Click here](http://watchcast.live/comments?title=public_room)
+[faithbit.live — comments test room](https://faithbit.live/comments/?title=test_room)
