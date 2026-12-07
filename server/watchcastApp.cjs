@@ -551,11 +551,21 @@ http_server.post(
   }
 );
 
-const cmsSongsPagePath = path.join(serverPublicDir, "csm", "Aryeh_FL_Songs.htm");
-if (fs.existsSync(cmsSongsPagePath)) {
-  http_server.get("/csm/Aryeh_FL_Songs", (req, res) => {
+const cmsSongsIndexPath = path.join(
+  serverPublicDir,
+  "csm",
+  "Aryeh_FL_Songs",
+  "index.html"
+);
+if (fs.existsSync(cmsSongsIndexPath)) {
+  const sendCmsSongsPage = (req, res) => {
     res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
-    res.sendFile(cmsSongsPagePath);
+    res.type("html").sendFile(cmsSongsIndexPath);
+  };
+  http_server.get("/csm/Aryeh_FL_Songs", sendCmsSongsPage);
+  http_server.get("/csm/Aryeh_FL_Songs/", sendCmsSongsPage);
+  http_server.get("/csm/Aryeh_FL_Songs.htm", (req, res) => {
+    res.redirect(301, "/csm/Aryeh_FL_Songs");
   });
 }
 

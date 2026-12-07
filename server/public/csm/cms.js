@@ -842,7 +842,9 @@ if (do_edit && cmsIsLocalhost()) {
 }
 
 // Set page_id for this page (global variable)
-page_id = "AryehFLKaraokeVideo";
+page_id =
+  (document.body && document.body.getAttribute("data-cms-page-id")) ||
+  "AryehFLKaraokeVideo";
 
 // Initialize videos after page_id is set
 if (typeof page_id !== 'undefined' && typeof read_or_save_vid_json === 'function') {
