@@ -67,7 +67,7 @@ if (process.env.SEND_STARTUP_EMAIL === "true") {
   });
 }
 
-var tnc = require("./tnc.js");
+var tnc = require("./tnc.cjs");
 
 const faithbit_db_name = "faithbit";
 var fb_dbo;
