@@ -1,5 +1,6 @@
 import express, { type Express, type Request, type Response } from "express";
 import fs from "fs";
+import os from "os";
 import path from "path";
 import { fileURLToPath } from "url";
 import { createServer as createViteServer, createLogger } from "vite";
@@ -19,6 +20,22 @@ export function log(message: string, source = "express") {
     hour12: true,
   });
   console.log(`${t} [${source}] ${message}`);
+}
+
+/** First non-loopback IPv4 (for LAN URLs on phone/tablet same Wi‑Fi). */
+export function getLanIpv4(): string | undefined {
+  const nets = os.networkInterfaces();
+  for (const ifaces of Object.values(nets)) {
+    if (!ifaces) continue;
+    for (const addr of ifaces) {
+      const isIpv4 =
+        addr.family === "IPv4" || String(addr.family) === "4";
+      if (isIpv4 && !addr.internal) {
+        return addr.address;
+      }
+    }
+  }
+  return undefined;
 }
 
 const SPA_PREFIX = /^\/(comments|monitor|tnc)(\/|$)/i;

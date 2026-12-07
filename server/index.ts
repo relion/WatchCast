@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import { createServer } from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { setupVite, serveStatic, log } from "./vite.js";
+import { setupVite, serveStatic, log, getLanIpv4 } from "./vite.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
@@ -33,9 +33,15 @@ const isDev = process.env.NODE_ENV === "development";
   }
 
   server.listen(port, () => {
-    log(`WatchCast running at http://localhost:${port}/`);
+    log(`WatchCast serving on http://localhost:${port}`);
+    const lan = getLanIpv4();
+    if (lan) {
+      log(`LAN access: http://${lan}:${port}`);
+    }
     if (isDev) {
-      log(`Try comments: http://localhost:${port}/comments?title=test_room`);
+      log(
+        `Try comments: http://localhost:${port}/comments?title=test_room`,
+      );
     }
     // PM2 ecosystem.config.cjs sets wait_ready: true
     if (typeof process.send === "function") {
