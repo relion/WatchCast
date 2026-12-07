@@ -9,8 +9,20 @@ PM2: **`WatchCast`** → `dist/index.js` (אחרי `npm run build`)
 
 ```bash
 cd ~/apps
-git clone https://github.com/relion/WatchCast.git WatchCast
+git clone -b main https://github.com/relion/WatchCast.git WatchCast
 cd WatchCast
+```
+
+**חשוב:** הענף הפעיל ב־GitHub הוא **`main`**. אם בתיקייה אתה על `master` ב־`8b4c027` ומעלה — `git pull` לא יביא עדכונים. פעם אחת:
+
+```bash
+git fetch origin && git checkout -B main origin/main
+```
+
+---
+
+```bash
+cd ~/apps/WatchCast
 
 npm install --legacy-peer-deps
 cp .env.example .env    # ערוך PORT, Mongo, SESSION_SECRET וכו'
@@ -31,7 +43,7 @@ pm2 startup             # פעם אחת — הרץ את הפקודה ש-PM2 מד
 
 ```bash
 cd ~/apps/WatchCast
-git pull
+git pull origin main
 # npm install --legacy-peer-deps   # רק אם השתנה package.json / lock
 npm run build
 pm2 restart WatchCast
@@ -42,9 +54,12 @@ pm2 restart WatchCast
 ## שימושי
 
 ```bash
-pm2 logs WatchCast
+pm2 logs WatchCast --lines 80
 pm2 status
 npm run server:pm2:stop
+curl -sI "http://127.0.0.1:$PORT/"    # PORT מ-.env
 ```
+
+אם PM2 מציג **`launching`** ו־↺ עולה — בדוק לוגים; אחרי `npm run build` האפליקציה שולחת `ready` ל־PM2 (`wait_ready` ב־`ecosystem.config.cjs`).
 
 **לא בייצור:** `npm run dev` (רק מקומי).

@@ -37,5 +37,9 @@ const isDev = process.env.NODE_ENV === "development";
     if (isDev) {
       log(`Try comments: http://localhost:${port}/comments?title=test_room`);
     }
+    // PM2 ecosystem.config.cjs sets wait_ready: true
+    if (typeof process.send === "function") {
+      process.send("ready");
+    }
   });
 })();
