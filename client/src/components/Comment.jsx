@@ -139,8 +139,22 @@ export default class Comment extends Component {
                 message
                   .replace(/\s/g, "$SPACE$") // note: this should be the first replace.
                   .replace(
-                    /(^|\$SPACE\$)((https?:\/\/)?[\w]+\.[\w]+(\.[\w]+|\/)[^\s\$]+?)(\$SPACE\$|$)/gi,
-                    "$1<a href='$2' target='_blank'>$2</a>$5"
+                    /(^|\$SPACE\$)((?:https?:\/\/)?(?:[\w-]+\.)+[\w-]{2,}(?::\d+)?(?:\/[^\s\$]*)?)(\$SPACE\$|$)/gi,
+                    (_, before, url, after) => {
+                      const href = /^https?:\/\//i.test(url)
+                        ? url
+                        : "https://" + url;
+                      const safeHref = href.replace(/'/g, "&#39;");
+                      return (
+                        before +
+                        "<a href='" +
+                        safeHref +
+                        "' target='_blank' rel='noopener noreferrer'>" +
+                        url +
+                        "</a>" +
+                        after
+                      );
+                    }
                   )
                   .replace(/\*([^\*]+)\*/g, "<b>$1</b>")
                   .replace(
