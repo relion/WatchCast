@@ -39,12 +39,6 @@ Based on the [QCode.in](https://www.qcode.in/learn-react-by-creating-a-comment-a
 
 chat, comments, full-stack, react, node.js, mongodb, websocket, watchcast
 
-### Enabling browser notifications
-
-For testing notifications on a non-HTTPS hostname, you can use Chrome’s “Insecure origins treated as secure” flag (`chrome://flags/`), or allow the site when Chrome prompts:
-
-<img src="readme_images/enable_notifications_in_chrome.png" title="Enable Notifications in Chrome">
-
 ## Live demo
 
 [faithbit.live — comments test room](https://faithbit.live/comments/?title=test_room)
