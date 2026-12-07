@@ -761,8 +761,20 @@ function cmsOnGoogleSignedIn(email) {
   if (!cmsIsEditorEmail(email)) {
     do_edit = false;
     if (typeof gsi !== "undefined" && gsi) {
-      gsi.textContent =
-        "Signed in, but this Google account does not have CMS edit access.";
+      var displayName = email;
+      if (
+        typeof google_user_profile !== "undefined" &&
+        google_user_profile &&
+        google_user_profile.getName
+      ) {
+        displayName = google_user_profile.getName() || email;
+      }
+      gsi.innerHTML =
+        "Signed in as <b>" +
+        displayName +
+        "</b> (<span style='color:blue'>" +
+        email +
+        "</span>). This Google account does not have CMS edit access.";
     }
   }
   read_or_save_vid_json(true);
