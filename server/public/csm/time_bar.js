@@ -160,7 +160,7 @@ function add_mark(mark_button_el) {
 function update_time_mark_buttons_ar(vid_el) {
   vid_el.time_mark_buttons_ar = [];
   var time_mark_button_ar_el =
-    vid_el.parentNode.getElementsByClassName("MarkerButton");
+    vid_el.parentNode.getElementsByClassName("cms-video__mark-label");
   for (var i = 0; i < time_mark_button_ar_el.length; i++) {
     var time_mark_button_el = time_mark_button_ar_el[i];
     vid_el.time_mark_buttons_ar.push(time_mark_button_el);

@@ -6,7 +6,7 @@
     str = "Ended: " + dt;
     this.play_pause_button.innerText = "Play";
   }
-  this.controls_line_div.getElementsByClassName("currentTime")[0].innerText =
+  this.controls_line_div.getElementsByClassName("cms-video__clock")[0].innerText =
     str;
   //
   time_bar_video_durationchanged_handler(this);
@@ -59,19 +59,38 @@ var vid_error_handler = function (e) {
   err_msg =
     "error.code: " + this.error.code + " details: " + this.error.message;
   var d = document.createElement("div");
-  d.setAttribute("style", "margin-top: 18px;");
+  d.setAttribute("class", "cms-video__error-wrap");
   var s = document.createElement("span");
   d.appendChild(s);
-  s.setAttribute("class", "err_line");
+  s.setAttribute("class", "cms-video__error");
   s.innerHTML =
-    "Error in " + this.id + ": <span class='err_msg'>" + err_msg + "</span>";
+    "Error in " +
+    this.id +
+    ": <span class='cms-video__error-detail'>" +
+    err_msg +
+    "</span>";
   this.parentElement.parentElement.replaceChild(d, this.parentElement);
   available_videos--;
   update_available_videos();
 };
 
+function cmsVideoListEl() {
+  return (
+    document.getElementById("cms-video-list") || document.body
+  );
+}
+
+function cmsVideoCountEl() {
+  return (
+    document.getElementById("cms-video-count") ||
+    document.getElementById("videos_avalable_info")
+  );
+}
+
 function update_available_videos() {
-  document.getElementById("videos_avalable_info").innerText =
+  var countEl = cmsVideoCountEl();
+  if (!countEl) return;
+  countEl.innerText =
     available_videos +
     (available_videos == total_videos ? "" : " / " + total_videos) +
     " videos available.";
@@ -125,31 +144,31 @@ function add_videos(parent) {
   for (v_i = 0; v_i < global_vid_json.length; v_i++) {
     var v_json = global_vid_json[v_i];
     //
-    var v_container = document.createElement("div");
+    var v_container = document.createElement("article");
+    v_container.setAttribute("class", "cms-video");
     parent.appendChild(v_container);
     //
     var v_h1 = document.createElement("h1");
-    v_h1.setAttribute("style", "margin: 18px 0 4px 0;");
+    v_h1.setAttribute("class", "cms-video__title");
+    v_h1.setAttribute("dir", "auto");
     v_h1.innerHTML = v_json.h1;
     v_container.appendChild(v_h1);
     //
-    var v_h2 = document.createElement("div");
-    v_h2.setAttribute(
-      "style",
-      "direction: rtl; text-align: left; margin-bottom: 6px; font-weight: bold; font-size: 1.5em;"
-    );
+    var v_h2 = document.createElement("p");
+    v_h2.setAttribute("class", "cms-video__date");
+    v_h2.setAttribute("dir", "auto");
     v_h2.innerHTML = v_json.h2;
     v_container.appendChild(v_h2);
     //
     if (v_json.header_div != null) {
       var header_div = document.createElement("div");
-      header_div.setAttribute("style", "padding-bottom: 12px;");
+      header_div.setAttribute("class", "cms-video__prologue");
       header_div.innerHTML = v_json.header_div;
       v_container.appendChild(header_div);
     }
     //
     var v = document.createElement("video");
-    v.setAttribute("class", "video");
+    v.setAttribute("class", "cms-video__player");
     //v.setAttribute("z-index", -5);
     v.v_i = v_i;
     v.json = v_json;
@@ -195,10 +214,8 @@ function add_videos(parent) {
     v_container.appendChild(controls_line_container);
     //
     var d3 = document.createElement("div");
-    d3.setAttribute(
-      "style",
-      "position: relative; top: -" + (v.height + 30) + "px; height: 0px;"
-    );
+    d3.setAttribute("class", "cms-video__subtitle-overlay");
+    d3.style.top = "-" + (v.height + 30) + "px";
     var c = document.createElement("canvas");
     c.setAttribute("id", "c" + (v_i + 1));
     c.setAttribute("width", vid_width);
@@ -214,34 +231,36 @@ function add_videos(parent) {
     }
 
     var canvases_container = document.createElement("div");
-    canvases_container.setAttribute(
-      "style",
-      "position: relative; height: 20px;"
-    );
+    canvases_container.setAttribute("class", "cms-video__timebars");
     //
     var tree_menue_div = document.createElement("div");
+    tree_menue_div.setAttribute("class", "cms-video__timebar-layer");
     var ctb1 = _create_time_bar_canvas(0, "yellow");
     tree_menue_div.appendChild(ctb1);
     canvases_container.appendChild(tree_menue_div);
     //
-    var mark_container = document.createElement("div");
+    var timebar_marks_layer = document.createElement("div");
+    timebar_marks_layer.setAttribute("class", "cms-video__timebar-layer");
     var ctb2 = _create_time_bar_canvas(1, null);
-    mark_container.appendChild(ctb2);
-    canvases_container.appendChild(mark_container);
+    timebar_marks_layer.appendChild(ctb2);
+    canvases_container.appendChild(timebar_marks_layer);
     //
     var d10 = document.createElement("div");
+    d10.setAttribute("class", "cms-video__timebar-layer");
     var ctb3 = _create_time_bar_canvas(2, null);
     ctb3.v = v;
     d10.appendChild(ctb3);
     canvases_container.appendChild(d10);
     //
     var d12 = document.createElement("div");
+    d12.setAttribute("class", "cms-video__timebar-layer");
     var ctb4 = _create_time_bar_canvas(3, null);
     ctb4.v = v;
     d12.appendChild(ctb4);
     canvases_container.appendChild(d12);
     //
     var d11 = document.createElement("div");
+    d11.setAttribute("class", "cms-video__timebar-layer");
     var topmost_time_bar_canvas = _create_time_bar_canvas(4, null);
     topmost_time_bar_canvas.style.cursor = "pointer";
     topmost_time_bar_canvas.v = v;
@@ -265,7 +284,7 @@ function add_videos(parent) {
 
     var mark_container = document.createElement("div");
     mark_container.v = v;
-    mark_container.setAttribute("class", "mark_container");
+    mark_container.setAttribute("class", "cms-video__marks-panel");
     v.parentNode.appendChild(mark_container);
     v.mark_container = mark_container;
 
@@ -278,7 +297,7 @@ function add_videos(parent) {
       v.parentNode.appendChild(recommend_container);
       //
       var cat_header_container = document.createElement("div");
-      cat_header_container.setAttribute("class", "cat_path_line");
+      cat_header_container.setAttribute("class", "cms-video__category-line");
       var path_title = document.createElement("span");
       var path_container = document.createElement("span");
       if (v.json.cat_path_str != null) {
@@ -287,7 +306,7 @@ function add_videos(parent) {
         path_container.innerHTML = "Choose Category";
       }
       path_title.innerHTML = "Category:";
-      path_container.setAttribute("class", "pathContainer");
+      path_container.setAttribute("class", "cms-video__category-path");
       path_container.v = v;
       cat_header_container.appendChild(path_title);
       cat_header_container.appendChild(path_container);
@@ -314,9 +333,9 @@ function add_videos(parent) {
 function create_controls_lines(v) {
   var controls_line_container = document.createElement("div");
   v.controls_line_div = controls_line_container;
-  controls_line_container.setAttribute("class", "controls_line");
+  controls_line_container.setAttribute("class", "cms-video__controls");
   var currentTime_span = document.createElement("span");
-  currentTime_span.setAttribute("class", "currentTime");
+  currentTime_span.setAttribute("class", "cms-video__clock");
   controls_line_container.appendChild(currentTime_span);
   //
   var play_pause_button = create_next_video_control_button(
@@ -325,7 +344,7 @@ function create_controls_lines(v) {
     v
   );
   play_pause_button.onclick = play_pause_button_handler;
-  play_pause_button.setAttribute("style", "width: 55px;");
+  play_pause_button.classList.add("cms-video__control-btn--play");
   v.play_pause_button = play_pause_button;
 
   //
@@ -352,11 +371,14 @@ function create_controls_lines(v) {
       "Mark",
       v
     );
-    add_mark_button.setAttribute("class", "mark_button");
+    add_mark_button.setAttribute(
+      "class",
+      "cms-video__control-btn cms-video__control-btn--add-mark"
+    );
     add_mark_button.onclick = add_mark_button_click_handler;
     //
     var rotate_select = document.createElement("select");
-    rotate_select.setAttribute("class", "rotateSelect");
+    rotate_select.setAttribute("class", "cms-video__rotation-select");
     rotate_select.style.setProperty("margin", "0 0 0 5px");
     controls_line_container.appendChild(rotate_select);
     rotate_select.v = v;
@@ -381,14 +403,14 @@ function create_controls_lines(v) {
 
 function create_recommend_div() {
   var rec_div = document.createElement("div");
-  rec_div.setAttribute("class", "recommend_line");
+  rec_div.setAttribute("class", "cms-video__rating");
   rec_div.innerHTML = "Recommend: ";
   var span_el = document.createElement("span");
-  span_el.setAttribute("class", "grade_numbers_container");
+  span_el.setAttribute("class", "cms-video__rating-scores");
   var i;
   for (i = -5; i <= 5; i++) {
     var number_el = document.createElement("span");
-    number_el.setAttribute("class", "grade_number");
+    number_el.setAttribute("class", "cms-video__rating-score");
     number_el.innerHTML = i;
     span_el.appendChild(number_el);
     var input_radio_el = document.createElement("input");
@@ -461,15 +483,15 @@ function create_time_marks_buttons(v, edit_time) {
   if (do_edit) {
     var d5 = document.createElement("span");
     v.mark_container.appendChild(d5);
-    d5.setAttribute("class", "mark_header");
+    d5.setAttribute("class", "cms-video__marks-heading");
     d5.innerHTML = "Goto: ";
     //
     v.mark_container.appendChild(play_cb_el);
-    play_cb_el.setAttribute("class", "cms_cb");
+    play_cb_el.setAttribute("class", "cms-video__marks-checkbox");
     v.mark_container.appendChild(document.createTextNode("and play "));
 
     v.mark_container.appendChild(pause_cb_el);
-    pause_cb_el.setAttribute("class", "cms_cb");
+    pause_cb_el.setAttribute("class", "cms-video__marks-checkbox");
     v.mark_container.appendChild(
       document.createTextNode("pause at next timemark")
     );
@@ -479,10 +501,10 @@ function create_time_marks_buttons(v, edit_time) {
   for (var m_i = 0; m_i < v_json.time_marks.length; m_i++) {
     var m_o = v_json.time_marks[m_i];
     var mark_container_div = document.createElement("div");
-    mark_container_div.setAttribute("class", "mark_button");
+    mark_container_div.setAttribute("class", "cms-video__mark-row");
     var mark_button_el = document.createElement("input");
     mark_button_el.just_paused = 0;
-    mark_button_el.setAttribute("class", "markBtn");
+    mark_button_el.setAttribute("class", "cms-video__mark-label");
     mark_button_el.value = m_o.text;
     mark_button_el.v = v;
     mark_button_el.m_o = m_o;
@@ -495,14 +517,20 @@ function create_time_marks_buttons(v, edit_time) {
     if (do_edit) {
       //
       var delete_button_el = document.createElement("span");
-      delete_button_el.setAttribute("class", "deleteBtn generalBtn");
+      delete_button_el.setAttribute(
+        "class",
+        "cms-icon-btn cms-video__icon-btn--delete"
+      );
       delete_button_el.v = v;
       delete_button_el.m_o = m_o;
       delete_button_el.mark_container_div = mark_container_div;
       delete_button_el.onclick = mark_delete_button_click_handler;
       //
       var edit_button_el = document.createElement("span");
-      edit_button_el.setAttribute("class", "editBtn generalBtn");
+      edit_button_el.setAttribute(
+        "class",
+        "cms-icon-btn cms-video__icon-btn--edit"
+      );
       edit_button_el.mark_button_el = mark_button_el;
       edit_button_el.onclick = mark_edit_button_click_handler;
       //
@@ -515,7 +543,7 @@ function create_time_marks_buttons(v, edit_time) {
     }
     //
     var mark_time_el = document.createElement("span");
-    mark_time_el.setAttribute("class", "mark_time");
+    mark_time_el.setAttribute("class", "cms-video__mark-time");
     mark_time_el.innerHTML = m_o.time.toHHMMSS(true);
     //
     mark_container_div.appendChild(mark_button_el);
@@ -608,8 +636,9 @@ function mark_button_mouseleave_handler() {
 }
 
 function create_next_video_control_button(parent, txt, v) {
-  parent.appendChild(document.createTextNode(" "));
   var b = document.createElement("button");
+  b.setAttribute("type", "button");
+  b.setAttribute("class", "cms-video__control-btn");
   b.v = v;
   b.innerText = txt;
   parent.appendChild(b);
@@ -690,7 +719,7 @@ function read_or_save_vid_json(do_read) {
             global_vid_json = JSON.parse(resp);
             //alert("op: " + this.op + " set vid_json: " + resp);
           }
-          add_videos(document.body);
+          add_videos(cmsVideoListEl());
         } else {
           //alert("op: " + this.op + " returned: " + resp);
         }

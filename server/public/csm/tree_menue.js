@@ -29,14 +29,16 @@ function create_tree_menue(json) {
   // var json = JSON.parse(cat_json_str);
   var cat_root_ul = document.createElement("ul");
   cat_root_ul.style.display = "block"; // cat_root_ul.setAttribute("style", "display: block");
-  cat_root_ul.setAttribute("class", "catRootUl");
+  cat_root_ul.setAttribute("class", "cms-category-tree");
   do_cat_helper(json, cat_root_ul, cat_root_ul);
-  var carets = cat_root_ul.getElementsByClassName("caret");
+  var carets = cat_root_ul.getElementsByClassName("cms-category-tree__caret");
   for (var i = 0; i < carets.length; i++) {
     var caret = carets[i];
     caret.onclick = function () {
-      this.parentElement.querySelector(".nested").classList.toggle("active");
-      this.classList.toggle("caret-down");
+      this.parentElement
+        .querySelector(".cms-category-tree__children")
+        .classList.toggle("cms-category-tree__children--open");
+      this.classList.toggle("cms-category-tree__caret--expanded");
     };
   }
   return cat_root_ul;
@@ -53,23 +55,23 @@ function do_cat_helper(json, ul) {
       addEditButtons(node);
     } else {
       // Folder (Directory)
-      node.setAttribute("class", "catFolder");
+      node.setAttribute("class", "cms-category-tree__folder");
       var caret = document.createElement("span");
-      caret.setAttribute("class", "caret");
+      caret.setAttribute("class", "cms-category-tree__caret");
       caret.appendChild(document.createTextNode(jsonNode.dname));
       node.appendChild(caret);
       ul.appendChild(node);
       addEditButtons(node);
       var innerUl = document.createElement("ul");
-      innerUl.setAttribute("class", "nested");
+      innerUl.setAttribute("class", "cms-category-tree__children");
       node.appendChild(innerUl);
       do_cat_helper(jsonNode.content, innerUl);
     }
   }
 
   function addEditButtons(node) {
-    var editBtnClass = "editBtn editTreelBtn";
-    var deleteBtnClass = "deleteBtn editTreelBtn";
+    var editBtnClass = "cms-category-tree__rename";
+    var deleteBtnClass = "cms-icon-btn cms-video__icon-btn--delete";
     var deleteBtn = document.createElement("span");
     var editBtn = document.createElement("span");
     deleteBtn.setAttribute("class", deleteBtnClass);
@@ -97,9 +99,9 @@ function do_cat_helper(json, ul) {
       editInput.onkeydown = function (e) {
         // Enter is pressed
         if (e.keyCode == 13) {
-          if (this.editBtn.node.classList.contains("catFile")) {
+          if (this.editBtn.node.classList.contains("cms-category-tree__file")) {
             this.editBtn.node.getElementsByClassName(
-              "fileContentWrapper"
+              "cms-category-tree__file-label"
             )[0].innerHTML = editInput.value;
           } else {
             this.editBtn.node.firstChild.innerHTML = editInput.value;
@@ -121,10 +123,10 @@ function do_cat_helper(json, ul) {
 
   function addFileNode(node, jsonNode) {
     nodeWraperElement = document.createElement("span");
-    nodeWraperElement.setAttribute("class", "fileContentWrapper");
+    nodeWraperElement.setAttribute("class", "cms-category-tree__file-label");
     nodeWraperElement.appendChild(document.createTextNode(jsonNode));
     node.appendChild(nodeWraperElement);
-    node.setAttribute("class", "catFile");
+    node.setAttribute("class", "cms-category-tree__file");
     nodeWraperElement.onclick = fileNode_onclick;
   }
 
@@ -138,10 +140,16 @@ function do_cat_helper(json, ul) {
   var buttons = document.createElement("li");
 
   var addFile = document.createElement("span");
-  addFile.setAttribute("class", "addFileBtn generalBtn");
+  addFile.setAttribute(
+    "class",
+    "cms-category-tree__add-file cms-icon-btn"
+  );
 
   var addDir = document.createElement("span");
-  addDir.setAttribute("class", "addDirBtn generalBtn");
+  addDir.setAttribute(
+    "class",
+    "cms-category-tree__add-folder cms-icon-btn"
+  );
 
   var input = document.createElement("input");
   input.setAttribute("type", "text");
@@ -186,14 +194,14 @@ function do_cat_helper(json, ul) {
         addEditButtons(node);
         ul.insertBefore(node, buttons);
       } else if (type == "dir") {
-        node.setAttribute("class", "catFolder");
+        node.setAttribute("class", "cms-category-tree__folder");
         var caret = document.createElement("span");
-        caret.setAttribute("class", "caret");
+        caret.setAttribute("class", "cms-category-tree__caret");
         caret.appendChild(document.createTextNode(this.value));
         node.appendChild(caret);
         ul.appendChild(node);
         var innerUl = document.createElement("ul");
-        innerUl.setAttribute("class", "nested");
+        innerUl.setAttribute("class", "cms-category-tree__children");
         node.appendChild(innerUl);
         ul.insertBefore(node, buttons);
         do_cat_helper([], innerUl);
@@ -222,8 +230,10 @@ function do_cat_helper(json, ul) {
 
 function toggleFolderView(caret) {
   caret.addEventListener("click", function () {
-    this.parentElement.querySelector(".nested").classList.toggle("active");
-    this.classList.toggle("caret-down");
+    this.parentElement
+      .querySelector(".cms-category-tree__children")
+      .classList.toggle("cms-category-tree__children--open");
+    this.classList.toggle("cms-category-tree__caret--expanded");
   });
 }
 
@@ -232,8 +242,10 @@ function getFilePathString(node) {
   var catPath = [];
   while (true) {
     x = x.parentNode;
-    if (x.classList.contains("catFolder")) {
-      catPath.unshift(x.getElementsByClassName("caret")[0].innerHTML);
+    if (x.classList.contains("cms-category-tree__folder")) {
+      catPath.unshift(
+        x.getElementsByClassName("cms-category-tree__caret")[0].innerHTML
+      );
     } else if (x == cat_root_ul) {
       break;
     }
@@ -254,14 +266,15 @@ function cat_to_json(ul) {
 function cat_to_json_helper(ul, json) {
   for (var i = 0; i < ul.childNodes.length; i++) {
     var child = ul.childNodes[i];
-    if (child.className == "catFile") {
+    if (child.className == "cms-category-tree__file") {
       json.push(child.innerHTML);
-    } else if (child.className == "catFolder") {
+    } else if (child.className == "cms-category-tree__folder") {
       var dir = {};
-      dir.dname = child.getElementsByClassName("caret")[0].innerHTML;
+      dir.dname = child.getElementsByClassName("cms-category-tree__caret")[0]
+        .innerHTML;
       var dir_content = [];
       cat_to_json_helper(
-        child.getElementsByClassName("nested")[0],
+        child.getElementsByClassName("cms-category-tree__children")[0],
         dir_content
       );
       dir.content = dir_content;
