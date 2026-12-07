@@ -65,6 +65,10 @@ export default class DefaultPage extends React.Component {
               <div style={{ fontSize: "0.9em", color: "#666", marginTop: "5px" }}>
                 Monitor active rooms and participants
               </div>
+              <div style={{ fontSize: "0.9em", color: "#666", marginTop: "5px" }}>
+                The project is on{" "}
+                <a href="https://github.com/relion/react-comments-chat">GitHub</a>
+              </div>
             </li>
             <li style={{ marginBottom: "15px" }}>
               <a
