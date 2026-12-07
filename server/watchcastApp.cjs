@@ -470,6 +470,83 @@ http_server.get("/", function (req, res) {
 
 // Static CMS assets (csm, DATA, frequency-test)
 const serverPublicDir = path.join(__dirname, "public");
+
+function cmStudioJsonFilePath(pageId) {
+  if (typeof pageId !== "string" || !/^[A-Za-z0-9_-]+$/.test(pageId)) {
+    return null;
+  }
+  return path.join(serverPublicDir, "DATA", "CMStudio", pageId + ".json");
+}
+
+function allowCmStudioJsonWrite(req) {
+  const host = (req.hostname || "").toLowerCase();
+  if (host === "localhost" || host === "127.0.0.1") return true;
+  const ip = req.ip || req.socket?.remoteAddress || "";
+  return ip === "127.0.0.1" || ip === "::1" || ip.includes("127.0.0.1");
+}
+
+http_server.get("/DATA/CMStudio/:pageId.json", (req, res) => {
+  const fp = cmStudioJsonFilePath(req.params.pageId);
+  if (!fp || !fs.existsSync(fp)) {
+    res.status(404).type("text/plain").send("does_not_exists");
+    return;
+  }
+  res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+  res.type("application/json");
+  res.sendFile(fp);
+});
+
+http_server.post(
+  "/DATA/CMStudio/:pageId.json",
+  express.text({ type: "*/*", limit: "32mb" }),
+  (req, res) => {
+    if (!allowCmStudioJsonWrite(req)) {
+      res.status(403).type("text/plain").send("CMS save is allowed on localhost only");
+      return;
+    }
+    const fp = cmStudioJsonFilePath(req.params.pageId);
+    if (!fp) {
+      res.status(400).type("text/plain").send("invalid page id");
+      return;
+    }
+    let body =
+      typeof req.body === "string"
+        ? req.body
+        : req.body && typeof req.body === "object"
+          ? JSON.stringify(req.body)
+          : "";
+    if (!body) {
+      res.status(400).type("text/plain").send("empty body");
+      return;
+    }
+    let parsed;
+    try {
+      parsed = JSON.parse(body);
+    } catch (e) {
+      res.status(400).type("text/plain").send("invalid json");
+      return;
+    }
+    fs.mkdirSync(path.dirname(fp), { recursive: true });
+    const pretty = JSON.stringify(parsed, null, 4);
+    fs.writeFile(fp, pretty + "\n", "utf8", (err) => {
+      if (err) {
+        console.error("CMStudio JSON write failed:", err.message);
+        res.status(500).type("text/plain").send(err.message);
+        return;
+      }
+      res.type("application/json").send(JSON.stringify({ ok: true }));
+    });
+  }
+);
+
+const cmsSongsPagePath = path.join(serverPublicDir, "csm", "Aryeh_FL_Songs.htm");
+if (fs.existsSync(cmsSongsPagePath)) {
+  http_server.get("/csm/Aryeh_FL_Songs", (req, res) => {
+    res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+    res.sendFile(cmsSongsPagePath);
+  });
+}
+
 if (fs.existsSync(serverPublicDir)) {
   http_server.use(express.static(serverPublicDir));
   console.log(`Server public files served from: ${serverPublicDir}`);

@@ -139,6 +139,7 @@ let observer = new IntersectionObserver((entries, observer) => {
 }, options);
 
 function add_videos(parent) {
+  parent.innerHTML = "";
   available_videos = total_videos = global_vid_json.length;
   var v_i;
   for (v_i = 0; v_i < global_vid_json.length; v_i++) {
@@ -705,6 +706,12 @@ function save_videos_json(where) {
   }
 }
 
+function cmStudioJsonUrl(pageId) {
+  return (
+    window.location.origin + "/DATA/CMStudio/" + encodeURIComponent(pageId) + ".json"
+  );
+}
+
 function read_or_save_vid_json(do_read) {
   var xhttp = new XMLHttpRequest();
 
@@ -717,11 +724,10 @@ function read_or_save_vid_json(do_read) {
             global_vid_json = JSON.parse(default_videos_json_str);
           } else {
             global_vid_json = JSON.parse(resp);
-            //alert("op: " + this.op + " set vid_json: " + resp);
           }
           add_videos(cmsVideoListEl());
-        } else {
-          //alert("op: " + this.op + " returned: " + resp);
+        } else if (this.op == "write") {
+          read_or_save_vid_json(true);
         }
       } else {
         alert("Http Response for: " + this.op + " - failed.");
@@ -729,45 +735,15 @@ function read_or_save_vid_json(do_read) {
     }
   };
 
-  var url = "cms_json.aspx?page_id=" + page_id;
-  var port = window.location.port || (window.location.protocol === "https:" ? "443" : "80");
-  console.log("location.hostname: " + location.hostname);
-  if (
-    location.hostname === "localhost" ||
-    location.hostname === "127.0.0.1"
-    // || window.location.href.indexOf("www.thevcard-local.net") > 0
-  ) {
-    // url = "http://www.thevcard.net/cms/" + url + "&caller=localhost";
-    port = window.location.port || "8089";
-  }
-
-  // Use the same protocol as the current page to avoid Mixed Content errors
-  var protocol = window.location.protocol;
-  var portStr = (port === "80" && protocol === "http:") || (port === "443" && protocol === "https:") || !port ? "" : ":" + port;
-  
-  url =
-    protocol + "//" +
-    location.hostname +
-    portStr +
-    "/DATA/CMStudio/" +
-    page_id +
-    ".json";
-
-  if (google_user_profile != null) {
-    url +=
-      "&id=" +
-      google_user_profile.getId() +
-      "&email=" +
-      google_user_profile.getEmail();
-  }
+  var url = cmStudioJsonUrl(page_id);
   if (do_read) {
     xhttp.op = "read";
-    xhttp.open("GET", url, true); // + "&op=read"
+    xhttp.open("GET", url + "?_=" + Date.now(), true);
     xhttp.send();
   } else {
-    // send vid_json to the server for saving.
     xhttp.op = "write";
-    xhttp.open("POST", url + "&op=write", true);
+    xhttp.open("POST", url, true);
+    xhttp.setRequestHeader("Content-Type", "application/json");
     var json_str = JSON.stringify(global_vid_json);
     xhttp.send(json_str);
   }
