@@ -2,81 +2,71 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Debug Backend",
       "type": "node",
       "request": "launch",
-      "runtimeExecutable": "node",
-      "cwd": "${workspaceFolder}/backend",
+      "name": "Debug Server (Development)",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["tsx", "server/index.ts"],
+      "cwd": "${workspaceFolder}",
+      "skipFiles": ["<node_internals>/**"],
+      "envFile": "${workspaceFolder}/.env",
       "env": {
         "NODE_ENV": "development"
       },
-      "envFile": "${workspaceFolder}/.env",
-      "program": "${workspaceFolder}/backend/app.js",
-      "console": "integratedTerminal",
+      "console": "internalConsole",
       "internalConsoleOptions": "neverOpen",
-      "skipFiles": [
-        "<node_internals>/**"
-      ],
       "sourceMaps": true,
-      "outputCapture": "std"
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/**",
+        "!**/node_modules/**"
+      ]
     },
     {
-      "name": "Debug Frontend",
-      "type": "chrome",
+      "type": "node",
       "request": "launch",
-      "url": "http://localhost:4000/comments?title=test_room",
-      "webRoot": "${workspaceFolder}/frontend",
-      "sourceMaps": true,
-      "preLaunchTask": "Start Frontend Dev Server",
-      "timeout": 60000,
-      "serverReadyAction": {
-        "pattern": "(Compiled successfully|webpack compiled|Local:.*http://localhost:4000)",
-        "uriFormat": "http://localhost:4000",
-        "action": "openExternally"
+      "name": "Debug Server (Production Build)",
+      "program": "${workspaceFolder}/dist/index.js",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "build",
+      "skipFiles": ["<node_internals>/**"],
+      "envFile": "${workspaceFolder}/.env",
+      "env": {
+        "NODE_ENV": "production"
       },
-      "sourceMapPathOverrides": {
-        "webpack:///src/*": "${webRoot}/src/*",
-        "webpack:///./*": "${webRoot}/*",
-        "webpack:///./~/*": "${webRoot}/node_modules/*",
-        "webpack:///*": "*"
-      }
+      "console": "internalConsole",
+      "internalConsoleOptions": "neverOpen",
+      "sourceMaps": true,
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/**",
+        "!**/node_modules/**"
+      ]
     },
     {
-      "name": "Debug Frontend (Manual Start)",
+      "type": "node",
+      "request": "launch",
+      "name": "Legacy — backend/app.js",
+      "program": "${workspaceFolder}/backend/app.js",
+      "cwd": "${workspaceFolder}/backend",
+      "envFile": "${workspaceFolder}/.env",
+      "console": "internalConsole",
+      "internalConsoleOptions": "neverOpen",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
       "type": "chrome",
       "request": "launch",
-      "url": "http://localhost:4000",
-      "webRoot": "${workspaceFolder}/frontend",
-      "sourceMaps": true,
-      "sourceMapPathOverrides": {
-        "webpack:///src/*": "${webRoot}/src/*",
-        "webpack:///./*": "${webRoot}/*",
-        "webpack:///./~/*": "${webRoot}/node_modules/*",
-        "webpack:///*": "*"
-      }
-    },
-    {
-      "name": "Debug Frontend (Attach)",
-      "type": "chrome",
-      "request": "attach",
-      "port": 9222,
-      "url": "http://localhost:4000",
-      "webRoot": "${workspaceFolder}/frontend",
-      "sourceMaps": true,
-      "sourceMapPathOverrides": {
-        "webpack:///src/*": "${webRoot}/src/*",
-        "webpack:///./*": "${webRoot}/*",
-        "webpack:///./~/*": "${webRoot}/node_modules/*",
-        "webpack:///*": "*"
-      }
+      "name": "Debug Client (Chrome)",
+      "url": "http://localhost:8089/comments?title=test_room",
+      "webRoot": "${workspaceFolder}/client/src",
+      "sourceMaps": true
     }
   ],
   "compounds": [
     {
-      "name": "Debug Both",
+      "name": "Debug Full Stack",
       "configurations": [
-        "Debug Backend",
-        "Debug Frontend"
+        "Debug Server (Development)",
+        "Debug Client (Chrome)"
       ],
       "stopAll": true
     }

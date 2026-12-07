@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>$OG_TITLE</title>
+    <link rel="icon" href="/images/WC_Logo.png" />
+    <meta property="og:title" content="$OG_TITLE" />
+    <meta property="og:description" content="$OG_DESCRIPTION" />
+    <meta property="og:image" content="$OG_IMAGE" />
+    <style>
+      body {
+        margin: 0;
+        padding: 20px;
+        font-family: sans-serif;
+        font-size: larger;
+      }
+      .page {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      h2 {
+        font-size: large;
+      }
+      .links {
+        list-style: none;
+        padding: 0;
+      }
+      .links li {
+        margin-bottom: 15px;
+      }
+      .links a {
+        font-size: 1.2em;
+        text-decoration: none;
+        color: #007bff;
+        font-weight: bold;
+      }
+      .links .hint {
+        font-size: 0.9em;
+        color: #666;
+        margin-top: 5px;
+      }
+      .logo {
+        padding-top: 4px;
+        margin-bottom: 30px;
+      }
+      .lang-only {
+        display: none;
+      }
+      html.lang-he .lang-only.lang-he,
+      html.lang-en .lang-only.lang-en {
+        display: block;
+      }
+      html.lang-he .welcome-line.lang-only.lang-he,
+      html.lang-en .welcome-line.lang-only.lang-en {
+        display: inline;
+      }
+      #lang-toggle {
+        position: fixed;
+        top: 10px;
+        inset-inline-end: 10px;
+        z-index: 1000;
+        width: 2.25rem;
+        height: 2.25rem;
+        padding: 0;
+        border: 1px solid #888;
+        border-radius: 4px;
+        background: #f5f5f5;
+        color: #222;
+        font-size: 1rem;
+        font-weight: bold;
+        line-height: 1;
+        cursor: pointer;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+      }
+      #lang-toggle:hover {
+        background: #e8e8e8;
+      }
+    </style>
+  </head>
+  <body>
+    <button
+      type="button"
+      id="lang-toggle"
+      title="English"
+      aria-label="Switch to English"
+    >
+      E
+    </button>
+
+    <div class="page">
+      <div class="welcome-line" style="margin-bottom: 20px">
+        <span class="lang-only lang-he">
+          ברוכים הבאים ל־<b>WatchCast</b> מאת
+          <a href="mailto:faithbit@gmail.com">אריה טוכפלד</a>.
+        </span>
+        <span class="lang-only lang-en">
+          Welcome to <b>WatchCast</b> by
+          <a href="mailto:faithbit@gmail.com">Aryeh Tuchfeld</a>.
+        </span>
+      </div>
+      <div class="logo">
+        <img src="/images/WC_Logo.png" alt="WatchCast Logo" />
+      </div>
+      <h2>
+        <span class="lang-only lang-he">דפים זמינים:</span>
+        <span class="lang-only lang-en">Available Pages:</span>
+      </h2>
+      <ul class="links">
+        <li>
+          <a href="/comments/?title=test_room">
+            <span class="lang-only lang-he">&#128172; חדר תגובות (2021)</span>
+            <span class="lang-only lang-en">&#128172; Comments Room (2021)</span>
+          </a>
+          <div class="hint">
+            <span class="lang-only lang-he"
+              >הצטרפו לחדרי דיון והשאירו תגובות</span
+            >
+            <span class="lang-only lang-en"
+              >Join discussion rooms and leave comments</span
+            >
+          </div>
+        </li>
+        <li>
+          <a href="/tnc">
+            <span class="lang-only lang-he"
+              >&#128214; חיפוש תנ״ך באנגלית (2021)</span
+            >
+            <span class="lang-only lang-en"
+              >&#128214; Bible English Search (2021)</span
+            >
+          </a>
+          <div class="hint">
+            <span class="lang-only lang-he">חיפוש התנ״ך באנגלית</span>
+            <span class="lang-only lang-en">Search the Bible in English</span>
+          </div>
+        </li>
+        <li>
+          <a href="/monitor">
+            <span class="lang-only lang-he">&#128202; ניטור (2021)</span>
+            <span class="lang-only lang-en">&#128202; Monitor (2021)</span>
+          </a>
+          <div class="hint">
+            <span class="lang-only lang-he"
+              >ניטור חדרים פעילים ומשתתפים</span
+            >
+            <span class="lang-only lang-en"
+              >Monitor active rooms and participants</span
+            >
+          </div>
+          <div class="hint">
+            <span class="lang-only lang-he">
+              הפרויקט נמצא ב־
+              <a href="https://github.com/relion/react-comments-chat">GitHub</a>
+            </span>
+            <span class="lang-only lang-en">
+              The project is on
+              <a href="https://github.com/relion/react-comments-chat">GitHub</a>
+            </span>
+          </div>
+        </li>
+        <li>
+          <a href="/csm/Aryeh_FL_Songs.htm">
+            <span class="lang-only lang-he"
+              >&#127925; הפקות השירים שלי (2019-2026)</span
+            >
+            <span class="lang-only lang-en"
+              >&#127925; My Songs Productions (2019-2026)</span
+            >
+          </a>
+          <div class="hint">
+            <span class="lang-only lang-he"
+              >שירי FL Studio, קריוקים וקליפי הצגה</span
+            >
+            <span class="lang-only lang-en"
+              >FL Studio songs and Karaokes with presentation clips</span
+            >
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <script>
+      (function () {
+        var STORAGE_KEY = "watchcast_home_lang";
+        var html = document.documentElement;
+        var btn = document.getElementById("lang-toggle");
+
+        function applyLang(lang) {
+          var isHe = lang === "he";
+          html.lang = lang;
+          html.dir = isHe ? "rtl" : "ltr";
+          html.classList.remove("lang-he", "lang-en");
+          html.classList.add(isHe ? "lang-he" : "lang-en");
+          btn.textContent = isHe ? "E" : "\u05E2";
+          btn.title = isHe ? "English" : "\u05E2\u05D1\u05E8\u05D9\u05EA";
+          btn.setAttribute(
+            "aria-label",
+            isHe ? "Switch to English" : "Switch to Hebrew"
+          );
+          try {
+            localStorage.setItem(STORAGE_KEY, lang);
+          } catch (e) {}
+        }
+
+        var saved = null;
+        try {
+          saved = localStorage.getItem(STORAGE_KEY);
+        } catch (e) {}
+        applyLang(saved === "en" ? "en" : "he");
+
+        btn.addEventListener("click", function () {
+          applyLang(html.lang === "he" ? "en" : "he");
+        });
+      })();
+    </script>
+  </body>
+</html>

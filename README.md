@@ -6,17 +6,16 @@ Also, the pre-typed text is (optionally) previewed in real-time in all other par
 
 ### Installation
 
-1.  Clone this repo and cd into it.
-2.  Install dependencies: `npm run install:all`
-3.  Configure environment: Copy `.env.example` to `.env` and set your values
-4.  Run backend: `npm run start:backend` (or `cd backend && npm start`)
-5.  Run frontend (development): `npm run start:frontend` (or `cd frontend && npm start`)
-6.  Or run both: `npm run start:dev`
-7.  Use the link with a title: http://localhost:8089/comments/?title=test_room
-8.  or possibly for a pre set user: http://localhost:8089/comments/?title=test_room&name=jonny
-9.  also browse : http://localhost:8089/monitor
+1. Clone this repo and cd into it.
+2. Install dependencies: `npm install --legacy-peer-deps`
+3. Configure environment: copy `.env.example` to `.env` and set your values
+4. Development (single server + Vite HMR): `npm run dev`
+5. Open: http://localhost:8089/comments?title=test_room (home: http://localhost:8089/)
+6. Production: `npm run build` then `npm start` (or PM2 via `npm run server:pm2`)
 
-**Note:** The project has been restructured with `backend/` and `frontend/` folders. See `README-STRUCTURE.md` for details.
+**VPS deployment (install, PM2, updates):** see [`DEPLOY-VPS.md`](DEPLOY-VPS.md).
+
+**Note:** Modern layout is `client/` + `server/` + `shared/` (FaithBit-style). Legacy `frontend/` and `backend/` are under `legacy/` if present. See `README-STRUCTURE.md`.
 
 ## App snapshots
 

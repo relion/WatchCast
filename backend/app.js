@@ -173,12 +173,32 @@ http_server.use(
   })
 );
 
-// Frontend directory configuration
-const buildDir = path.join(__dirname, "..", "frontend", "build");
-const srcDir = path.join(__dirname, "..", "frontend", "src");
-const frontendStaticDir = (process.env.NODE_ENV === "production" || fs.existsSync(buildDir))
-  ? buildDir
-  : srcDir;
+// Frontend directory configuration (post-migration: client/ + dist/public)
+const projectRootEarly = path.resolve(__dirname, "..");
+const buildDir = path.join(projectRootEarly, "dist", "public");
+const legacyBuildDir = path.join(projectRootEarly, "legacy", "frontend", "build");
+const oldBuildDir = path.join(projectRootEarly, "frontend", "build");
+const clientDir = path.join(projectRootEarly, "client");
+
+function firstExistingPath(candidates) {
+  for (var i = 0; i < candidates.length; i++) {
+    if (fs.existsSync(candidates[i])) return candidates[i];
+  }
+  return null;
+}
+
+function resolveSpaIndexPath() {
+  // Prefer built bundles (work without Vite). client/index.html needs npm run dev.
+  return firstExistingPath([
+    path.join(buildDir, "index.html"),
+    path.join(legacyBuildDir, "index.html"),
+    path.join(oldBuildDir, "index.html"),
+    path.join(projectRootEarly, "legacy", "frontend", "public", "index.html"),
+  ]);
+}
+
+const frontendStaticDir =
+  firstExistingPath([buildDir, legacyBuildDir, oldBuildDir]) || clientDir;
 
 // Templates directory for server-side HTML templates
 const templatesDir = path.join(__dirname, "templates");
@@ -254,7 +274,7 @@ const wss = new WebSocket.Server({
 console.log(`WebSocket Server is attached to HTTP server, accepting connections on path: ${ws_path}/* (port ${http_server.get("port")})`);
 
 wss.on("error", (error) => {
-  console.log("WebSocket.Server Error.");
+  console.error("WebSocket server error:", error.message);
 });
 
 wss.on("connection", function connection(ws, req) {
@@ -278,9 +298,16 @@ wss.on("connection", function connection(ws, req) {
   if (app_name == "/Monitor/") {
     ws_by_id[browser_id].room_title = app_name;
     browsers_ids_by_title[app_name][browser_id] = ws;
-    var fname = path.join(__dirname, "..", "frontend", "src", "aryeh_ip.txt");
-    //console.log("Writing to: " + fname);
-    fs.writeFileSync(fname, app_ip);
+    var fname = firstExistingPath([
+      path.join(projectRootEarly, "client", "src", "aryeh_ip.txt"),
+      path.join(projectRootEarly, "legacy", "frontend", "src", "aryeh_ip.txt"),
+    ]) || path.join(projectRootEarly, "client", "src", "aryeh_ip.txt");
+    try {
+      fs.mkdirSync(path.dirname(fname), { recursive: true });
+      fs.writeFileSync(fname, app_ip);
+    } catch (ex) {
+      console.warn("Monitor: could not write aryeh_ip.txt:", ex.message);
+    }
   }
 
   ws.on("message", function (msg) {
@@ -363,8 +390,14 @@ wss.on("connection", function connection(ws, req) {
     );
     delete ws_by_id[browser_id];
     delete all_participants[browser_id];
-    if (browsers_ids_by_title["/Monitor/"][browser_id] != undefined)
-      delete browsers_ids_by_title["/Monitor/"][browser_id];
+    var closed_room = ws.room_title;
+    if (
+      closed_room &&
+      browsers_ids_by_title[closed_room] &&
+      browsers_ids_by_title[closed_room][browser_id] != undefined
+    ) {
+      delete browsers_ids_by_title[closed_room][browser_id];
+    }
     broadcast(ws.room_title, browser_id, {
       op: "client_left",
       browser_id: browser_id,
@@ -453,52 +486,16 @@ http_server.get("*", function (req, res, next) {
   if (rel_url == "/handle_comments/") {
     handle_http_request(req, res);
   } else if (/^\/(tnc|comments|monitor)[\/]?$/i.test(rel_url)) {
-    // Prefer built HTML if build directory exists, otherwise use src
-    // Check for build/comments/index.html first, then build/index.html, then src/comments/index.html
-    const buildCommentsHtmlPath = path.join(buildDir, "comments", "index.html");
-    const buildRootHtmlPath = path.join(buildDir, "index.html");
-    const srcHtmlPath = path.join(srcDir, "comments", "index.html");
-    
-    // Check if we're trying to use a built HTML but build doesn't exist
-    if (fs.existsSync(srcHtmlPath) && !fs.existsSync(buildDir)) {
-      // In development without build, suggest using React dev server
-      const devMessage = `
-        <!DOCTYPE html>
-        <html>
-        <head><title>Development Mode - React Dev Server Required</title></head>
-        <body style="font-family: Arial; padding: 40px; max-width: 800px; margin: 0 auto;">
-          <h1>Development Mode</h1>
-          <p>The frontend needs to be built or run via the React development server.</p>
-          <h2>Option 1: Run React Dev Server (Recommended for Development)</h2>
-          <p>In a separate terminal, run:</p>
-          <pre style="background: #f5f5f5; padding: 15px; border-radius: 5px;">cd frontend
-npm start</pre>
-          <p>Then access the app at: <a href="http://localhost:3000/comments?title=${req.query.title || 'public_room'}&from=homepage">http://localhost:3000/comments?title=${req.query.title || 'public_room'}&from=homepage</a></p>
-          <h2>Option 2: Build Frontend for Production</h2>
-          <p>Run:</p>
-          <pre style="background: #f5f5f5; padding: 15px; border-radius: 5px;">cd frontend
-npm run build</pre>
-          <p><strong>Note:</strong> The build may fail due to outdated dependencies. Consider updating react-scripts.</p>
-        </body>
-        </html>
-      `;
-      res.send(devMessage);
-      res.end();
+    const filePath = resolveSpaIndexPath();
+    if (!filePath) {
+      res.status(503).send(
+        "SPA index.html not found. From project root run: npm install --legacy-peer-deps && npm run dev (recommended) or npm run build",
+      );
       return;
-    }
-    
-    // Prefer build/comments/index.html, then build/index.html, then src/comments/index.html
-    let filePath;
-    if (fs.existsSync(buildCommentsHtmlPath)) {
-      filePath = buildCommentsHtmlPath;
-    } else if (fs.existsSync(buildRootHtmlPath)) {
-      filePath = buildRootHtmlPath;
-    } else {
-      filePath = srcHtmlPath;
     }
     var html = fs.readFileSync(filePath, "utf8");
 
-    var html = replace_html(
+    html = replace_html(
       req,
       html,
       (/^\/comments/i.test(rel_url)
@@ -527,17 +524,18 @@ npm run build</pre>
     // For other unknown paths, serve default page template
     if (rel_url == "/") {
       // Static homepage (normal document scroll; React shell is for /comments, /tnc, /monitor)
-      const homePagePath = path.join(
-        __dirname,
-        "..",
-        "frontend",
-        "public",
-        "home-page.html"
-      );
-      const legacyHomePath = path.join(templatesDir, "pages", "home-page.html");
-      const filePath = fs.existsSync(homePagePath)
-        ? homePagePath
-        : legacyHomePath;
+      const homeCandidates = [
+        path.join(__dirname, "..", "server", "home-page.html"),
+        path.join(__dirname, "..", "legacy", "frontend", "public", "home-page.html"),
+        path.join(__dirname, "..", "frontend", "public", "home-page.html"),
+        path.join(templatesDir, "pages", "home-page.html"),
+      ];
+      const filePath = homeCandidates.find((p) => fs.existsSync(p));
+      if (!filePath) {
+        console.error("home-page.html not found. Tried:", homeCandidates);
+        res.status(500).send("Home page template missing");
+        return;
+      }
 
       let html = fs.readFileSync(filePath, "utf8");
       html = replace_html(
@@ -587,12 +585,16 @@ if (fs.existsSync(backendPublicDir)) {
   console.log(`Backend public files served from: ${backendPublicDir}`);
 }
 
-// Serve audio and images from frontend/public (if not in build)
-const frontendPublicDir = path.join(__dirname, "..", "frontend", "public");
-if (fs.existsSync(frontendPublicDir)) {
+// Serve audio and images from client/public (or legacy frontend/public)
+const frontendPublicDir = firstExistingPath([
+  path.join(clientDir, "public"),
+  path.join(projectRootEarly, "legacy", "frontend", "public"),
+  path.join(projectRootEarly, "frontend", "public"),
+]);
+if (frontendPublicDir) {
   http_server.use("/audio", express.static(path.join(frontendPublicDir, "audio")));
   http_server.use("/images", express.static(path.join(frontendPublicDir, "images")));
-  console.log(`Frontend public assets served from: ${frontendPublicDir}`);
+  console.log(`Client public assets served from: ${frontendPublicDir}`);
 }
 
 // Media directory configurable via MEDIA_DIR environment variable
@@ -611,10 +613,15 @@ if (fs.existsSync(media_dir)) {
   console.error(`Media directory not found at: ${media_dir}`);
 }
 
-// If build directory exists, also serve static assets from it (for /static/js/, /static/css/, etc.)
-if (fs.existsSync(buildDir)) {
+// Legacy CRA /static and Vite /assets from build output
+if (fs.existsSync(path.join(buildDir, "static"))) {
   http_server.use("/static", express.static(path.join(buildDir, "static")));
-  console.log(`Build static assets served from: ${path.join(buildDir, "static")}`);
+}
+if (fs.existsSync(path.join(buildDir, "assets"))) {
+  http_server.use("/assets", express.static(path.join(buildDir, "assets")));
+}
+if (fs.existsSync(path.join(legacyBuildDir, "static"))) {
+  http_server.use("/static", express.static(path.join(legacyBuildDir, "static")));
 }
 
 // Well-known directory (for SSL verification, etc.)
@@ -649,9 +656,12 @@ http_server.post("/webhooks", (req, res) => {
   res.end();
 });
 
-http_server.post("/handle_comments", (req, res) => {
+function route_handle_comments(req, res) {
   handle_http_request(req, res);
-});
+}
+
+http_server.get(["/handle_comments", "/handle_comments/"], route_handle_comments);
+http_server.post(["/handle_comments", "/handle_comments/"], route_handle_comments);
 
 function handle_http_request(req, res) {
   var op = req.query.op;
@@ -722,7 +732,8 @@ function handle_http_request(req, res) {
     });
 
     var participants = {};
-    for (var _browser_id in browsers_ids_by_title[room_title]) {
+    var room_browser_ids = browsers_ids_by_title[room_title] || {};
+    for (var _browser_id in room_browser_ids) {
       if (_browser_id == browser_id) continue;
       var all_participant = all_participants[_browser_id];
       if (all_participant == undefined) continue;

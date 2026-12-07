@@ -2,56 +2,17 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Start Frontend Dev Server",
+      "label": "build",
       "type": "shell",
-      "command": "npm",
-      "args": ["start"],
+      "command": "npm run build",
       "options": {
-        "cwd": "${workspaceFolder}/frontend"
+        "cwd": "${workspaceFolder}"
       },
-      "isBackground": true,
-      "problemMatcher": {
-        "owner": "custom",
-        "pattern": {
-          "regexp": "."
-        },
-        "background": {
-          "activeOnStart": true,
-          "beginsPattern": ".*",
-          "endsPattern": "(Compiled successfully|Compiled with warnings|Failed to compile|webpack compiled|Local:.*http://localhost:4000|On Your Network:)"
-        }
+      "group": {
+        "kind": "build",
+        "isDefault": true
       },
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "Start Backend Server",
-      "type": "shell",
-      "command": "npm",
-      "args": ["start"],
-      "options": {
-        "cwd": "${workspaceFolder}/backend"
-      },
-      "isBackground": true,
-      "problemMatcher": {
-        "pattern": {
-          "regexp": "^$",
-          "file": 1,
-          "location": 2,
-          "message": 3
-        },
-        "background": {
-          "activeOnStart": true,
-          "beginsPattern": ".*",
-          "endsPattern": "HTTP Server is running|WebSocket Server is listening"
-        }
-      },
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
+      "problemMatcher": []
     }
   ]
 }
