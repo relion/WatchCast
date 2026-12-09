@@ -7,6 +7,9 @@ import { setupVite, serveStatic, log, getLanIpv4 } from "./vite.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
+const eventLog = require(path.join(process.cwd(), "server", "eventLog.cjs")) as {
+  logServerEvent: (type: string, meta?: Record<string, unknown>) => void;
+};
 const watchcastPath = path.join(process.cwd(), "server", "watchcastApp.cjs");
 const { http_server, attachWebSockets } = require(watchcastPath) as {
   http_server: import("express").Express;
@@ -21,6 +24,8 @@ const server = createServer(http_server);
 const isDev = process.env.NODE_ENV === "development";
 
 (async () => {
+  const serveMode = isDev ? "vite" : "static";
+
   // Register /ws upgrades before Vite HMR attaches its own upgrade listener.
   attachWebSockets(server);
 
@@ -33,6 +38,10 @@ const isDev = process.env.NODE_ENV === "development";
   }
 
   server.listen(port, () => {
+    eventLog.logServerEvent("server_ready", {
+      port,
+      mode: serveMode,
+    });
     log(`WatchCast serving on http://localhost:${port}`);
     const lan = getLanIpv4();
     if (lan) {

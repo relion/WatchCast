@@ -8,7 +8,12 @@ if (envResult.error) {
   console.log(`✓ Loaded ${loadedVars} variable(s) from .env file`);
 }
 var os = require("os");
+const eventLog = require("./eventLog.cjs");
 console.log(`WatchCast Server has Started on ${os.hostname()} ...`);
+eventLog.logServerEvent("server_start", {
+  hostname: os.hostname(),
+  nodeEnv: process.env.NODE_ENV ?? "undefined",
+});
 const fs = require("fs");
 const path = require("path");
 const dns = require("dns");
@@ -78,9 +83,9 @@ MongoClient.connect(
     if (err) throw "Failed to connect to mongoDB: " + err;
     tnc.set_books_dbo(db.db("Books"));
     fb_dbo = db.db(faithbit_db_name);
-    console.log(
-      `MongoDB is connected on: ` + mongo_url.replace(/(?<=:)[^:]+(?=@)/, "xx") // hide the password
-    );
+    const mongoLogUrl = mongo_url.replace(/(?<=:)[^:]+(?=@)/, "xx");
+    console.log(`MongoDB is connected on: ` + mongoLogUrl);
+    eventLog.logServerEvent("mongo_connected", { url: mongoLogUrl });
   }
 );
 
@@ -96,26 +101,13 @@ if (process.env.PORT) {
 }
 http_server.set("port", port);
 
-// Log all requests for debugging (especially Facebook crawler)
 http_server.use((req, res, next) => {
-  const userAgent = req.headers['user-agent'] || '';
-  const ip = req.connection.remoteAddress || req.ip || 'unknown';
-  
-  // Log Facebook crawler requests
-  if (userAgent.includes('facebookexternalhit') || userAgent.includes('Facebot')) {
-    console.log('=== Facebook crawler detected ===');
-    console.log('User-Agent:', userAgent);
-    console.log('URL:', req.url);
-    console.log('IP:', ip);
-    console.log('Headers:', JSON.stringify(req.headers, null, 2));
-    console.log('================================');
+  eventLog.appendAccessLog(req);
+  const userAgent = req.headers["user-agent"] || "";
+  if (eventLog.isFacebookCrawler(userAgent)) {
+    eventLog.logFacebookCrawler(req);
   }
-  
-  // Log all requests to /csm/ path for debugging
-  if (req.url.includes('/csm/')) {
-    console.log('Request to /csm/ - User-Agent:', userAgent.substring(0, 100), 'IP:', ip);
-  }
-  
+  eventLog.logHttpPageEvent(req);
   next();
 });
 

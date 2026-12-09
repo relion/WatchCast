@@ -36,3 +36,4 @@ server/public/DATA/CMStudio/*old*.json
 /src/static/
 
 /logs/
+info.log
