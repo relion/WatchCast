@@ -97,7 +97,7 @@ function decodePathForLog(p) {
 function appendAccessLog(req) {
   const clientIp = getClientIp(req);
   const target = req.originalUrl || req.url || "";
-  const line = `${new Date().toISOString()} ${req.method} ${target} ip=${clientIp}\n`;
+  const line = `${formatJerusalemTs(new Date())} ${req.method} ${target} ip=${clientIp}\n`;
   void fs.promises.appendFile(accessLogPath, line).catch(() => undefined);
 }
 

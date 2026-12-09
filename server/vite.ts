@@ -13,7 +13,8 @@ const __dirname = path.dirname(__filename);
 const viteLogger = createLogger();
 
 export function log(message: string, source = "express") {
-  const t = new Date().toLocaleTimeString("en-US", {
+  const t = new Date().toLocaleString("en-US", {
+    timeZone: "Asia/Jerusalem",
     hour: "numeric",
     minute: "2-digit",
     second: "2-digit",
