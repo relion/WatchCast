@@ -226,6 +226,22 @@ function markWebSocketAlive(ws) {
   });
 }
 
+function wsLogPath(ws, json) {
+  return ws.room_title || (json && json.room_title) || "/ws";
+}
+
+function wsLogMessageMeta(json, ws, sender_name) {
+  var meta = { op: json.op, browser_id: ws.browser_id };
+  if (sender_name) meta.name = sender_name;
+  if (json.name) meta.name = json.name;
+  if (ws.room_title) meta.room = ws.room_title;
+  if (json.room_title) meta.room = json.room_title;
+  if (typeof json.entered_message === "string") {
+    meta.typingChars = json.entered_message.length;
+  }
+  return meta;
+}
+
 function startWebSocketHeartbeat(wss) {
   const interval = setInterval(function () {
     wss.clients.forEach(function (ws) {
@@ -280,6 +296,10 @@ wss.on("connection", function connection(ws, req) {
     browser_id: browser_id,
   };
   ws.send(JSON.stringify(ws_connected_json_data));
+  eventLog.logWebSocketEvent(app_ip, "connect", app_name, {
+    browser_id: browser_id,
+    app: app_name,
+  });
   ws_by_id[browser_id] = ws;
   all_participants[browser_id] = {
     ip: rAddr_to_ip(ws._socket.remoteAddress),
@@ -308,7 +328,16 @@ wss.on("connection", function connection(ws, req) {
     console.log(
       `got msg from browser_id: ${ws.browser_id} room: \`${ws.room_title}\` op: \`${json.op}\` name: \`${sender_name}\` json.room_title: \`${json.room_title || 'undefined'}\``
     );
-    //
+    var p_ip =
+      (all_participants[ws.browser_id] &&
+        all_participants[ws.browser_id].ip) ||
+      rAddr_to_ip(ws._socket.remoteAddress);
+    eventLog.logWebSocketEvent(
+      p_ip,
+      "message",
+      wsLogPath(ws, json),
+      wsLogMessageMeta(json, ws, sender_name)
+    );
     switch (json.op) {
       case "client_changed_name":
         all_participants[browser_id].name = json.name;
@@ -368,6 +397,15 @@ wss.on("connection", function connection(ws, req) {
   });
   ws.on("close", function () {
     var name = all_participants[ws.browser_id].name;
+    var close_ip =
+      (all_participants[ws.browser_id] &&
+        all_participants[ws.browser_id].ip) ||
+      rAddr_to_ip(ws._socket.remoteAddress);
+    eventLog.logWebSocketEvent(close_ip, "close", wsLogPath(ws, null), {
+      browser_id: ws.browser_id,
+      room: ws.room_title,
+      ...(name ? { name: name } : {}),
+    });
     console.log(
       "Client disconnected from room: `" +
         ws.room_title +

@@ -27,6 +27,10 @@ function eventLogPathForDate(date = new Date()) {
   return path.join(eventLogsDir, `events-${jerusalemDateYmd(date)}.log`);
 }
 
+function wsLogPathForDate(date = new Date()) {
+  return path.join(eventLogsDir, `ws-${jerusalemDateYmd(date)}.log`);
+}
+
 let eventLogsDirReady = null;
 function ensureEventLogsDir() {
   if (!eventLogsDirReady) {
@@ -37,11 +41,20 @@ function ensureEventLogsDir() {
   return eventLogsDirReady;
 }
 
-function appendEventLog(entry) {
-  const logPath = eventLogPathForDate();
+function appendJsonLogLine(logPath, entry) {
   void ensureEventLogsDir()
     .then(() => fs.promises.appendFile(logPath, `${JSON.stringify(entry)}\n`))
     .catch(() => undefined);
+}
+
+/** Low-frequency events: pages, server, Facebook, WS connect/close. */
+function appendEventLog(entry) {
+  appendJsonLogLine(eventLogPathForDate(), entry);
+}
+
+/** High-frequency WebSocket message traffic. */
+function appendWsEventLog(entry) {
+  appendJsonLogLine(wsLogPathForDate(), entry);
 }
 
 function logServerEvent(type, meta) {
@@ -173,14 +186,36 @@ function logFacebookCrawler(req) {
   });
 }
 
+/**
+ * WebSocket lifecycle / message (no full typing text or comment bodies).
+ * @param {"connect"|"message"|"close"} kind
+ */
+function logWebSocketEvent(clientIp, kind, pathLabel, meta) {
+  const safePath = decodePathForLog(pathLabel || "/ws");
+  const entry = {
+    ts: formatJerusalemTs(new Date()),
+    ip: clientIp || "unknown",
+    type: "ws_" + kind,
+    path: safePath,
+    ...(meta && typeof meta === "object" ? { meta } : {}),
+  };
+  if (kind === "message") {
+    appendWsEventLog(entry);
+  } else {
+    appendEventLog(entry);
+  }
+}
+
 module.exports = {
   appendAccessLog,
   appendEventLog,
+  appendWsEventLog,
   logServerEvent,
   getClientIp,
   decodePathForLog,
   logHttpPageEvent,
   isFacebookCrawler,
   logFacebookCrawler,
+  logWebSocketEvent,
   formatJerusalemTs,
 };
