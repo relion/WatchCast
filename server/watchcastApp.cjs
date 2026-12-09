@@ -28,7 +28,6 @@ eventLog.logServerEvent("server_start", {
 });
 const fs = require("fs");
 const path = require("path");
-const dns = require("dns");
 const dateFormat = require("dateformat");
 const DB_MONGO_LOCAL_PORT = process.env.DB_MONGO_LOCAL_PORT || 27017;
 
@@ -70,18 +69,40 @@ function sendmail(from, to, subject, text) {
   );
 }
 
+function getServerPublicIpv4List() {
+  var ips = [];
+  var nets = os.networkInterfaces();
+  for (var ifName in nets) {
+    var ifaces = nets[ifName];
+    if (!ifaces) continue;
+    for (var i = 0; i < ifaces.length; i++) {
+      var addr = ifaces[i];
+      var isIpv4 = addr.family === "IPv4" || String(addr.family) === "4";
+      if (isIpv4 && !addr.internal) {
+        ips.push(addr.address);
+      }
+    }
+  }
+  return ips;
+}
+
 // Email notification on server start (optional, controlled by environment)
 if (process.env.SEND_STARTUP_EMAIL === "true") {
-  dns.lookup(os.hostname(), function (err, local_host_ip, fam) {
-    if (!err) {
-      sendmail(
-        "WatchCast Sever <watchcast.project@gmail.com>",
-        "Aryeh Tuchfeld <faithbit@gmail.com>",
-        "WatchCast Server has Started",
-        "Server at IP: " + local_host_ip + " hostname: " + os.hostname()
-      );
-    }
-  });
+  var startupHostname = os.hostname();
+  var startupIps = getServerPublicIpv4List();
+  var startupIpLine =
+    startupIps.length > 0 ? startupIps.join(", ") : "(no non-loopback IPv4)";
+  sendmail(
+    "WatchCast Sever <watchcast.project@gmail.com>",
+    "Aryeh Tuchfeld <faithbit@gmail.com>",
+    "WatchCast started on " + startupHostname,
+    "Hostname: " +
+      startupHostname +
+      "\nServer IPv4: " +
+      startupIpLine +
+      "\nPORT: " +
+      (process.env.PORT || "8089")
+  );
 }
 
 var tnc = require("./tnc.cjs");
