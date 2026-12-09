@@ -47,12 +47,12 @@ function appendJsonLogLine(logPath, entry) {
     .catch(() => undefined);
 }
 
-/** Low-frequency events: pages, server, Facebook, WS connect/close. */
+/** Low-frequency events: pages, server, Facebook (not WebSocket). */
 function appendEventLog(entry) {
   appendJsonLogLine(eventLogPathForDate(), entry);
 }
 
-/** High-frequency WebSocket message traffic. */
+/** WebSocket: connect, close, messages, rooms, broadcasts, first_request. */
 function appendWsEventLog(entry) {
   appendJsonLogLine(wsLogPathForDate(), entry);
 }
@@ -199,11 +199,21 @@ function logWebSocketEvent(clientIp, kind, pathLabel, meta) {
     path: safePath,
     ...(meta && typeof meta === "object" ? { meta } : {}),
   };
-  if (kind === "message") {
-    appendWsEventLog(entry);
-  } else {
-    appendEventLog(entry);
+  appendWsEventLog(entry);
+}
+
+/** Room status, broadcasts, first_request — WS-adjacent detail (same ws-*.log file). */
+function logWsDetail(type, meta, clientIp) {
+  const entry = {
+    ts: formatJerusalemTs(new Date()),
+    ip: clientIp || "server",
+    type,
+    path: "/ws",
+  };
+  if (meta && typeof meta === "object") {
+    entry.meta = meta;
   }
+  appendWsEventLog(entry);
 }
 
 module.exports = {
@@ -217,5 +227,6 @@ module.exports = {
   isFacebookCrawler,
   logFacebookCrawler,
   logWebSocketEvent,
+  logWsDetail,
   formatJerusalemTs,
 };

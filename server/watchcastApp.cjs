@@ -9,6 +9,12 @@ if (envResult.error) {
 }
 var os = require("os");
 const eventLog = require("./eventLog.cjs");
+const VERBOSE_WS_CONSOLE = process.env.VERBOSE_WS_CONSOLE === "true";
+function wsConsoleLog(...args) {
+  if (VERBOSE_WS_CONSOLE) {
+    console.log(...args);
+  }
+}
 console.log(`WatchCast Server has Started on ${os.hostname()} ...`);
 eventLog.logServerEvent("server_start", {
   hostname: os.hostname(),
@@ -205,7 +211,8 @@ function check_rooms_status() {
 
   if (last_rooms_status != current_rooms_status) {
     last_rooms_status = current_rooms_status;
-    console.log(`Rooms Status Changed: ${current_rooms_status}`);
+    eventLog.logWsDetail("ws_rooms_status", { rooms_status: res });
+    wsConsoleLog(`Rooms Status Changed: ${current_rooms_status}`);
     broadcast("/Monitor/", null, {
       op: "rooms_status_changed",
       rooms_status: current_rooms_status,
@@ -288,7 +295,9 @@ wss.on("connection", function connection(ws, req) {
   // e.g., "/ws/Comments/" becomes "/Comments/"
   var app_name = req.url.startsWith(ws_path) ? req.url.substring(ws_path.length) : req.url;
   var app_ip = rAddr_to_ip(ws._socket.remoteAddress);
-  console.log(`got WS connection from: ${app_ip} ${app_name} (original URL: ${req.url})`);
+  wsConsoleLog(
+    `got WS connection from: ${app_ip} ${app_name} (original URL: ${req.url})`
+  );
   var browser_id = uuidv1();
   ws.browser_id = browser_id;
   var ws_connected_json_data = {
@@ -299,6 +308,7 @@ wss.on("connection", function connection(ws, req) {
   eventLog.logWebSocketEvent(app_ip, "connect", app_name, {
     browser_id: browser_id,
     app: app_name,
+    originalUrl: req.url,
   });
   ws_by_id[browser_id] = ws;
   all_participants[browser_id] = {
@@ -325,8 +335,8 @@ wss.on("connection", function connection(ws, req) {
     if (p != undefined) {
       sender_name = p.name;
     }
-    console.log(
-      `got msg from browser_id: ${ws.browser_id} room: \`${ws.room_title}\` op: \`${json.op}\` name: \`${sender_name}\` json.room_title: \`${json.room_title || 'undefined'}\``
+    wsConsoleLog(
+      `got msg from browser_id: ${ws.browser_id} room: \`${ws.room_title}\` op: \`${json.op}\` name: \`${sender_name}\` json.room_title: \`${json.room_title || "undefined"}\``
     );
     var p_ip =
       (all_participants[ws.browser_id] &&
@@ -406,7 +416,7 @@ wss.on("connection", function connection(ws, req) {
       room: ws.room_title,
       ...(name ? { name: name } : {}),
     });
-    console.log(
+    wsConsoleLog(
       "Client disconnected from room: `" +
         ws.room_title +
         "` browser_id: " +
@@ -435,7 +445,11 @@ wss.on("connection", function connection(ws, req) {
 function broadcast(room_title, by_browser_id, data) {
   var bids = browsers_ids_by_title[room_title];
   if (bids == undefined) {
-    console.log(
+    eventLog.logWsDetail("ws_broadcast_skipped", {
+      room: room_title,
+      reason: "room_empty_or_unknown",
+    });
+    wsConsoleLog(
       `in broadcast. room: \`${room_title}\` is Empty. probably because the server restarted. todo...`
     );
     return;
@@ -453,13 +467,17 @@ function broadcast(room_title, by_browser_id, data) {
       }
     }
   }
-  var n_other_peers = Object.keys(bids).length - 1;
-  console.log(
+  var n_other_peers = Math.max(0, Object.keys(bids).length - 1);
+  eventLog.logWsDetail("ws_broadcast", {
+    op: data.op,
+    room: room_title,
+    otherPeerCount: n_other_peers,
+    ...(by_browser_id ? { from_browser_id: by_browser_id } : {}),
+  });
+  wsConsoleLog(
     `Broadcasting msg: \`${data.op}\` to room: \`${room_title}\` with ${
       n_other_peers < 1 ? "no" : n_other_peers
-    }${n_other_peers == -1 ? "" : " other"} peer${
-      n_other_peers == 1 ? "" : "s"
-    }`
+    } other peer${n_other_peers === 1 ? "" : "s"}`
   );
 }
 
@@ -829,10 +847,14 @@ function handle_http_request(req, res) {
 function handle_first_http_request(req) {
   var browser_id = req.query.browser_id;
   var room_title = req.query.title; // req.url == "/Monitor/" ? req.url :
-  console.log(
-    `got first Http request from room: \`${room_title}\` ${rAddr_to_ip(
-      req.connection.remoteAddress
-    )} browser_id: ${browser_id}`
+  var client_ip = rAddr_to_ip(req.connection.remoteAddress);
+  eventLog.logWsDetail(
+    "ws_first_request",
+    { room: room_title, browser_id: browser_id },
+    client_ip
+  );
+  wsConsoleLog(
+    `got first Http request from room: \`${room_title}\` ${client_ip} browser_id: ${browser_id}`
   );
   if (ws_by_id[browser_id] != undefined) {
     ws_by_id[browser_id].room_title = room_title;
