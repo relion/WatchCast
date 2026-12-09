@@ -16,11 +16,13 @@ module.exports = {
       exec_mode: "fork",
       env: {
         NODE_ENV: "production",
+        TZ: "Asia/Jerusalem",
       },
       error_file: "./logs/pm2-error.log",
       out_file: "./logs/pm2-out.log",
       log_file: "./logs/pm2-combined.log",
-      time: true,
+      // Timestamps in stdout come from wcLog (Jerusalem). PM2's time: true uses UTC on many VPS hosts.
+      time: false,
       autorestart: true,
       watch: false,
       max_memory_restart: "500M",

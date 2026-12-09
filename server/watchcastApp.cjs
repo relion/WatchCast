@@ -1,21 +1,27 @@
 // Load environment variables from project root .env file
 const envPath = require("path").join(__dirname, "..", ".env");
 const envResult = require("dotenv").config({ path: envPath });
-if (envResult.error) {
-  console.warn(`⚠ Warning: Could not load .env file from ${envPath}:`, envResult.error.message);
-} else if (envResult.parsed) {
-  const loadedVars = Object.keys(envResult.parsed).length;
-  console.log(`✓ Loaded ${loadedVars} variable(s) from .env file`);
-}
 var os = require("os");
 const eventLog = require("./eventLog.cjs");
+function wcLog(...args) {
+  console.log(`[${eventLog.formatJerusalemTs(new Date())}]`, ...args);
+}
+function wcWarn(...args) {
+  console.warn(`[${eventLog.formatJerusalemTs(new Date())}]`, ...args);
+}
+if (envResult.error) {
+  wcWarn(`⚠ Warning: Could not load .env file from ${envPath}:`, envResult.error.message);
+} else if (envResult.parsed) {
+  const loadedVars = Object.keys(envResult.parsed).length;
+  wcLog(`✓ Loaded ${loadedVars} variable(s) from .env file`);
+}
 const VERBOSE_WS_CONSOLE = process.env.VERBOSE_WS_CONSOLE === "true";
 function wsConsoleLog(...args) {
   if (VERBOSE_WS_CONSOLE) {
-    console.log(...args);
+    wcLog(...args);
   }
 }
-console.log(`WatchCast Server has Started on ${os.hostname()} ...`);
+wcLog(`WatchCast Server has Started on ${os.hostname()} ...`);
 eventLog.logServerEvent("server_start", {
   hostname: os.hostname(),
   nodeEnv: process.env.NODE_ENV ?? "undefined",
@@ -54,11 +60,11 @@ function sendmail(from, to, subject, text) {
     },
     function (error, info) {
       if (error) {
-        console.log(
+        wcLog(
           "Failed to send mail: from: " + from + " to: " + to + " " + error
         );
       } else {
-        console.log("Email sent. " + info.response);
+        wcLog("Email sent. " + info.response);
       }
     }
   );
@@ -90,7 +96,7 @@ MongoClient.connect(
     tnc.set_books_dbo(db.db("Books"));
     fb_dbo = db.db(faithbit_db_name);
     const mongoLogUrl = mongo_url.replace(/(?<=:)[^:]+(?=@)/, "xx");
-    console.log(`MongoDB is connected on: ` + mongoLogUrl);
+    wcLog(`MongoDB is connected on: ` + mongoLogUrl);
     eventLog.logServerEvent("mongo_connected", { url: mongoLogUrl });
   }
 );
@@ -101,9 +107,9 @@ const http_server = express();
 // Use environment variable PORT with safe default 8089 for non-privileged port (matches frontend expectation)
 const port = process.env.PORT || 8089;
 if (process.env.PORT) {
-  console.log(`PORT from environment (.env file): ${process.env.PORT}`);
+  wcLog(`PORT from environment (.env file): ${process.env.PORT}`);
 } else {
-  console.log(`PORT not set in environment, using default: ${port}`);
+  wcLog(`PORT not set in environment, using default: ${port}`);
 }
 http_server.set("port", port);
 
@@ -281,7 +287,7 @@ httpServer.on("upgrade", function (request, socket, head) {
   });
 });
 
-console.log(`WebSocket Server is attached to HTTP server, accepting connections on path: ${ws_path}/* (port ${http_server.get("port")})`);
+wcLog(`WebSocket Server is attached to HTTP server, accepting connections on path: ${ws_path}/* (port ${http_server.get("port")})`);
 
 wss.on("error", (error) => {
   console.error("WebSocket server error:", error.message);
@@ -619,13 +625,13 @@ if (fs.existsSync(cmsSongsIndexPath)) {
 
 if (fs.existsSync(serverPublicDir)) {
   http_server.use(express.static(serverPublicDir));
-  console.log(`Server public files served from: ${serverPublicDir}`);
+  wcLog(`Server public files served from: ${serverPublicDir}`);
 }
 
 if (fs.existsSync(clientPublicDir)) {
   http_server.use("/audio", express.static(path.join(clientPublicDir, "audio")));
   http_server.use("/images", express.static(path.join(clientPublicDir, "images")));
-  console.log(`Client public assets served from: ${clientPublicDir}`);
+  wcLog(`Client public assets served from: ${clientPublicDir}`);
 }
 
 // Media directory configurable via MEDIA_DIR environment variable
@@ -637,7 +643,7 @@ const media_dir = process.env.MEDIA_DIR
   : path.resolve(path.normalize(path.join(__dirname, "..", "MM")));
 if (fs.existsSync(media_dir)) {
   http_server.use("/MM", express.static(media_dir));
-  console.log(`Media directory configured at: ${media_dir}`);
+  wcLog(`Media directory configured at: ${media_dir}`);
 } else {
   console.error(`Media directory not found at: ${media_dir}`);
 }
