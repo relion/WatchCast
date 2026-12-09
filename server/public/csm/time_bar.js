@@ -76,7 +76,7 @@ function _handle_mark_comment(
       var vid_just_paused = vid_el.time_mark_buttons_ar[tm[0]].just_paused;
       if (vid_just_paused == -1) {
       } else if (vid_just_paused == 0) {
-        vid_pause(vid_el);
+        vid_pause(vid_el, { autoPauseAtBookmark: true });
         vid_el.time_mark_buttons_ar[tm[0]].just_paused = 1;
       } else if (vid_just_paused == 1) {
       } else {

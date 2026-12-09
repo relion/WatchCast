@@ -448,10 +448,7 @@ function play_pause_button_handler() {
 
 function restart_click_handler() {
   this.v.currentTime = 0;
-  if (typeof cmsOperatorLog === "function") {
-    cmsOperatorLog("video_restart", cmsVideoContext(this.v));
-  }
-  vid_play(this.v);
+  vid_play(this.v, { action: "video_restart" });
 }
 
 function skip_back_click_handler() {
@@ -698,9 +695,9 @@ function mark_button_click_handler() {
   if (v.play_cb.checked) {
     var m_i = get_m_i(v, this.m_o);
     v.time_mark_buttons_ar[m_i].just_paused = -1;
-    vid_play(v);
+    vid_play(v, { skipLog: true });
   } else {
-    vid_pause(v);
+    vid_pause(v, { skipLog: true });
   }
   smooth_scroll(v);
 }
@@ -903,9 +900,6 @@ function read_or_save_vid_json(do_read) {
           }
           add_videos(cmsVideoListEl());
         } else if (this.op == "write") {
-          if (typeof cmsOperatorLog === "function") {
-            cmsOperatorLog("cms_page_saved", { pageId: page_id });
-          }
           read_or_save_vid_json(true);
         }
       } else {
@@ -938,28 +932,36 @@ function read_or_save_vid_json(do_read) {
   }
 }
 
-function vid_pause(v) {
+function vid_pause(v, auditOpts) {
+  auditOpts = auditOpts || {};
   v.play_pause_button.innerText = "Play";
   v.pause();
-  if (typeof cmsOperatorLog === "function") {
-    cmsOperatorLog("video_pause", Object.assign(cmsVideoContext(v), {
+  if (typeof cmsOperatorLog === "function" && !auditOpts.skipLog) {
+    var pauseMeta = Object.assign(cmsVideoContext(v), {
       timeSec: v.currentTime,
       timeLabel: cmsFormatTimeSec(v.currentTime),
-    }));
+    });
+    if (auditOpts.autoPauseAtBookmark) {
+      pauseMeta.autoPauseAtBookmark = true;
+    }
+    cmsOperatorLog(auditOpts.action || "video_pause", pauseMeta);
   }
 }
 //
-function vid_play(v) {
+function vid_play(v, auditOpts) {
+  auditOpts = auditOpts || {};
   v.play_pause_button.innerText = "Pause";
   smooth_scroll(v);
-  if (typeof cmsOperatorLog === "function") {
-    cmsOperatorLog("video_play", Object.assign(cmsVideoContext(v), {
+  if (typeof cmsOperatorLog === "function" && !auditOpts.skipLog) {
+    var playMeta = Object.assign(cmsVideoContext(v), {
       timeSec: v.currentTime,
       timeLabel: cmsFormatTimeSec(v.currentTime),
-    }));
-    if (v.currentTime < 1) {
-      cmsOperatorLog("song_playback_started", cmsVideoContext(v));
+    });
+    var playAction = auditOpts.action;
+    if (!playAction) {
+      playAction = v.currentTime < 1 ? "song_playback_started" : "video_play";
     }
+    cmsOperatorLog(playAction, playMeta);
   }
   v.play();
 }
