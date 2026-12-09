@@ -626,6 +626,29 @@ http_server.post(
   }
 );
 
+http_server.post("/api/cms/operator-event", (req, res) => {
+  var body = req.body || {};
+  var action = body.action;
+  if (typeof action !== "string" || !action.trim()) {
+    res.status(400).json({ error: "action required" });
+    return;
+  }
+  var pageId = body.pageId || "";
+  var meta =
+    body.meta && typeof body.meta === "object" ? body.meta : {};
+  if (body.editorEmail) {
+    meta.editorEmail = body.editorEmail;
+  }
+  eventLog.appendEventLog({
+    ts: eventLog.formatJerusalemTs(new Date()),
+    ip: eventLog.getClientIp(req),
+    type: "cms_operator",
+    path: "/csm/" + (pageId || "Aryeh_FL_Songs"),
+    meta: Object.assign({ action: action.trim() }, meta),
+  });
+  res.json({ ok: true });
+});
+
 const cmsSongsIndexPath = path.join(
   serverPublicDir,
   "csm",

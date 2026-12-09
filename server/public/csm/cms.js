@@ -5,6 +5,14 @@
   if (ct == dt) {
     str = "Ended: " + dt;
     this.play_pause_button.innerText = "Play";
+    if (!this._cmsLoggedPlaybackEnded) {
+      this._cmsLoggedPlaybackEnded = true;
+      if (typeof cmsOperatorLog === "function") {
+        cmsOperatorLog("song_playback_ended", cmsVideoContext(this));
+      }
+    }
+  } else if (this._cmsLoggedPlaybackEnded) {
+    this._cmsLoggedPlaybackEnded = false;
   }
   this.controls_line_div.getElementsByClassName("cms-video__clock")[0].innerText =
     str;
@@ -396,6 +404,11 @@ function create_controls_lines(v) {
     rotate_select.onchange = function () {
       this.v.style.setProperty("transform", "rotate(" + this.value + "deg)");
       video_set_dim(v, this.value);
+      if (typeof cmsOperatorLog === "function") {
+        cmsOperatorLog("video_rotation_changed", Object.assign(cmsVideoContext(this.v), {
+          rotationDegrees: Number(this.value),
+        }));
+      }
     };
   }
   //
@@ -435,15 +448,32 @@ function play_pause_button_handler() {
 
 function restart_click_handler() {
   this.v.currentTime = 0;
+  if (typeof cmsOperatorLog === "function") {
+    cmsOperatorLog("video_restart", cmsVideoContext(this.v));
+  }
   vid_play(this.v);
 }
 
 function skip_back_click_handler() {
   this.v.currentTime -= 3;
+  if (typeof cmsOperatorLog === "function") {
+    cmsOperatorLog("video_seek_relative", Object.assign(cmsVideoContext(this.v), {
+      deltaSeconds: -3,
+      timeSec: this.v.currentTime,
+      timeLabel: cmsFormatTimeSec(this.v.currentTime),
+    }));
+  }
 }
 
 function skip_forward_click_handler() {
   this.v.currentTime += 10;
+  if (typeof cmsOperatorLog === "function") {
+    cmsOperatorLog("video_seek_relative", Object.assign(cmsVideoContext(this.v), {
+      deltaSeconds: 10,
+      timeSec: this.v.currentTime,
+      timeLabel: cmsFormatTimeSec(this.v.currentTime),
+    }));
+  }
 }
 
 function add_mark_button_click_handler() {
@@ -458,6 +488,12 @@ function add_mark_button_click_handler() {
   ) {
     alert("too close to an existing time mark.");
     //return;
+  }
+  if (typeof cmsOperatorLog === "function") {
+    cmsOperatorLog("bookmark_create", Object.assign(cmsVideoContext(this.v), {
+      timeSec: this.v.currentTime,
+      timeLabel: cmsFormatTimeSec(this.v.currentTime),
+    }));
   }
   add_mark(this);
 }
@@ -494,6 +530,20 @@ function create_time_marks_buttons(v, edit_time) {
     v.mark_container.appendChild(
       document.createTextNode("pause at next timemark")
     );
+    play_cb_el.onchange = function () {
+      if (typeof cmsOperatorLog === "function") {
+        cmsOperatorLog("playback_preference_changed", Object.assign(cmsVideoContext(v), {
+          playAfterBookmark: play_cb_el.checked,
+        }));
+      }
+    };
+    pause_cb_el.onchange = function () {
+      if (typeof cmsOperatorLog === "function") {
+        cmsOperatorLog("playback_preference_changed", Object.assign(cmsVideoContext(v), {
+          pauseAtNextBookmark: pause_cb_el.checked,
+        }));
+      }
+    };
   }
 
   var v_json = global_vid_json[v_i];
@@ -554,6 +604,12 @@ function create_time_marks_buttons(v, edit_time) {
         var m_i = get_m_i(this.v, this.m_o);
         if (e.key == "Enter") {
           global_vid_json[this.v.v_i].time_marks[m_i].text = this.value;
+          if (typeof cmsOperatorLog === "function") {
+            cmsOperatorLog("bookmark_renamed", Object.assign(cmsVideoContext(this.v), {
+              bookmarkTimeSec: this.m_o.time,
+              bookmarkLabel: this.value,
+            }));
+          }
           save_videos_json("server");
         } else {
           this.value = global_vid_json[this.v.v_i].time_marks[m_i].text; // recover the original value.
@@ -594,6 +650,12 @@ function mark_edit_button_click_handler() {
   el.select();
   el.readOnly = false;
   el.style.backgroundColor = "white";
+  if (typeof cmsOperatorLog === "function") {
+    cmsOperatorLog("bookmark_edit_started", Object.assign(cmsVideoContext(el.v), {
+      bookmarkTimeSec: el.m_o.time,
+      bookmarkLabel: el.value,
+    }));
+  }
 }
 
 function cmsConfirmBeforeDelete(itemLabel) {
@@ -604,6 +666,12 @@ function cmsConfirmBeforeDelete(itemLabel) {
 function mark_delete_button_click_handler() {
   if (!cmsConfirmBeforeDelete("this time mark")) {
     return;
+  }
+  if (typeof cmsOperatorLog === "function") {
+    cmsOperatorLog("bookmark_deleted", Object.assign(cmsVideoContext(this.v), {
+      bookmarkTimeSec: this.m_o.time,
+      bookmarkLabel: this.m_o.text,
+    }));
   }
   this.mark_container_div.style.display = "none";
   var v = this.v;
@@ -619,13 +687,20 @@ function mark_button_click_handler() {
   this.readOnly = true;
   var v = this.v;
   v.currentTime = this.m_o.time;
+  if (typeof cmsOperatorLog === "function") {
+    cmsOperatorLog("bookmark_jump", Object.assign(cmsVideoContext(v), {
+      bookmarkTimeSec: this.m_o.time,
+      timeLabel: cmsFormatTimeSec(this.m_o.time),
+      bookmarkLabel: this.m_o.text,
+      playAfterJump: !!v.play_cb.checked,
+    }));
+  }
   if (v.play_cb.checked) {
     var m_i = get_m_i(v, this.m_o);
     v.time_mark_buttons_ar[m_i].just_paused = -1;
     vid_play(v);
   } else {
-    v.play_pause_button.innerText = "Play";
-    v.pause();
+    vid_pause(v);
   }
   smooth_scroll(v);
 }
@@ -776,6 +851,11 @@ function cmsRefreshEditModeAfterAuth() {
 
 function cmsOnEditModeCheckboxChanged() {
   cmsRefreshEditModeAfterAuth();
+  if (typeof cmsOperatorLog === "function" && typeof cmsEditModeCheckboxEl !== "undefined") {
+    cmsOperatorLog("cms_edit_mode_toggled", {
+      enabled: !!(cmsEditModeCheckboxEl && cmsEditModeCheckboxEl.checked),
+    });
+  }
   read_or_save_vid_json(true);
 }
 
@@ -823,6 +903,9 @@ function read_or_save_vid_json(do_read) {
           }
           add_videos(cmsVideoListEl());
         } else if (this.op == "write") {
+          if (typeof cmsOperatorLog === "function") {
+            cmsOperatorLog("cms_page_saved", { pageId: page_id });
+          }
           read_or_save_vid_json(true);
         }
       } else {
@@ -858,11 +941,26 @@ function read_or_save_vid_json(do_read) {
 function vid_pause(v) {
   v.play_pause_button.innerText = "Play";
   v.pause();
+  if (typeof cmsOperatorLog === "function") {
+    cmsOperatorLog("video_pause", Object.assign(cmsVideoContext(v), {
+      timeSec: v.currentTime,
+      timeLabel: cmsFormatTimeSec(v.currentTime),
+    }));
+  }
 }
 //
 function vid_play(v) {
   v.play_pause_button.innerText = "Pause";
   smooth_scroll(v);
+  if (typeof cmsOperatorLog === "function") {
+    cmsOperatorLog("video_play", Object.assign(cmsVideoContext(v), {
+      timeSec: v.currentTime,
+      timeLabel: cmsFormatTimeSec(v.currentTime),
+    }));
+    if (v.currentTime < 1) {
+      cmsOperatorLog("song_playback_started", cmsVideoContext(v));
+    }
+  }
   v.play();
 }
 

@@ -139,6 +139,14 @@ function do_cat_helper(json, ul) {
     var path_str = getFilePathString(this);
     cat_root_ul.pathContainer.innerHTML = path_str;
     cat_root_ul.pathContainer.v.json.cat_path_str = path_str;
+    if (typeof cmsOperatorLog === "function") {
+      cmsOperatorLog(
+        "video_category_changed",
+        Object.assign(cmsVideoContext(cat_root_ul.pathContainer.v), {
+          categoryPath: path_str,
+        })
+      );
+    }
     cat_root_ul.remove();
   }
 

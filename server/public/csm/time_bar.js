@@ -196,6 +196,14 @@ function time_bar_click_handler(e) {
     }
   }
   this.v.currentTime = currentTime;
+  if (typeof cmsOperatorLog === "function") {
+    cmsOperatorLog("timeline_seek", Object.assign(cmsVideoContext(this.v), {
+      timeSec: currentTime,
+      timeLabel: cmsFormatTimeSec(currentTime),
+      snappedToBookmark: tm !== null,
+      bookmarkIndex: tm !== null ? tm[0] : null,
+    }));
+  }
 }
 
 function time_bar_mouseout_handler() {
