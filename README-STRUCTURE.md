@@ -8,7 +8,7 @@ watchcast/
 │   ├── vite.ts             # HMR + static serving
 │   ├── watchcastApp.cjs    # API, WS, Mongo, legacy routes (CommonJS)
 │   ├── home-page.html      # Static bilingual homepage at /
-│   └── public/             # csm, DATA, etc.
+│   └── public/             # cms, DATA, etc.
 ├── shared/                 # Shared TS (e.g. OG HTML helpers)
 ├── dist/                   # Production build output (gitignored)
 │   ├── index.js            # Bundled server

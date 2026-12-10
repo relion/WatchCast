@@ -16,7 +16,7 @@ npm run server:pm2   # after build
 ## Layout
 
 - `client/` — SPA (`/comments`, `/monitor`, `/tnc`)
-- `server/` — `index.ts`, `vite.ts`, `watchcastApp.cjs`, `home-page.html`, `public/` (csm, DATA)
+- `server/` — `index.ts`, `vite.ts`, `watchcastApp.cjs`, `home-page.html`, `public/` (cms, DATA)
 - `shared/` — shared TS utilities
 - `legacy/` — archived CRA `frontend/` and pre-Vite `backend/` (not used by `npm run dev`)
 

@@ -543,7 +543,7 @@ http_server.get("/", function (req, res) {
   res.send(html);
 });
 
-// Static CMS assets (csm, DATA, frequency-test)
+// Static CMS assets (cms, DATA, frequency-test)
 const serverPublicDir = path.join(__dirname, "public");
 
 function cmStudioJsonFilePath(pageId) {
@@ -643,7 +643,7 @@ http_server.post("/api/cms/operator-event", (req, res) => {
     ts: eventLog.formatJerusalemTs(new Date()),
     ip: eventLog.getClientIp(req),
     type: "cms_operator",
-    path: "/csm/" + (pageId || "Aryeh_FL_Songs"),
+    path: "/cms/" + (pageId || "Aryeh_FL_Songs"),
     meta: Object.assign({ action: action.trim() }, meta),
   });
   res.json({ ok: true });
@@ -651,7 +651,7 @@ http_server.post("/api/cms/operator-event", (req, res) => {
 
 const cmsSongsIndexPath = path.join(
   serverPublicDir,
-  "csm",
+  "cms",
   "Aryeh_FL_Songs",
   "index.html"
 );
@@ -660,12 +660,30 @@ if (fs.existsSync(cmsSongsIndexPath)) {
     res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
     res.type("html").sendFile(cmsSongsIndexPath);
   };
-  http_server.get("/csm/Aryeh_FL_Songs", sendCmsSongsPage);
-  http_server.get("/csm/Aryeh_FL_Songs/", sendCmsSongsPage);
+  http_server.get("/cms/Aryeh_FL_Songs", sendCmsSongsPage);
+  http_server.get("/cms/Aryeh_FL_Songs/", sendCmsSongsPage);
+  http_server.get("/cms/Aryeh_FL_Songs.htm", (req, res) => {
+    res.redirect(301, "/cms/Aryeh_FL_Songs");
+  });
+  http_server.get("/csm/Aryeh_FL_Songs", (req, res) => {
+    res.redirect(301, "/cms/Aryeh_FL_Songs");
+  });
+  http_server.get("/csm/Aryeh_FL_Songs/", (req, res) => {
+    res.redirect(301, "/cms/Aryeh_FL_Songs");
+  });
   http_server.get("/csm/Aryeh_FL_Songs.htm", (req, res) => {
-    res.redirect(301, "/csm/Aryeh_FL_Songs");
+    res.redirect(301, "/cms/Aryeh_FL_Songs");
   });
 }
+
+http_server.use((req, res, next) => {
+  const url = req.originalUrl || req.url || "";
+  if (/^\/csm(\/|$|\?)/.test(url)) {
+    res.redirect(301, url.replace(/^\/csm/, "/cms"));
+    return;
+  }
+  next();
+});
 
 if (fs.existsSync(serverPublicDir)) {
   http_server.use(express.static(serverPublicDir));

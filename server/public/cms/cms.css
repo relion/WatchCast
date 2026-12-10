@@ -303,13 +303,13 @@
 }
 
 .cms-video__icon-btn--delete::before {
-  content: url(/csm/images/delete.png);
+  content: url(/cms/images/delete.png);
   position: relative;
   top: 1px;
 }
 
 .cms-video__icon-btn--edit::before {
-  content: url(/csm/images/edit-button.png);
+  content: url(/cms/images/edit-button.png);
   position: relative;
   top: 1px;
 }
@@ -429,13 +429,13 @@
 }
 
 .cms-category-tree__add-file::before {
-  content: url(/csm/images/blank-file-2.png);
+  content: url(/cms/images/blank-file-2.png);
   position: relative;
   top: 1px;
 }
 
 .cms-category-tree__add-folder::before {
-  content: url(/csm/images/open-folder-outline.png);
+  content: url(/cms/images/open-folder-outline.png);
   position: relative;
   top: 1px;
 }

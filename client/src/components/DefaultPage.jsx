@@ -81,7 +81,7 @@ export default class DefaultPage extends React.Component {
             </li>
             <li style={{ marginBottom: "15px" }}>
               <a
-                href="/csm/Aryeh_FL_Songs"
+                href="/cms/Aryeh_FL_Songs"
                 style={{
                   fontSize: "1.2em",
                   textDecoration: "none",
