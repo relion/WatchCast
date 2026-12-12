@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams, Navigate } from "react-router-dom";
 import CmsAuthBar from "./CmsAuthBar";
+import CmsFacebookShare from "./CmsFacebookShare";
 import CmsVideoCard from "./CmsVideoCard";
 import { getCmsPageConfig } from "./config";
 import { loadCmStudioVideos, saveCmStudioVideos } from "./cmStudioApi";
@@ -87,6 +88,7 @@ export default function CmsPage() {
   return (
     <div className="cms-page">
       <header className="cms-page__header">
+        <CmsFacebookShare slug={slug} />
         <CmsAuthBar
           editModeEnabled={editCheckbox}
           onEditModeChange={setEditCheckbox}
