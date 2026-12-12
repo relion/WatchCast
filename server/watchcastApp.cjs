@@ -547,7 +547,11 @@ http_server.get("/", function (req, res) {
 const serverPublicDir = path.join(__dirname, "public");
 
 function cmStudioJsonFilePath(pageId) {
-  if (typeof pageId !== "string" || !/^[A-Za-z0-9_-]+$/.test(pageId)) {
+  if (
+    typeof pageId !== "string" ||
+    !/^[A-Za-z0-9_.-]+$/.test(pageId) ||
+    pageId.includes("..")
+  ) {
     return null;
   }
   return path.join(serverPublicDir, "DATA", "CMStudio", pageId + ".json");
@@ -649,32 +653,54 @@ http_server.post("/api/cms/operator-event", (req, res) => {
   res.json({ ok: true });
 });
 
-const cmsSongsIndexPath = path.join(
-  serverPublicDir,
-  "cms",
-  "Aryeh_FL_Songs",
-  "index.html"
-);
-if (fs.existsSync(cmsSongsIndexPath)) {
-  const sendCmsSongsPage = (req, res) => {
+function registerCmsPageRoutes(urlSlug, indexPath) {
+  if (!fs.existsSync(indexPath)) {
+    return;
+  }
+  const sendPage = (req, res) => {
     res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
-    res.type("html").sendFile(cmsSongsIndexPath);
+    res.type("html").sendFile(indexPath);
   };
-  http_server.get("/cms/Aryeh_FL_Songs", sendCmsSongsPage);
-  http_server.get("/cms/Aryeh_FL_Songs/", sendCmsSongsPage);
-  http_server.get("/cms/Aryeh_FL_Songs.htm", (req, res) => {
-    res.redirect(301, "/cms/Aryeh_FL_Songs");
+  const cmsBase = "/cms/" + urlSlug;
+  http_server.get(cmsBase, sendPage);
+  http_server.get(cmsBase + "/", sendPage);
+  http_server.get(cmsBase + ".htm", (req, res) => {
+    res.redirect(301, cmsBase);
   });
-  http_server.get("/csm/Aryeh_FL_Songs", (req, res) => {
-    res.redirect(301, "/cms/Aryeh_FL_Songs");
+  const legacyCsmBase = "/csm/" + urlSlug;
+  http_server.get(legacyCsmBase, (req, res) => {
+    res.redirect(301, cmsBase);
   });
-  http_server.get("/csm/Aryeh_FL_Songs/", (req, res) => {
-    res.redirect(301, "/cms/Aryeh_FL_Songs");
+  http_server.get(legacyCsmBase + "/", (req, res) => {
+    res.redirect(301, cmsBase);
   });
-  http_server.get("/csm/Aryeh_FL_Songs.htm", (req, res) => {
-    res.redirect(301, "/cms/Aryeh_FL_Songs");
+  http_server.get(legacyCsmBase + ".htm", (req, res) => {
+    res.redirect(301, cmsBase);
   });
 }
+
+registerCmsPageRoutes(
+  "Aryeh_FL_Songs",
+  path.join(serverPublicDir, "cms", "Aryeh_FL_Songs", "index.html")
+);
+registerCmsPageRoutes(
+  "React_and_MongoDB_Tutorials",
+  path.join(
+    serverPublicDir,
+    "cms",
+    "React_and_MongoDB_Tutorials",
+    "index.html"
+  )
+);
+registerCmsPageRoutes(
+  "Peaceful_Warrior_2006_Edited",
+  path.join(
+    serverPublicDir,
+    "cms",
+    "Peaceful_Warrior_2006_Edited",
+    "index.html"
+  )
+);
 
 http_server.use((req, res, next) => {
   const url = req.originalUrl || req.url || "";
