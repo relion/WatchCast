@@ -470,3 +470,59 @@
 .cms-category-tree__rename:hover {
   border-color: #000;
 }
+
+.cms-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.45);
+  box-sizing: border-box;
+}
+
+.cms-confirm-dialog {
+  width: min(100%, 300px);
+  padding: 16px 18px;
+  background: #fff;
+  border: 2px solid #666;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.cms-confirm-dialog__message {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cms-confirm-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.cms-confirm-dialog__btn {
+  min-width: 72px;
+  padding: 6px 14px;
+  font: inherit;
+  font-weight: 700;
+  border-radius: 5px;
+  cursor: pointer;
+  border: 1px solid #5a8a9a;
+}
+
+.cms-confirm-dialog__btn--cancel {
+  background: #e8e8e8;
+  color: #1a1a2e;
+}
+
+.cms-confirm-dialog__btn--confirm {
+  background: #f08080;
+  color: #1a1a2e;
+  border-color: #b04040;
+}

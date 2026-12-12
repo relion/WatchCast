@@ -120,6 +120,7 @@ export default function CmsPage() {
                 setVideos={setVideos}
                 onSave={onSave}
                 onFatalError={() => setAvailable((n) => Math.max(0, n - 1))}
+                pageLang={config.lang}
               />
             ))}
         </div>

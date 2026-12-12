@@ -36,6 +36,19 @@ function timebarTooltipPlacement(anchorX, barWidth) {
   return { left: anchorX, transform: "translateX(-50%)" };
 }
 
+const DELETE_CONFIRM_COPY = {
+  he: {
+    message: "האם אתה בטוח?",
+    cancel: "בטל",
+    confirm: "מחק",
+  },
+  en: {
+    message: "Are you sure?",
+    cancel: "Cancel",
+    confirm: "Delete",
+  },
+};
+
 export default function CmsVideoCard({
   item,
   videoIndex,
@@ -46,6 +59,7 @@ export default function CmsVideoCard({
   setVideos,
   onSave,
   onFatalError,
+  pageLang = "he",
 }) {
   const videoId = `v${videoIndex + 1}`;
   const videoRef = useRef(null);
@@ -69,8 +83,11 @@ export default function CmsVideoCard({
   const [markHighlights, setMarkHighlights] = useState({});
   const [editingMark, setEditingMark] = useState(null);
   const [timebarTooltip, setTimebarTooltip] = useState(null);
+  const [pendingDeleteMark, setPendingDeleteMark] = useState(null);
 
   const timeMarks = item.time_marks ?? [];
+  const deleteConfirmCopy =
+    DELETE_CONFIRM_COPY[pageLang === "en" ? "en" : "he"];
 
   const audit = useCallback(
     (action, meta) => {
@@ -312,6 +329,15 @@ export default function CmsVideoCard({
     el.select();
   }, [editingMark]);
 
+  useEffect(() => {
+    if (!pendingDeleteMark) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") setPendingDeleteMark(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [pendingDeleteMark]);
+
   const commitMarks = (next) => {
     setVideos((prev) => {
       const copy = [...prev];
@@ -398,15 +424,19 @@ export default function CmsVideoCard({
     setTimeout(updateMarksOnBar, 0);
   };
 
-  const deleteMark = (m) => {
-    if (!window.confirm("Are you sure you want to delete this time mark?")) return;
+  const confirmDeleteMark = () => {
+    if (!pendingDeleteMark) return;
+    const { mark, index } = pendingDeleteMark;
     audit("bookmark_deleted", {
       ...vidContext(),
-      bookmarkTimeSec: m.time,
-      bookmarkLabel: m.text,
+      bookmarkTimeSec: mark.time,
+      bookmarkLabel: mark.text,
     });
-    const marks = (item.time_marks ?? []).filter((x) => x.time !== m.time);
+    const marks = [...(item.time_marks ?? [])];
+    marks.splice(index, 1);
     commitMarks(marks);
+    setPendingDeleteMark(null);
+    if (editingMark === index) setEditingMark(null);
     void onSave();
     setTimeout(updateMarksOnBar, 0);
   };
@@ -642,8 +672,13 @@ export default function CmsVideoCard({
                   className="cms-icon-btn cms-video__icon-btn--delete"
                   role="button"
                   tabIndex={0}
-                  onClick={() => deleteMark(m)}
-                  onKeyDown={() => {}}
+                  onClick={() => setPendingDeleteMark({ mark: m, index: i })}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setPendingDeleteMark({ mark: m, index: i });
+                    }
+                  }}
                 />
                 <span
                   className="cms-icon-btn cms-video__icon-btn--edit"
@@ -711,6 +746,43 @@ export default function CmsVideoCard({
           </div>
         ))}
       </div>
+
+      {pendingDeleteMark && (
+        <div
+          className="cms-confirm-backdrop"
+          role="presentation"
+          onClick={() => setPendingDeleteMark(null)}
+        >
+          <div
+            className="cms-confirm-dialog"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby={`cms-delete-confirm-${videoId}`}
+            dir={pageLang === "en" ? "ltr" : "rtl"}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <p id={`cms-delete-confirm-${videoId}`} className="cms-confirm-dialog__message">
+              {deleteConfirmCopy.message}
+            </p>
+            <div className="cms-confirm-dialog__actions">
+              <button
+                type="button"
+                className="cms-confirm-dialog__btn cms-confirm-dialog__btn--cancel"
+                onClick={() => setPendingDeleteMark(null)}
+              >
+                {deleteConfirmCopy.cancel}
+              </button>
+              <button
+                type="button"
+                className="cms-confirm-dialog__btn cms-confirm-dialog__btn--confirm"
+                onClick={confirmDeleteMark}
+              >
+                {deleteConfirmCopy.confirm}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </article>
   );
 }
