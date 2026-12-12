@@ -43,6 +43,13 @@ function escapeHtmlAttr(value: string): string {
     .replace(/</g, "&lt;");
 }
 
+/** Path for SPA meta; do not use req.path inside app.use("*") — it is "/" there. */
+function requestPathname(req: Request): string {
+  const raw = req.originalUrl || req.url || "/";
+  const q = raw.indexOf("?");
+  return (q >= 0 ? raw.slice(0, q) : raw) || "/";
+}
+
 function requestOrigin(req: Request): string {
   const host = req.headers.host ?? "localhost";
   const forwarded = req.headers["x-forwarded-proto"];
@@ -169,7 +176,7 @@ export function buildSpaHtml(template: string, req: Request): {
   html: string;
   status: number;
 } {
-  const pathname = req.path || "/";
+  const pathname = requestPathname(req);
   const meta = spaPageMeta(pathname, req.query, req);
   return {
     html: replaceHtml(req, template, meta),
