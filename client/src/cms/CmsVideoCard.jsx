@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CMS_VID_WIDTH } from "./config";
 import { formatClock, formatTimeSec } from "./formatTime";
 import {
@@ -49,7 +49,7 @@ const DELETE_CONFIRM_COPY = {
   },
 };
 
-export default function CmsVideoCard({
+function CmsVideoCard({
   item,
   videoIndex,
   editMode,
@@ -60,6 +60,7 @@ export default function CmsVideoCard({
   onSave,
   onFatalError,
   pageLang = "he",
+  cmsUrlSlug,
 }) {
   const videoId = `v${videoIndex + 1}`;
   const videoRef = useRef(null);
@@ -86,14 +87,15 @@ export default function CmsVideoCard({
   const [pendingDeleteMark, setPendingDeleteMark] = useState(null);
 
   const timeMarks = item.time_marks ?? [];
+  const videoSrc = useMemo(() => resolveVideoSrc(item), [item.GId]);
   const deleteConfirmCopy =
     DELETE_CONFIRM_COPY[pageLang === "en" ? "en" : "he"];
 
   const audit = useCallback(
     (action, meta) => {
-      cmsOperatorLog(pageId, action, meta, editorEmail);
+      cmsOperatorLog(pageId, action, meta, editorEmail, cmsUrlSlug);
     },
-    [pageId, editorEmail],
+    [pageId, editorEmail, cmsUrlSlug],
   );
 
   const vidContext = useCallback(
@@ -500,7 +502,7 @@ export default function CmsVideoCard({
           onFatalError();
         }}
       >
-        <source src={resolveVideoSrc(item)} type={item.mime_type} />
+        <source src={videoSrc} type={item.mime_type} />
       </video>
 
       <div className="cms-video__controls">
@@ -786,3 +788,5 @@ export default function CmsVideoCard({
     </article>
   );
 }
+
+export default memo(CmsVideoCard);

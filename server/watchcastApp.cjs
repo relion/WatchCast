@@ -28,6 +28,8 @@ eventLog.logServerEvent("server_start", {
 });
 const fs = require("fs");
 const path = require("path");
+const cmsPages = require(path.join(__dirname, "..", "shared", "cmsPages.cjs"));
+const cmsStudio = require("./cmsStudioPages.cjs");
 const dateFormat = require("dateformat");
 const DB_MONGO_LOCAL_PORT = process.env.DB_MONGO_LOCAL_PORT || 27017;
 
@@ -546,14 +548,7 @@ http_server.get("/", function (req, res) {
 const serverPublicDir = path.join(__dirname, "public");
 
 function cmStudioJsonFilePath(pageId) {
-  if (
-    typeof pageId !== "string" ||
-    !/^[A-Za-z0-9_.-]+$/.test(pageId) ||
-    pageId.includes("..")
-  ) {
-    return null;
-  }
-  return path.join(serverPublicDir, "DATA", "CMStudio", pageId + ".json");
+  return cmsStudio.cmStudioJsonPath(serverPublicDir, pageId);
 }
 
 const cmsEditorEmails = (process.env.CMS_EDITOR_EMAIL || "aryeh.tuchfeld@gmail.com")
@@ -629,6 +624,17 @@ http_server.post(
   }
 );
 
+http_server.get("/api/cms/check/:slug", (req, res) => {
+  const slug = req.params.slug;
+  const pageId = cmsPages.resolveCmsPageId(slug);
+  if (!pageId) {
+    res.status(400).json({ exists: false, error: "invalid_slug" });
+    return;
+  }
+  const exists = cmsStudio.cmStudioJsonExists(serverPublicDir, pageId);
+  res.json({ exists, pageId, slug });
+});
+
 http_server.post("/api/cms/operator-event", (req, res) => {
   var body = req.body || {};
   var action = body.action;
@@ -636,17 +642,22 @@ http_server.post("/api/cms/operator-event", (req, res) => {
     res.status(400).json({ error: "action required" });
     return;
   }
-  var pageId = body.pageId || "";
   var meta =
     body.meta && typeof body.meta === "object" ? body.meta : {};
   if (body.editorEmail) {
     meta.editorEmail = body.editorEmail;
   }
+  var logPath =
+    typeof body.cmsPath === "string" && body.cmsPath.startsWith("/cms/")
+      ? body.cmsPath
+      : typeof body.urlSlug === "string" && body.urlSlug
+        ? "/cms/" + body.urlSlug
+        : "/cms/" + (body.pageId || "unknown");
   eventLog.appendEventLog({
     ts: eventLog.formatJerusalemTs(new Date()),
     ip: eventLog.getClientIp(req),
     type: "cms_operator",
-    path: "/cms/" + (pageId || "Aryeh_FL_Songs"),
+    path: logPath,
     meta: Object.assign({ action: action.trim() }, meta),
   });
   res.json({ ok: true });
@@ -669,11 +680,20 @@ function registerCmsLegacyRedirects(urlSlug) {
   });
 }
 
-[
-  "Aryeh_FL_Songs",
-  "React_and_MongoDB_Tutorials",
-  "Peaceful_Warrior_2006_Edited",
-].forEach(registerCmsLegacyRedirects);
+cmsStudio.cmsLegacyRedirectSlugs(serverPublicDir).forEach(registerCmsLegacyRedirects);
+
+http_server.get("/cms/:slug", (req, res, next) => {
+  const slug = req.params.slug;
+  if (!slug || slug.includes(".")) {
+    next();
+    return;
+  }
+  if (!cmsStudio.cmsSlugIsPublished(serverPublicDir, slug)) {
+    res.status(404).type("text/html").send(cmsStudio.cmsNotFoundHtml(slug));
+    return;
+  }
+  next();
+});
 
 http_server.use((req, res, next) => {
   const url = req.originalUrl || req.url || "";

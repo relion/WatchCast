@@ -10,6 +10,15 @@
   text-align: left;
 }
 
+.cms-page--not-found h1 {
+  color: #b00020;
+  font-size: 1.25rem;
+}
+
+.cms-page--not-found code {
+  font-size: 0.95em;
+}
+
 .cms-page__header {
   margin-bottom: 12px;
 }

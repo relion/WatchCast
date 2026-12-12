@@ -9,13 +9,15 @@ export function cmsVideoContext(videoIndex, videoElementId, item) {
   };
 }
 
-export function cmsOperatorLog(pageId, action, meta, editorEmail) {
+export function cmsOperatorLog(pageId, action, meta, editorEmail, urlSlug) {
   if (!action) return;
   const payload = {
     pageId,
     action,
     meta: meta || {},
     editorEmail: editorEmail || undefined,
+    urlSlug: urlSlug || undefined,
+    cmsPath: urlSlug ? `/cms/${urlSlug}` : undefined,
   };
   try {
     fetch("/api/cms/operator-event", {

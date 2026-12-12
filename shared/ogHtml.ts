@@ -1,4 +1,11 @@
+import { createRequire } from "node:module";
 import type { Request } from "express";
+
+const require = createRequire(import.meta.url);
+const cmsPages = require("./cmsPages.cjs") as {
+  cmsOgTitle: (slug: string) => string;
+  resolveCmsPageId: (slug: string) => string | null;
+};
 
 export function replaceHtml(
   req: Request,
@@ -28,12 +35,10 @@ export function spaOgTitle(pathname: string, query: Request["query"]): string {
   if (/^\/tnc/i.test(pathname)) return "Bible English Search | Watchcast";
   if (/^\/cms\//i.test(pathname)) {
     const slug = pathname.replace(/^\/cms\/?/i, "").split("/")[0] || "";
-    const labels: Record<string, string> = {
-      Aryeh_FL_Songs: "Aryeh FL Songs | Watchcast",
-      React_and_MongoDB_Tutorials: "React & MongoDB tutorials | Watchcast",
-      Peaceful_Warrior_2006_Edited: "Peaceful Warrior | Watchcast",
-    };
-    return labels[slug] || "CMS | Watchcast";
+    if (slug && cmsPages.resolveCmsPageId(slug)) {
+      return cmsPages.cmsOgTitle(slug);
+    }
+    return "CMS page not found | Watchcast";
   }
   return "WatchCast";
 }
