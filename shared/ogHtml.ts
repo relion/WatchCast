@@ -26,5 +26,14 @@ export function spaOgTitle(pathname: string, query: Request["query"]): string {
   }
   if (/^\/monitor/i.test(pathname)) return "Monitor | Watchcast";
   if (/^\/tnc/i.test(pathname)) return "Bible English Search | Watchcast";
+  if (/^\/cms\//i.test(pathname)) {
+    const slug = pathname.replace(/^\/cms\/?/i, "").split("/")[0] || "";
+    const labels: Record<string, string> = {
+      Aryeh_FL_Songs: "Aryeh FL Songs | Watchcast",
+      React_and_MongoDB_Tutorials: "React & MongoDB tutorials | Watchcast",
+      Peaceful_Warrior_2006_Edited: "Peaceful Warrior | Watchcast",
+    };
+    return labels[slug] || "CMS | Watchcast";
+  }
   return "WatchCast";
 }

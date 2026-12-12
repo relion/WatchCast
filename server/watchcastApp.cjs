@@ -653,20 +653,8 @@ http_server.post("/api/cms/operator-event", (req, res) => {
   res.json({ ok: true });
 });
 
-function registerCmsPageRoutes(urlSlug, indexPath) {
-  if (!fs.existsSync(indexPath)) {
-    return;
-  }
-  const sendPage = (req, res) => {
-    res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
-    res.type("html").sendFile(indexPath);
-  };
+function registerCmsLegacyRedirects(urlSlug) {
   const cmsBase = "/cms/" + urlSlug;
-  http_server.get(cmsBase, sendPage);
-  http_server.get(cmsBase + "/", sendPage);
-  http_server.get(cmsBase + ".htm", (req, res) => {
-    res.redirect(301, cmsBase);
-  });
   const legacyCsmBase = "/csm/" + urlSlug;
   http_server.get(legacyCsmBase, (req, res) => {
     res.redirect(301, cmsBase);
@@ -677,30 +665,16 @@ function registerCmsPageRoutes(urlSlug, indexPath) {
   http_server.get(legacyCsmBase + ".htm", (req, res) => {
     res.redirect(301, cmsBase);
   });
+  http_server.get(cmsBase + ".htm", (req, res) => {
+    res.redirect(301, cmsBase);
+  });
 }
 
-registerCmsPageRoutes(
+[
   "Aryeh_FL_Songs",
-  path.join(serverPublicDir, "cms", "Aryeh_FL_Songs", "index.html")
-);
-registerCmsPageRoutes(
   "React_and_MongoDB_Tutorials",
-  path.join(
-    serverPublicDir,
-    "cms",
-    "React_and_MongoDB_Tutorials",
-    "index.html"
-  )
-);
-registerCmsPageRoutes(
   "Peaceful_Warrior_2006_Edited",
-  path.join(
-    serverPublicDir,
-    "cms",
-    "Peaceful_Warrior_2006_Edited",
-    "index.html"
-  )
-);
+].forEach(registerCmsLegacyRedirects);
 
 http_server.use((req, res, next) => {
   const url = req.originalUrl || req.url || "";

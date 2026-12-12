@@ -28,6 +28,8 @@ Use **`npm run dev`** only — do not rely on `legacy/backend/app.js` + `fronten
 
 Comments: `http://localhost:8089/comments?title=test_room`
 
+CMS (React SPA): `http://localhost:8089/cms/Aryeh_FL_Songs?edit=1` — page map in `client/src/cms/config.js`
+
 ## Production
 
 `npm run build` then `npm start` or PM2. Server loads `server/watchcastApp.cjs` from project root at runtime.

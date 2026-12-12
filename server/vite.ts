@@ -39,7 +39,7 @@ export function getLanIpv4(): string | undefined {
   return undefined;
 }
 
-const SPA_PREFIX = /^\/(comments|monitor|tnc)(\/|$)/i;
+const SPA_PREFIX = /^\/(comments|monitor|tnc|cms)(\/|$)/i;
 
 function shouldServeSpa(url: string): boolean {
   return SPA_PREFIX.test(url.split("?")[0] ?? "");
