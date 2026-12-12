@@ -16,6 +16,26 @@ import {
 } from "./timeBarUtils";
 import { resolveVideoSrc } from "./videoSource";
 
+const TIMEBAR_TOOLTIP_MAX_W = 260;
+const TIMEBAR_TOOLTIP_EDGE_PAD = 6;
+
+function timebarTooltipPlacement(anchorX, barWidth) {
+  const half = TIMEBAR_TOOLTIP_MAX_W / 2;
+  if (anchorX < half + TIMEBAR_TOOLTIP_EDGE_PAD) {
+    return {
+      left: TIMEBAR_TOOLTIP_EDGE_PAD,
+      transform: "translateX(0)",
+    };
+  }
+  if (anchorX > barWidth - half - TIMEBAR_TOOLTIP_EDGE_PAD) {
+    return {
+      left: barWidth - TIMEBAR_TOOLTIP_EDGE_PAD,
+      transform: "translateX(-100%)",
+    };
+  }
+  return { left: anchorX, transform: "translateX(-50%)" };
+}
+
 export default function CmsVideoCard({
   item,
   videoIndex,
@@ -38,6 +58,7 @@ export default function CmsVideoCard({
   const loggedEndRef = useRef(false);
   const justPausedRef = useRef([]);
   const pinkIndexRef = useRef(undefined);
+  const markEditInputRef = useRef(null);
 
   const [fatalError, setFatalError] = useState(null);
   const [playing, setPlaying] = useState(false);
@@ -47,6 +68,7 @@ export default function CmsVideoCard({
   const [pauseAtNextBookmark, setPauseAtNextBookmark] = useState(false);
   const [markHighlights, setMarkHighlights] = useState({});
   const [editingMark, setEditingMark] = useState(null);
+  const [timebarTooltip, setTimebarTooltip] = useState(null);
 
   const timeMarks = item.time_marks ?? [];
 
@@ -175,6 +197,40 @@ export default function CmsVideoCard({
     });
   };
 
+  const clearOrangeTimelineHover = useCallback(() => {
+    clearCanvas(bar3.current);
+    setMarkHighlights((prev) => {
+      const next = { ...prev };
+      Object.keys(next).forEach((k) => {
+        if (next[Number(k)] === "orange") delete next[Number(k)];
+      });
+      return next;
+    });
+    setTimebarTooltip(null);
+  }, []);
+
+  const showOrangeAtMark = useCallback((markIndex, mark, { showTooltip = true } = {}) => {
+    const v = videoRef.current;
+    if (!v || !Number.isFinite(v.duration)) return;
+    const x = (mark.time * CMS_VID_WIDTH) / v.duration;
+    clearCanvas(bar3.current);
+    drawCircle(bar3.current, x, 6, 4, "orange");
+    setMarkHighlights((prev) => {
+      const next = { ...prev };
+      Object.keys(next).forEach((k) => {
+        if (next[Number(k)] === "orange") delete next[Number(k)];
+      });
+      next[markIndex] = "orange";
+      return next;
+    });
+    if (showTooltip && mark?.text) {
+      const place = timebarTooltipPlacement(x, CMS_VID_WIDTH);
+      setTimebarTooltip({ text: mark.text, ...place });
+    } else {
+      setTimebarTooltip(null);
+    }
+  }, []);
+
   const handleTimeUpdate = useCallback(() => {
     const v = videoRef.current;
     if (!v || !Number.isFinite(v.duration)) return;
@@ -248,6 +304,14 @@ export default function CmsVideoCard({
     updateMarksOnBar();
   }, [timeMarks]);
 
+  useEffect(() => {
+    if (editingMark === null) return;
+    const el = markEditInputRef.current;
+    if (!el) return;
+    el.focus();
+    el.select();
+  }, [editingMark]);
+
   const commitMarks = (next) => {
     setVideos((prev) => {
       const copy = [...prev];
@@ -285,30 +349,16 @@ export default function CmsVideoCard({
     if (!v || !cnv || !v.duration) return;
     const rect = cnv.getBoundingClientRect();
     const layerX = e.clientX - rect.left + 0.5;
-    clearCanvas(bar3.current);
-    setMarkHighlights((prev) => {
-      const next = { ...prev };
-      Object.keys(next).forEach((k) => {
-        if (next[Number(k)] === "orange") delete next[Number(k)];
-      });
-      return next;
-    });
     const tm = getTm(v.duration, cnv.width, timeMarks, layerX, TM_IMG_HALF_WIDTH);
     if (tm) {
-      drawCircle(bar3.current, tm[1], 6, 4, "orange");
-      setMarkHighlight(tm[0], "orange");
+      showOrangeAtMark(tm[0], timeMarks[tm[0]]);
+    } else {
+      clearOrangeTimelineHover();
     }
   };
 
   const onTimelineOut = () => {
-    clearCanvas(bar3.current);
-    setMarkHighlights((prev) => {
-      const next = { ...prev };
-      Object.keys(next).forEach((k) => {
-        if (next[Number(k)] === "orange") delete next[Number(k)];
-      });
-      return next;
-    });
+    clearOrangeTimelineHover();
   };
 
   const jumpBookmark = (m, idx) => {
@@ -514,6 +564,19 @@ export default function CmsVideoCard({
       </div>
 
       <div className="cms-video__timebars">
+        {timebarTooltip && (
+          <div
+            className="cms-video__timebar-tooltip"
+            style={{
+              left: timebarTooltip.left,
+              transform: timebarTooltip.transform,
+            }}
+            dir="auto"
+            role="tooltip"
+          >
+            {timebarTooltip.text}
+          </div>
+        )}
         <div className="cms-video__timebar-layer">
           <canvas ref={bar1} width={CMS_VID_WIDTH} height={20} style={{ position: "absolute", zIndex: 0, background: "yellow" }} />
         </div>
@@ -598,37 +661,52 @@ export default function CmsVideoCard({
                 />
               </>
             )}
-            <input
-              className="cms-video__mark-label"
-              readOnly={editingMark !== i}
-              value={m.text}
-              style={markInputStyle(i, editingMark === i)}
-              onClick={() => {
-                if (editingMark === i) return;
-                setEditingMark(null);
-                jumpBookmark(m, i);
-              }}
-              onChange={(e) => {
-                const marks = [...(item.time_marks ?? [])];
-                marks[i] = { ...marks[i], text: e.target.value };
-                commitMarks(marks);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  audit("bookmark_renamed", {
-                    ...vidContext(),
-                    bookmarkTimeSec: m.time,
-                    bookmarkLabel: e.target.value,
-                  });
+            {editingMark === i ? (
+              <input
+                ref={markEditInputRef}
+                className="cms-video__mark-label cms-video__mark-label--edit"
+                dir="auto"
+                value={m.text}
+                style={markInputStyle(i, true)}
+                onMouseEnter={() => showOrangeAtMark(i, m, { showTooltip: false })}
+                onMouseLeave={() => clearOrangeTimelineHover()}
+                onChange={(e) => {
+                  const marks = [...(item.time_marks ?? [])];
+                  marks[i] = { ...marks[i], text: e.target.value };
+                  commitMarks(marks);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    audit("bookmark_renamed", {
+                      ...vidContext(),
+                      bookmarkTimeSec: m.time,
+                      bookmarkLabel: e.target.value,
+                    });
+                    setEditingMark(null);
+                    void onSave();
+                  }
+                  if (e.key === "Escape") {
+                    setVideos(videos);
+                    setEditingMark(null);
+                  }
+                }}
+              />
+            ) : (
+              <button
+                type="button"
+                className="cms-video__mark-label cms-video__mark-label--view"
+                dir="auto"
+                style={markInputStyle(i, false)}
+                onMouseEnter={() => showOrangeAtMark(i, m, { showTooltip: false })}
+                onMouseLeave={() => clearOrangeTimelineHover()}
+                onClick={() => {
                   setEditingMark(null);
-                  void onSave();
-                }
-                if (e.key === "Escape") {
-                  setVideos(videos);
-                  setEditingMark(null);
-                }
-              }}
-            />
+                  jumpBookmark(m, i);
+                }}
+              >
+                {m.text}
+              </button>
+            )}
             <span className="cms-video__mark-time">{formatTimeSec(m.time, true)}</span>
           </div>
         ))}
