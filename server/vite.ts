@@ -6,7 +6,7 @@ import { fileURLToPath } from "url";
 import { createServer as createViteServer, createLogger } from "vite";
 import type { Server } from "http";
 import viteConfig from "../vite.config";
-import { replaceHtml, spaOgTitle } from "../shared/ogHtml";
+import { buildSpaHtml } from "../shared/ogHtml";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -45,13 +45,6 @@ function shouldServeSpa(url: string): boolean {
   return SPA_PREFIX.test(url.split("?")[0] ?? "");
 }
 
-function applySpaOg(template: string, req: Request): string {
-  const pathname = req.path || "/";
-  const title = spaOgTitle(pathname, req.query);
-  const description = "Click here to Enter the Chat Room";
-  return replaceHtml(req, template, title, description);
-}
-
 export async function setupVite(app: Express, httpServer: Server) {
   const vite = await createViteServer({
     ...viteConfig,
@@ -81,9 +74,9 @@ export async function setupVite(app: Express, httpServer: Server) {
     try {
       const templatePath = path.resolve(__dirname, "..", "client", "index.html");
       let template = await fs.promises.readFile(templatePath, "utf-8");
-      template = applySpaOg(template, req);
-      const page = await vite.transformIndexHtml(url, template);
-      res.status(200).set({ "Content-Type": "text/html" }).end(page);
+      const { html: withMeta, status } = buildSpaHtml(template, req);
+      const page = await vite.transformIndexHtml(url, withMeta);
+      res.status(status).set({ "Content-Type": "text/html" }).end(page);
     } catch (e) {
       vite.ssrFixStacktrace(e as Error);
       next(e);
@@ -110,9 +103,9 @@ export async function serveStatic(app: Express) {
     fs.promises
       .readFile(indexPath, "utf-8")
       .then((template) => {
-        const html = applySpaOg(template, req);
+        const { html, status } = buildSpaHtml(template, req);
         res
-          .status(200)
+          .status(status)
           .set({
             "Content-Type": "text/html",
             "Cache-Control": "private, no-cache, no-store, must-revalidate",
