@@ -1,2607 +1,2613 @@
-[
-    {
-        "h1": "שירים עד כאן (קריוקי)",
-        "h2": "8/2026",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Shirim Ad Kan 02.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 80,
-                "text": "שעון השמש והחול הגיע עד לקו"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Old and Wise (Karaoke)",
-        "h2": "8/2026",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Old and Wise – The Alan Parsons Project 01.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "The End Of The World (Suno Karaoke)",
-        "h2": "4/2026",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/TEOTW 05 11~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 118,
-                "text": "It ended when you said goodbye..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Empty Garden (Karaoke)",
-        "h2": "3/2026",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Empty Garden 02.mp4",
-        "start_time": 4,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 230,
-                "text": "And I've Been Knocking..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Hopelessly Devoted To You (Karaoke)",
-        "h2": "3/2026",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 360,
-        "GId": "/MM/FLStudio/Hopelessly Devoted To You 01.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 138,
-                "text": "But now..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "אומרים שבלי (קריוקי)",
-        "h2": "12/2025",
-        "mime_type": "video/mp4",
-        "width": 800,
-        "height": 600,
-        "GId": "/MM/FLStudio/Omrim SheBli 30.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "אני עושה לי מנגינות (קריוקי)",
-        "h2": "12/2025",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Ani Ose Li Manginot 10.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "יותר מידי - אשת חייל (קריוקי)",
-        "h2": "9/2025",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Yoter Miday 11~3.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "לראות את האור (קריוקי)",
-        "h2": "7/2025",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Lirot Et HaOr 22.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "החגיגה נגמרת (קריוקי)",
-        "h2": "7/2025",
-        "mime_type": "video/mp4",
-        "width": 1276,
-        "height": 718,
-        "GId": "/MM/FLStudio/HaChagiga Nigmeret 20.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 145,
-                "text": "גם אצלך"
-            },
-            {
-                "time": 197,
-                "text": "פיזמון סיום"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "האמנם (קריוקי)",
-        "h2": "4/2024",
-        "mime_type": "video/mp4",
-        "width": 480,
-        "height": 360,
-        "GId": "/MM/FLStudio/HaOmnam 03.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "הכל עומד במקום (קריוקי)",
-        "h2": "6/2024",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 360,
-        "GId": "/MM/FLStudio/HaKol Omed BaMakom 01.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "עוד יום (קריוקי)",
-        "h2": "3/2024",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Od Yom 05~2.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "לפעמים (קריוקי)",
-        "h2": "12/2023",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Lifamim 01.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "שכשנבוא (קריוקי)",
-        "h2": "12/2023",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 360,
-        "GId": "/MM/FLStudio/SheKesheNavo 02.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "דרך ארוכה (קריוקי)",
-        "h2": "9/2023",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 360,
-        "GId": "/MM/FLStudio/Derech Aruka 07.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "מישהו הולך תמיד איתי (קריוקי)",
-        "h2": "7/2023",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 358,
-        "GId": "/MM/FLStudio/Mishehu Holech Tamid Iti 02.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "אם זאת אהבה (קריוקי)",
-        "h2": "5/2023",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 360,
-        "GId": "/MM/FLStudio/Im Zo Ahava 02.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "שיר ללא שם (קריוקי)",
-        "h2": "5/2023",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Shir LeLo Shem 04.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "בלדה לנאיבית (קריוקי)",
-        "h2": "4/2023",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 352,
-        "GId": "/MM/FLStudio/Balada LaNaivit 01.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "אור וירושלים (קריוקי)",
-        "h2": "2/2023",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Or ViYerushalaim 01.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "היה חזק חבר (קריוקי)",
-        "h2": "11/2022",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 360,
-        "GId": "/MM/FLStudio/Heye Chazak Chaver 06.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 163.7,
-                "text": "המסקנה חבר"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "שיר נבואי קוסמי עליז (קריוקי)",
-        "h2": "9/2022",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 334,
-        "GId": "/MM/FLStudio/Shir Nevuah Kosmi Aliz 04.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 141.75,
-                "text": "משהו בך יאמר לך הפסק"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "רק אתמול (קריוקי)",
-        "h2": "7/2022",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Rak Etmol 04~2.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "סוס עץ (קריוקי)",
-        "h2": "6/2022",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Sus Etz 04~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "חלומות שמורים (קריוקי)",
-        "h2": "6/2022",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Halomot Shmurim 01~2.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "ענין של זמן (קריוקי)",
-        "h2": "5/2022",
-        "mime_type": "video/mp4",
-        "width": 600,
-        "height": 408,
-        "GId": "/MM/FLStudio/Inyan Shel Zman 01.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "אנא בכח (קריוקי)",
-        "h2": "4/2022",
-        "mime_type": "video/mp4",
-        "width": 1440,
-        "height": 908,
-        "GId": "/MM/FLStudio/Ana BeKoah 02.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "אצלי הכל בסדר (קריוקי)",
-        "h2": "3/2022",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 360,
-        "GId": "/MM/FLStudio/Etzli Hakol Beseder 01.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Sea Of Love (Karaoke)",
-        "h2": "3/2022",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 360,
-        "GId": "/MM/FLStudio/Sea Of Love 01.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "זכיתי לאהוב (קריוקי)",
-        "h2": "3/2022",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Zachiti LeEhov 01.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Hero (Karaoke)",
-        "h2": "3/2022",
-        "mime_type": "video/mp4",
-        "width": 1440,
-        "height": 810,
-        "GId": "/MM/FLStudio/Hero 04.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "I Will Always Love You (Karaoke)",
-        "h2": "2/2022",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 360,
-        "GId": "/MM/FLStudio/I Will Always Love You 04.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Killing Me Softly (Karaoke)",
-        "h2": "2/2022",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Killing Me Softly 09~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "תחזור תחזור (קריוקי)",
-        "h2": "1/2022",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Tachzor Tachzor 02.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "אל נבקש (קריוקי)",
-        "h2": "1/2022",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Al Nevakesh 02~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "שמש שמש (קריוקי)",
-        "h2": "1/2022",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Shemesh Shemesh 02~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "אוהב אותך יותר (קריוקי)",
-        "h2": "1/2022",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Ohevet Otcha Yoter 03~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "ואיך שלא (קריוקי)",
-        "h2": "1/2022",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/VeEych She Lo 03~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "מה חשוב היום (קריוקי)",
-        "h2": "12/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Ma Chashuv Hayom Ma 02~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "עוד לא תמו כל פלאייך (קריוקי)",
-        "h2": "12/2021",
-        "mime_type": "video/mp4",
-        "width": 480,
-        "height": 360,
-        "GId": "/MM/FLStudio/Od Lo Tamu Kol Plaahich 01.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "הרדופים (קריוקי)",
-        "h2": "12/2021",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Hardufim 04~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "ילד השדה (קריוקי)",
-        "h2": "12/2021",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Yeled HaSadeh 06.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "אם (קריוקי)",
-        "h2": "11/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Im 01~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "עוד יבוא היום (קריוקי)",
-        "h2": "11/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Od Yavo HaYom 03~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "ואולי (קריוקי)",
-        "h2": "11/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/VeUlay 01~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "זה קורה (קריוקי)",
-        "h2": "11/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Zeh Koreh 01~2.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "דקה דומיה (קריוקי)",
-        "h2": "11/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Daka Dumiya 03~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "העיר הלבנה (קריוקי)",
-        "h2": "11/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Haeer Halevana 02~3.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "איש בלי נצח (קריוקי)",
-        "h2": "11/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Ish Bli Netzach 03~5.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "חלומות (קריוקי)",
-        "h2": "11/2021",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 480,
-        "GId": "/MM/FLStudio/Halomot 03.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "הו מה יהיה (קריוקי)",
-        "h2": "10/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Oh Ma Yihiye 02~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "מקום לדאגה (קריוקי)",
-        "h2": "10/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Makom LeDeaga 01.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "יש בי אהבה (קריוקי)",
-        "h2": "10/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Yesh Bi Ahava 01~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "סוף לסיפור (קריוקי)",
-        "h2": "10/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Sof LaSipur 01~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "חלקת אלוהים (קריוקי)",
-        "h2": "10/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Chelkat Elohim 01~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 79,
-                "text": "מי זה יקח אותי אל אותה השלווה שידעתי"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "נאמר כבר הכל (קריוקי)",
-        "h2": "10/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Neemar Kvar Hakol 01~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "חיוכים (קריוקי)",
-        "h2": "9/2021",
-        "mime_type": "video/mp4",
-        "width": 480,
-        "height": 360,
-        "GId": "/MM/FLStudio/Hiyuhim 01.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 48.2,
-                "text": "כדאי, כדאי ללמוד מן הפרחים"
-            },
-            {
-                "time": 96,
-                "text": "אדם הולך בעיר והיא שלו והיא זרה לו"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "The Rose (Karaoke)",
-        "h2": "9/2021",
-        "mime_type": "video/mp4",
-        "width": 712,
-        "height": 480,
-        "GId": "/MM/FLStudio/The Rose 01.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 134.2,
-                "text": "When the night has been too lonely"
-            },
-            {
-                "time": 162,
-                "text": "Just remember in the winter"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "מאיר בנאי - גשם (קריוקי)",
-        "h2": "8/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Geshem 02~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 111,
-                "text": "גשם, רד כבר גשם"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "היום היום (קריוקי)",
-        "h2": "8/2021",
-        "mime_type": "video/mp4",
-        "width": 480,
-        "height": 360,
-        "GId": "/MM/FLStudio/Hayom Hayom 01.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 43,
-                "text": "אתה שומע"
-            },
-            {
-                "time": 166,
-                "text": "היום הזה ממש אני שואל אל האלוהים"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "אהבה קצרה (קריוקי)",
-        "h2": "שר: אריה טוכפלד 8/2021",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Ahava ktzara 04.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "וידוי (קריוקי)",
-        "h2": "שר: אריה טוכפלד 8/2021",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Viduy 02.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 94.5,
-                "text": "אם יהיה זה שנית - אל יהיה זה אחרת"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "רואים רחוק רואים שקוף (קריוקי)",
-        "h2": "שר: אריה טוכפלד 8/2021",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Roim Rachok Roim Shakuf 04.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 33.5,
-                "text": "בן אדם כעץ שתול על מים"
-            },
-            {
-                "time": 104,
-                "text": "בערה בי אש יצאתי לבקש"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "אחרי 20 שנה (קריוקי)",
-        "h2": "שר: אריה טוכפלד 8/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Achrey 20 Shana 05.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 75.5,
-                "text": "עוד אותו הצליל עוד אותו הטעם"
-            },
-            {
-                "time": 185.5,
-                "text": "האם אתה שומע?"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "צל עץ תמר (קריוקי)",
-        "h2": "שר: אריה טוכפלד 8/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Tzel Etz Tamar 05.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "אריק סיני - סיבה טובה (קריוקי)",
-        "h2": "שר: אריה טוכפלד 8/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Heene Ze Bah 01~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "כוורת - נתתי לה חיי (קריוקי)",
-        "h2": "שר: אריה טוכפלד 8/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Natati 03.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "I Want To Know What Love Is (Karaoke)",
-        "h2": "7/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/I Want To Know What Love Is 03.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Forgiven (Karaoke)",
-        "h2": "11/2020",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/SYLVER - Forgiven 08~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "הולך נגד הרוח (קריוקי)",
-        "h2": "שר: אריה טוכפלד 7/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Holech Neged HaRuach 03~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Dream A Little Dream Of Me (Karaoke)",
-        "h2": "7/2021",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Dream A Little Dream Of Me 01.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "לא דיברנו עוד על אהבה (קריוקי)",
-        "h2": "שר: אריה טוכפלד 7/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Lo Dibarnu Od Al Ahava 01~2.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "The Show Must Go On (Karaoke)",
-        "h2": "שר: אריה טוכפלד 6/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/The Show Must Go On 03.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 59.1,
-                "text": "The show must go on"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "לא עוזב את העיר (קריוקי)",
-        "h2": "שר: אריה טוכפלד 6/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/lo_ozev_et_hair 03~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "פתאום כשלא באת (קריוקי)",
-        "h2": "שר: אריה טוכפלד 6/2021",
-        "mime_type": "video/mp4",
-        "width": 400,
-        "height": 534,
-        "GId": "/MM/FLStudio/Pithom 02~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 56,
-                "text": "פתאום כשלא באת"
-            },
-            {
-                "time": 135,
-                "text": "פתאום כשלא באת"
-            },
-            {
-                "time": 222.5,
-                "text": "פתאום כשלא באת"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "אהבנו (קריוקי)",
-        "h2": "שר: אריה טוכפלד 6/2021",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Ahavnu 03.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 153,
-                "text": "אני אוהב אותך"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "שיר של יום חולין (קריוקי)",
-        "h2": "שר: אריה טוכפלד 6/2021",
-        "mime_type": "video/mp4",
-        "width": 600,
-        "height": 400,
-        "GId": "/MM/FLStudio/Shir She Yom Chulin 04.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 163,
-                "text": "אם יש בי אהבה"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "דברים שרציתי לומר (קריוקי)",
-        "h2": "שר: אריה טוכפלד 6/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Dvarim SheRaziti Lomar 05.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 58.2,
-                "text": "לא בכל הדרכים שרציתי ללכת הלכתי"
-            },
-            {
-                "time": 98,
-                "text": "חלומות שחלמתי..."
-            },
-            {
-                "time": 128.4,
-                "text": "אך בכל הדרכים מעולם לא אבדה לי דרכנו"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Knowing Me, Knowing You (Karaoke)",
-        "h2": "שר: אריה טוכפלד 6/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Knowing Me, Knowing You 03.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 181.5,
-                "text": "with ABBA"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "שהשמש תעבור עלי (קריוקי)",
-        "h2": "שר: אריה טוכפלד 5/2021",
-        "mime_type": "video/mp4",
-        "width": 600,
-        "height": 400,
-        "GId": "/MM/FLStudio/SheHashemesh Taavor Alai 05~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 189.5,
-                "text": "האם אמצא?"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "תן לי (קריוקי)",
-        "h2": "שר: אריה טוכפלד 5/2021",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Ma SheHaya 03.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 39,
-                "text": "תן לי שמש"
-            },
-            {
-                "time": 76,
-                "text": "תן לי אהבה"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "If You Go Away (Karaoke)",
-        "h2": "שר: אריה טוכפלד 5/2021",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/If You Go Away 07.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 50,
-                "text": "but if you stay..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "You're My Heart, You're My Soul - Modern Talking (Karaoke)",
-        "h2": "שר: אריה טוכפלד 4/2021",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 360,
-        "GId": "/MM/FLStudio/You're My Heart, You're My Soul 04.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 69,
-                "text": "You're my heart, you're my soul"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Love Is In The Air - John Paul Young (Karaoke)",
-        "h2": "שר: אריה טוכפלד 4/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Love Is In The Air 01.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 79,
-                "text": "Love is in the air"
-            },
-            {
-                "time": 115,
-                "text": "And I don't know if you're an illusion"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "The Beatles - All You Need Is Love (Karaoke)",
-        "h2": "שר: אריה טוכפלד 3/2021",
-        "mime_type": "video/mp4",
-        "width": 300,
-        "height": 240,
-        "GId": "/MM/FLStudio/All You Need Is Love 02.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "אהבה בת עשרים (קריוקי)",
-        "h2": "שר: אריה טוכפלד 3/2021",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/ahava bat esrim 04.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 157.5,
-                "text": "אך אין מלכודת מסוכנת כשלוותם של אוהבים"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "שלום חנוך - ילדים של החיים (קריוקי)",
-        "h2": "שר: אריה טוכפלד 3/2021",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/yeladim_shel 02.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 196,
-                "text": "את יודעת אמא..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Louis Armstrong - What A Wonderful World (Karaoke)",
-        "h2": "שר: אריה טוכפלד 3/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/What A Wonderful World 06.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 85.5,
-                "text": "growing babies learn much more than I'll ever know 👶"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "משינה - אהובתי (קריוקי)",
-        "h2": "שר: אריה טוכפלד 3/2021",
-        "mime_type": "video/mp4",
-        "width": 440,
-        "height": 456,
-        "GId": "/MM/FLStudio/Ahuvati 13~2.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 67,
-                "text": "לא אל תדאגי - מחכה, איפה שתהיי 💜"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "גלי עטרי - מהמרחקים (קריוקי)",
-        "h2": "שר: אריה טוכפלד 2/2021",
-        "mime_type": "video/mp4",
-        "width": 832,
-        "height": 444,
-        "GId": "/MM/FLStudio/MeHaMerchakim 11.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 171.8,
-                "text": "כי אין תשובה טובה לכל השאלות"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "עוד נגיע - ירדנה ארזי (קריוקי)",
-        "h2": "שר: אריה טוכפלד 2/2021",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Od Nagiah 04~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 172,
-                "text": "מי שלא ידע אהבה"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Britney Spears - Baby One More Time (Karaoke)",
-        "h2": "שר: אריה טוכפלד 2/2021",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Hit Me Baby One More Time 03.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 93.2,
-                "text": "'Cause I need to know now"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Carpenters - Top Of The World (Karaoke)",
-        "h2": "שר: אריה טוכפלד 2/2021",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 360,
-        "GId": "/MM/FLStudio/Top Of The World 02.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 105,
-                "text": "There is only one wish on my mind"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "ABBA - Take A Chance On Me (Karaoke)",
-        "h2": "שר: אריה טוכפלד 2/2021",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Take A Chance On Me 04.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 152,
-                "text": "Let me tell you now"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "שם טוב לוי - שובי לביתך (קריוקי)",
-        "h2": "שר: אריה טוכפלד 2/2021",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Shui LeBeitech 01.4.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 123,
-                "text": "La la la"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Ben E. King - Stand By Me (Karaoke)",
-        "h2": "שר: אריה טוכפלד 2/2021",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Ben E. King - Stand By Me 01.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 80.5,
-                "text": "I won't cry, no I won't shed a tear"
-            },
-            {
-                "time": 114.8,
-                "text": "Musical transition"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "שלום חנוך - הדרכים הידועות (קריוקי)",
-        "h2": "שר: אריה טוכפלד 2/2021",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/HaDrachim HaYeduot 01.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 110.5,
-                "text": "הדרכים הידועות בהן באתי"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Prince - Purple Rain (Karaoke)",
-        "h2": "שר: אריה טוכפלד 2/2021",
-        "mime_type": "video/mp4",
-        "width": 352,
-        "height": 240,
-        "GId": "/MM/FLStudio/Prince - Purple Rain 03.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 229,
-                "text": "Instrumental ending..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Only You on FL Studio",
-        "h2": "שר: אריה טוכפלד 9/2005",
-        "mime_type": "video/mp4",
-        "width": 1392,
-        "height": 908,
-        "GId": "/MM/FLStudio/FL Only You 01.3.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 35,
-                "text": "G-d we Love you"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Only You on Commodore 64",
-        "h2": "played by: Doron.J programmed by Aryeh.T (BASIC) 1983",
-        "mime_type": "video/mp4",
-        "width": 300,
-        "height": 252,
-        "GId": "/MM/FLStudio/Only You C64 03.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 35,
-                "text": "Bass oscilator enters"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Yazoo - Only you (Karaoke)",
-        "h2": "שר: אריה טוכפלד 2/2021",
-        "mime_type": "video/mp4",
-        "width": 426,
-        "height": 240,
-        "GId": "/MM/FLStudio/Only You 13.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 125,
-                "text": "Wonder if you'll understand"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Depeche Mode - Enjoy The Silence (Karaoke)",
-        "h2": "שר: אריה טוכפלד 2/2021",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 360,
-        "GId": "/MM/FLStudio/Depeche Mode - Enjoy The Silence 03.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 252.5,
-                "text": "Enjoy The Silence"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Zedd - True Colors (Karaoke)",
-        "h2": "שר: אריה טוכפלד 1/2021",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/Zedd - True Colors 01.2.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 34.7,
-                "text": "I'm not afraid, I'm not"
-            },
-            {
-                "time": 133,
-                "text": "Something tells me"
-            },
-            {
-                "time": 185.4,
-                "text": "Musical ending"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "ארכדי דוכין - היא לא דומה (קריוקי)",
-        "h2": "שר: אריה טוכפלד 1/2021",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 360,
-        "GId": "/MM/FLStudio/Hee Lo Doma 05.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 66,
-                "text": "והלילה 🌙"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "שלמה ארצי - אחרי הכל את שיר (קריוקי)",
-        "h2": "שר: אריה טוכפלד 1/2021",
-        "mime_type": "video/mp4",
-        "width": 720,
-        "height": 368,
-        "GId": "/MM/FLStudio/ahreyhakolat 06.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 45,
-                "text": "אז לפעמים כשקר לי"
-            },
-            {
-                "time": 212.3,
-                "text": "נה נה 💖"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Bett Midler - The Rose",
-        "h2": "תרגם ומקריא: אריה טוכפלד 2009",
-        "mime_type": "video/mp4",
-        "width": 480,
-        "height": 360,
-        "GId": "/MM/FLStudio/The Rose 02.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 162.707427,
-                "text": "Just remember... 💖"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "מאיר בנאי - שער הרחמים (קריוקי)",
-        "h2": "שר: אריה טוכפלד 1/2021",
-        "mime_type": "video/mp4",
-        "width": 480,
-        "height": 360,
-        "GId": "/MM/FLStudio/The Gate of Mercy 02.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 88,
-                "text": "חי פעם רק פעם"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "OMD - If You Leave (Karaoke)",
-        "h2": "שר: אריה טוכפלד 12/2020",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/If You Leave 12~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 0,
-                "text": "from the film Pretty.in.Pink.1986"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "אביב גפן - המכתב (קריוקי)",
-        "h2": "שר: אריה טוכפלד 12/2020",
-        "mime_type": "video/mp4",
-        "width": 600,
-        "height": 480,
-        "GId": "/MM/FLStudio/Aviv Gefen - The Letter 02.02.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 180.202662,
-                "text": "עוד ועוד... אף פעם אל תפסיק אל תפסיק לחלום"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Billy Joel - Just The Way You Are (Karaoke)",
-        "h2": "שר: אריה טוכפלד 11/2020",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Just The Way You Are 05~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 93.989851,
-                "text": "I don't want clever conversation..."
-            },
-            {
-                "time": 223.994655,
-                "text": "End (instrumental)"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "גאיה - שיר לאהבה (קריוקי)",
-        "h2": "שר: אריה טוכפלד 11/2020",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Shir_LaAhava 10.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 102.173746,
-                "text": "לה X6"
-            },
-            {
-                "time": 174.583854,
-                "text": "זה שיר לגאולה"
-            },
-            {
-                "time": 199.215642,
-                "text": "ורק אם נאמין.. ובלי שום דאווין"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Mariah Carey - Without You (Karaoke)",
-        "h2": "שר: אריה טוכפלד 11/2020",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 360,
-        "GId": "/MM/FLStudio/Without You 04.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 39.627742,
-                "text": "No I can't forget tomorrow..."
-            },
-            {
-                "time": 70.939079,
-                "text": "I can't live. If living is without you..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "שרית חדד - כשהלב בוכה (קריוקי פסנתר)",
-        "h2": "שר: אריה טוכפלד 11/2020",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 360,
-        "GId": "/MM/FLStudio/When the Heart Cries 07.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 116.631027,
-                "text": "לאלוהיו קורא על סף תהום..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "RagnBone Man - Human (Karaoke, Official Video)",
-        "h2": "שר: אריה טוכפלד 11/2020",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 304,
-        "GId": "/MM/FLStudio/Human 14~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 152.807027,
-                "text": "I'm no prophet or Messiah"
-            },
-            {
-                "time": 160.045759,
-                "text": "You should go looking somewhere higher"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Alice Merton - No Roots (Karaoke, Official Video)",
-        "h2": "שר: אריה טוכפלד 11/2020",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 272,
-        "GId": "/MM/FLStudio/No Roots Official 02~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 53.177422,
-                "text": "I've got no roots..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "The Police - Every Breath You Take (Karaoke, Official Video)",
-        "h2": "שר: אריה טוכפלד 11/2020",
-        "mime_type": "video/mp4",
-        "width": 480,
-        "height": 360,
-        "GId": "/MM/FLStudio/Every Breath You Take 26.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 209.305561,
-                "text": "uuuoooo... I'll be watching you..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "F.R. David - Words (Karaoke)",
-        "h2": "שר: אריה טוכפלד 11/2020",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 360,
-        "GId": "/MM/FLStudio/F.R. David - Words 02.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 46.176604,
-                "text": "Well, I'm just a music man..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "John Lennon - Jealous Guy (Karaoke)",
-        "h2": "שר: אריה טוכפלד 11/2020",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Jealous Guy 02~2.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 184.247214,
-                "text": "I was trying to catch your eyes..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "What's Another Year (Karaoke)",
-        "h2": "שר: אריה טוכפלד 11/2020",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 360,
-        "GId": "/MM/FLStudio/What's Another Year 03.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 75.786436,
-                "text": "I've been praying, such a long time..."
-            },
-            {
-                "time": 131.762401,
-                "text": "I've been crying such a long time..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Styx - Boat On The River (Karaoke)",
-        "h2": "שר: אריה טוכפלד 10/2020",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Styx - Boat On The River 03.01~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 81.303466,
-                "text": "tranquility means: calm, serene, and worry-free..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Billy Joel - Honesty (Karaoke)",
-        "h2": "שר: אריה טוכפלד 10/2020",
-        "mime_type": "video/mp4",
-        "width": 636,
-        "height": 360,
-        "GId": "/MM/FLStudio/Billy Joel - Honesty 05.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 36.570683,
-                "text": "Honesty is such a lonely word..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Frank Sinatra - My Way (Karaoke)",
-        "h2": "שר: אריה טוכפלד 10/2020",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId": "/MM/FLStudio/My Way 03.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 196.819698,
-                "text": "what got a man, If not himself?"
-            },
-            {
-                "time": 272.637762,
-                "text": "my dog Chumpa is barking 🐶"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "George Michael, Elton John - Don't Let The Sun Go Down On Me (Live)",
-        "h2": "שר: אריה טוכפלד 10/2020",
-        "mime_type": "video/mp4",
-        "width": 480,
-        "height": 360,
-        "GId": "/MM/FLStudio/George Michael, Elton John - Don't Let The Sun Go Down On Me (Live) 11 - subtitled.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 177.496572,
-                "text": "Ladies and gentlemen, Mr. Elton John"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Elton John - Don't Let The Sun Go Down On Me (Karaoke)",
-        "h2": "שר: אריה טוכפלד 10/2020",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 360,
-        "GId": "/MM/FLStudio/Don't Let The Sun Go Down On Me 05.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 151.415874,
-                "text": "But losin' everything is like the sun goin' down..."
-            },
-            {
-                "time": 173.015496,
-                "text": "I can't find, oh, the right romantic line..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Elton John - Your Song (Karaoke)",
-        "h2": "שר: אריה טוכפלד 10/2020",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 360,
-        "GId": "/MM/FLStudio/Your Song 10.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 163.079519,
-                "text": "Anyway..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Dusty Springfield - You Don't Have To Say You Love Me (Karaoke)",
-        "h2": "שר: אריה טוכפלד 10/2020",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 360,
-        "GId": "/MM/FLStudio/You Don't Have To Say You Love Me 04.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 94.769352,
-                "text": "Left alone with just a memory..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Madness - It Must Be Love (Karaoke)",
-        "h2": "שר: אריה טוכפלד 8/2020",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Madness - It Must Be Love 04.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 110,
-                "text": "Nothing more, nothing less Love is the best..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Celine Dion - Because You Loved Me (Karaoke)",
-        "h2": "שר: אריה טוכפלד 7/2020",
-        "mime_type": "video/mp4",
-        "width": 580,
-        "height": 428,
-        "GId": "/MM/FLStudio/Because You Loved Me 06.01~4.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 156.171912,
-                "text": "You were always there for me..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Elvis Presley - Always on My Mind (Karaoke)",
-        "h2": "שר: אריה טוכפלד 7/2020",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Always on My Mind 03.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 28.96972,
-                "text": "Little things I should have said and done"
-            },
-            {
-                "time": 92.496401,
-                "text": "Tell me that your sweet love hasn't died"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Eurythmics - Sweet Dreams (Karaoke)",
-        "h2": "שר: אריה טוכפלד 7/2020",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 360,
-        "GId": "/MM/FLStudio/Eurythmics - Sweet Dreams 03.01.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Gary Moore - Still Got The Blues (Karaoke)",
-        "h2": "שר: אריה טוכפלד 7/2020",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 360,
-        "GId": "/MM/FLStudio/Still Got The Blues - Aryeh 01.02~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 202.041969,
-                "text": "... There is one thing I know..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Joe Cocker - Unchain My Heart (Karaoke)",
-        "h2": "שר: אריה טוכפלד 7/2020",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 720,
-        "GId": "/MM/FLStudio/Unchain My Heart 01.04~2.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 99.402989,
-                "text": "... like a man in a TRANCE, baby..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "יהודית רביץ - מילה טובה (קריוקי)",
-        "h2": "שר: אריה טוכפלד 6/2020",
-        "mime_type": "video/mp4",
-        "width": 436,
-        "height": 452,
-        "GId": "/MM/FLStudio/Mila Tova 12~1.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 81,
-                "text": "אפילו ברחוב ראשי סואן ראיתי איש יושב ומנגן"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "REM - Losing My Religion (Karaoke)",
-        "h2": "שר: אריה טוכפלד 6/2020",
-        "mime_type": "video/mp4",
-        "width": 640,
-        "height": 360,
-        "GId": "/MM/FLStudio/REM - Losing My Religion (Karaoke Version) 04.02.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 45.826159,
-                "text": "That's me in the corner..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Yazoo - Nobody's Diary (Karaoke)",
-        "h2": "שר: אריה טוכפלד 5/2020",
-        "mime_type": "video/mp4",
-        "width": 1920,
-        "height": 1080,
-        "GId-old": "/MM/FLStudio/Yazoo - Nobody's Diary (Instrumental Cover) Karaoke 08.01~1.mp4",
-        "GId": "/MM/FLStudio/Yazoo - Nobody's Diary (Instrumental Cover) Karaoke 11.02-prod.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 88.991428,
-                "text": "I don't want to be, a page in your diary babe"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "The End Of The World",
-        "h2": "שר: אריה טוכפלד 4/2020",
-        "mime_type": "video/mp4",
-        "width": 252,
-        "height": 240,
-        "GId": "/MM/FLStudio/The-End-Of-The-World 06.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 157.521485,
-                "text": "It ended when you said, \"Good-bye\"..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "ילדות נשכחת",
-        "h2": "מילים: יעקב גלעד. לחן: יהודית רביץ. ניגן: דורון.י. שינה, שר והציג: אריה.ט 2/2020",
-        "mime_type": "video/mp4",
-        "width": 484,
-        "height": 404,
-        "GId1": "1NDCBE56Gtxii8cDQyhkBAwFK3h6oQwX-",
-        "GId": "/MM/FLStudio/Forgotten Childhood 03.03.flp 02.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 38.340265,
-                "text": "...צריף ירוק לא רחוק בית הספר ..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "ילדות נשכחת (קריוקי)",
-        "h2": "מילים: יעקב גלעד. לחן: יהודית רביץ. ניגן: דורון.י. שינה והציג: אריה.ט 2/2020",
-        "mime_type": "video/mp4",
-        "width": 484,
-        "height": 404,
-        "GId1": "1gHQGf8sZ-5CEc2MJ_9cqql1IxRv1aD9u",
-        "GId": "/MM/FLStudio/Forgotten Childhood 03.03.flp - Karaoke 02.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "שיר לגאולה",
-        "h2": "לחן: יוריק בן דוד. נגינה ועיבוד: דורון.י. מילים, שירה, שינוי והצגה: אריה.ט. 9/2019",
-        "mime_type": "video/mp4",
-        "width": 800,
-        "height": 600,
-        "GId1": "14ScIfaPrKAybAgezelnUvdlT_xzDaG9s",
-        "GId": "/MM/FLStudio/ShlachNa_01.12.mp4",
-        "start_time": null,
-        "floating_msg": {
-            "msg": "ניגן: דורון יוסף",
-            "x": 15,
-            "y": 105
+{
+    "title": "אריה טוכפלד - אוסף סרטוני שירים שהייתי מעורב בהפקתם",
+    "lang": "he",
+    "dir": "ltr",
+    "description": "Edited on FLStudio by Aryeh.T. (some make use of Doron.J. playing on Korg Pa1000)",
+    "videos": [
+        {
+            "h1": "שירים עד כאן (קריוקי)",
+            "h2": "8/2026",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Shirim Ad Kan 02.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 80,
+                    "text": "שעון השמש והחול הגיע עד לקו"
+                }
+            ],
+            "cat_path_str": null
         },
-        "time_marks": [
-            {
-                "time": 17.4,
-                "text": "התחלה"
-            },
-            {
-                "time": 133.8,
-                "text": "פיזמון"
-            },
-            {
-                "time": 163,
-                "text": "סיום"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "שיר לגאולה - קריוקי",
-        "h2": "לחן: יוריק בן דוד. נגינה ועיבוד: דורון.י. מילים, שינוי והצגה: אריה.ט. 9/2019",
-        "mime_type": "video/mp4",
-        "width": 800,
-        "height": 600,
-        "GId1": "1zQAEyA_-DMfgY-xzZgem4F3w5UQJpnGl",
-        "GId": "/MM/FLStudio/TniLi 02.07 - Karaoke + subtitles.mp4",
-        "start_time": null,
-        "floating_msg": {
-            "msg": "ניגן: דורון יוסף",
-            "x": 15,
-            "y": 105
+        {
+            "h1": "Old and Wise (Karaoke)",
+            "h2": "8/2026",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Old and Wise – The Alan Parsons Project 01.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
         },
-        "time_marks": [
-            {
-                "time": 17.4,
-                "text": "התחלת השירה"
-            },
-            {
-                "time": 133.8,
-                "text": "פיזמון עם הקדמה דרמטית"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "שיר לגאולה - Loop חקירה Arp",
-        "h2": "לחן: יוריק בן דוד. נגינה ועיבוד: דורון.י. מילים, שינוי והצגה: אריה.ט. 9/2019",
-        "mime_type": "video/mp4",
-        "width": 460,
-        "height": 544,
-        "GId1": "1107eSv6zxHXXxKgQz0ZwH4JiuLnZi6tR",
-        "GId": "/MM/FLStudio/TniLi%24pres_2.mp4",
-        "start_time": null,
-        "floating_msg": {
-            "msg": "שינה: אריה.ט",
-            "x": 15,
-            "y": 44
+        {
+            "h1": "The End Of The World (Suno Karaoke)",
+            "h2": "4/2026",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/TEOTW 05 11~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 118,
+                    "text": "It ended when you said goodbye..."
+                }
+            ],
+            "cat_path_str": null
         },
-        "time_marks": [
-            {
-                "time": 21.5,
-                "text": "שר"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "כמו בלדה - קריוקי",
-        "h2": "נגינה ועיבוד: דורון.י. גירסת מצגת קריוקי עם כתוביות 6/2019",
-        "mime_type": "video/mp4",
-        "width": 202,
-        "height": 204,
-        "GId1": "1PtoDAaG3SyhV4UCqQPw9s7YHGtFN13-U",
-        "GId": "/MM/FLStudio/Balada 03.08 01.02 - subtitles - recompressed.mp4",
-        "start_time": null,
-        "floating_msg": {
-            "msg": "ניגן: דורון.י. שינה והציג: אריה.ט",
-            "x": 110,
-            "y": 17
+        {
+            "h1": "Empty Garden (Karaoke)",
+            "h2": "3/2026",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Empty Garden 02.mp4",
+            "start_time": 4,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 230,
+                    "text": "And I've Been Knocking..."
+                }
+            ],
+            "cat_path_str": null
         },
-        "time_marks": [
-            {
-                "time": 16.6,
-                "text": "מתחילה השירה"
-            },
-            {
-                "time": 240.4,
-                "text": "קטע סיום"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "דברים שרואים מכאן - מעבר",
-        "h2": "נגינה ועיבוד: דורון.י. 6/2019",
-        "mime_type": "video/mp4",
-        "width": 580,
-        "height": 240,
-        "GId1": "1E8y8duojZywAiCE2myYd15g0JWZEVXpH",
-        "GId": "/MM/FLStudio/Things we see here 02.01.mp4",
-        "start_time": null,
-        "floating_msg": {
-            "msg": "ניגן: דורון.י. שינה והציג: אריה.ט",
-            "x": 110,
-            "y": 17
+        {
+            "h1": "Hopelessly Devoted To You (Karaoke)",
+            "h2": "3/2026",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 360,
+            "GId": "/MM/FLStudio/Hopelessly Devoted To You 01.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 138,
+                    "text": "But now..."
+                }
+            ],
+            "cat_path_str": null
         },
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "לא אני- מעבר",
-        "h2": "נגינה ועיבוד: דורון.י. גירסת מצגת פרוטי 3/2019",
-        "mime_type": "video/mp4",
-        "width": 700,
-        "height": 416,
-        "GId1": "1fAQ2XJHeJxxpg5_qifJWCXggj8636XWM",
-        "GId": "/MM/FLStudio/LoAni%2001.01.mp4",
-        "start_time": null,
-        "floating_msg": {
-            "msg": "ניגן: דורון.י. שינה והציג: אריה.ט",
-            "x": 145,
-            "y": 158
+        {
+            "h1": "אומרים שבלי (קריוקי)",
+            "h2": "12/2025",
+            "mime_type": "video/mp4",
+            "width": 800,
+            "height": 600,
+            "GId": "/MM/FLStudio/Omrim SheBli 30.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
         },
-        "time_marks": [
-            {
-                "time": 88.5,
-                "text": "ארפג'יו"
-            },
-            {
-                "time": 132.1,
-                "text": "סיום דרמטי"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "לא אני- מעבר - דגש תופים",
-        "h2": "נגינה ועיבוד: דורון.י. גירסת מצגת פרוטי 3/2019",
-        "mime_type": "video/mp4",
-        "width": 864,
-        "height": 420,
-        "GId": "/MM/FLStudio/1903312247 Doron Take3 Left, Take4 Right 01.01.mp4",
-        "start_time": null,
-        "floating_msg": {
-            "msg": "ניגן: דורון.י. שינה והציג: אריה.ט",
-            "x": 79,
-            "y": 136
+        {
+            "h1": "אני עושה לי מנגינות (קריוקי)",
+            "h2": "12/2025",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Ani Ose Li Manginot 10.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
         },
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "לא אני - מעבר",
-        "h2": "נגינה ועיבוד: דורון.י. גירסת מצגת פרוטי 3/2019",
-        "mime_type": "video/mp4",
-        "width": 572,
-        "height": 644,
-        "GId1": "1WHFtifj0-BcaT3aOOZMag4pIrSrYMNc7",
-        "GId": "/MM/FLStudio/1904020638 Lo Ani ver.1.4 02.06.mp4",
-        "start_time": null,
-        "floating_msg": {
-            "msg": "ניגן: דורון.י. שינה והציג: אריה.ט",
-            "x": 173,
-            "y": 85
+        {
+            "h1": "יותר מידי - אשת חייל (קריוקי)",
+            "h2": "9/2025",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Yoter Miday 11~3.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
         },
-        "time_marks": [
-            {
-                "time": 43.9,
-                "text": "סוף דרמטי"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "לא אני- מעבר - Extreem variation",
-        "h2": "נגינה ועיבוד: דורון.י. גירסת מצגת פרוטי 3/2019",
-        "mime_type": "video/mp4",
-        "width": 1028,
-        "height": 376,
-        "GId1": "1y-NhEO_iMsBkG6AR9wDZjp3PFl-j7H8S",
-        "GId": "/MM/FLStudio/Lo Ani - Extreem Variation ver. 1.2 01.01.mp4",
-        "start_time": null,
-        "floating_msg": {
-            "msg": "ניגן: דורון.י. שינה והציג: אריה.ט",
-            "x": 41,
-            "y": 100
+        {
+            "h1": "לראות את האור (קריוקי)",
+            "h2": "7/2025",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Lirot Et HaOr 22.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
         },
-        "time_marks": [
-            {
-                "time": 90.5,
-                "text": "סיום אקסטרים של דורון"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "לא אני - מעבר + קליפ של צביקה פיק",
-        "h2": "נגינה ועיבוד: דורון.י. גירסת מצגת פרוטי 3/2019",
-        "mime_type": "video/mp4",
-        "width": 320,
-        "height": 142,
-        "GId1": "1shssut_N-BO0uQjHdpMJSlfClmkwvwVN",
-        "GId": "/MM/FLStudio/LoAni%20-%20Zvika%20clip%2001.02.mp4",
-        "start_time": null,
-        "floating_msg": {
-            "msg": "ניגן: דורון.י. שינה והציג: אריה.ט",
-            "x": 140,
-            "y": 131
+        {
+            "h1": "החגיגה נגמרת (קריוקי)",
+            "h2": "7/2025",
+            "mime_type": "video/mp4",
+            "width": 1276,
+            "height": 718,
+            "GId": "/MM/FLStudio/HaChagiga Nigmeret 20.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 145,
+                    "text": "גם אצלך"
+                },
+                {
+                    "time": 197,
+                    "text": "פיזמון סיום"
+                }
+            ],
+            "cat_path_str": null
         },
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "ביום לפני הגאולה",
-        "h2": "מילים: דניאל.ב. ואריה.ט. + כתוביות 6/2013",
-        "mime_type": "video/mp4",
-        "width": 800,
-        "height": 600,
-        "GId1": "1d-z2VnXmuYLEwhqA-H9CtesFElzVHDpU",
-        "GId": "/MM/FLStudio/TDBYC - trimmed 01 - sbttls 10.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 76,
-                "text": "ביום לפני הגאולה"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Something Stupid",
-        "h2": "שרים: אני עם אחותי יפית.מ. 1/2008",
-        "mime_type": "video/mp4",
-        "width": 1004,
-        "height": 496,
-        "GId1": "1BHlYNDtZ812L9y5QdnGAeqzSuntGIDz-",
-        "GId": "/MM/FLStudio/16121720%20Something%20Stupid%2002.07%20-%20Yafit%20%26%20Aryeh.%20January%202008.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Something Stupid - 2nd voice",
-        "h2": "שרים: אני עם אחותי יפית.מ. 1/2008 הופק שוב ב-2/2020",
-        "mime_type": "video/mp4",
-        "width": 376,
-        "height": 476,
-        "GId1": "1DJsuhDzM6jL1u0b-KiIaiMcUTTgwMRau",
-        "GId": "/MM/FLStudio/Something Stupid - Yafit & Aryeh - Voices version.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 107.374186,
-                "text": "מעבר"
+        {
+            "h1": "האמנם (קריוקי)",
+            "h2": "4/2024",
+            "mime_type": "video/mp4",
+            "width": 480,
+            "height": 360,
+            "GId": "/MM/FLStudio/HaOmnam 03.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "הכל עומד במקום (קריוקי)",
+            "h2": "6/2024",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 360,
+            "GId": "/MM/FLStudio/HaKol Omed BaMakom 01.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "עוד יום (קריוקי)",
+            "h2": "3/2024",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Od Yom 05~2.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "לפעמים (קריוקי)",
+            "h2": "12/2023",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Lifamim 01.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "שכשנבוא (קריוקי)",
+            "h2": "12/2023",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 360,
+            "GId": "/MM/FLStudio/SheKesheNavo 02.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "דרך ארוכה (קריוקי)",
+            "h2": "9/2023",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 360,
+            "GId": "/MM/FLStudio/Derech Aruka 07.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "מישהו הולך תמיד איתי (קריוקי)",
+            "h2": "7/2023",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 358,
+            "GId": "/MM/FLStudio/Mishehu Holech Tamid Iti 02.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "אם זאת אהבה (קריוקי)",
+            "h2": "5/2023",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 360,
+            "GId": "/MM/FLStudio/Im Zo Ahava 02.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "שיר ללא שם (קריוקי)",
+            "h2": "5/2023",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Shir LeLo Shem 04.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "בלדה לנאיבית (קריוקי)",
+            "h2": "4/2023",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 352,
+            "GId": "/MM/FLStudio/Balada LaNaivit 01.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "אור וירושלים (קריוקי)",
+            "h2": "2/2023",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Or ViYerushalaim 01.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "היה חזק חבר (קריוקי)",
+            "h2": "11/2022",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 360,
+            "GId": "/MM/FLStudio/Heye Chazak Chaver 06.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 163.7,
+                    "text": "המסקנה חבר"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "שיר נבואי קוסמי עליז (קריוקי)",
+            "h2": "9/2022",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 334,
+            "GId": "/MM/FLStudio/Shir Nevuah Kosmi Aliz 04.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 141.75,
+                    "text": "משהו בך יאמר לך הפסק"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "רק אתמול (קריוקי)",
+            "h2": "7/2022",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Rak Etmol 04~2.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "סוס עץ (קריוקי)",
+            "h2": "6/2022",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Sus Etz 04~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "חלומות שמורים (קריוקי)",
+            "h2": "6/2022",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Halomot Shmurim 01~2.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "ענין של זמן (קריוקי)",
+            "h2": "5/2022",
+            "mime_type": "video/mp4",
+            "width": 600,
+            "height": 408,
+            "GId": "/MM/FLStudio/Inyan Shel Zman 01.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "אנא בכח (קריוקי)",
+            "h2": "4/2022",
+            "mime_type": "video/mp4",
+            "width": 1440,
+            "height": 908,
+            "GId": "/MM/FLStudio/Ana BeKoah 02.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "אצלי הכל בסדר (קריוקי)",
+            "h2": "3/2022",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 360,
+            "GId": "/MM/FLStudio/Etzli Hakol Beseder 01.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Sea Of Love (Karaoke)",
+            "h2": "3/2022",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 360,
+            "GId": "/MM/FLStudio/Sea Of Love 01.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "זכיתי לאהוב (קריוקי)",
+            "h2": "3/2022",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Zachiti LeEhov 01.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Hero (Karaoke)",
+            "h2": "3/2022",
+            "mime_type": "video/mp4",
+            "width": 1440,
+            "height": 810,
+            "GId": "/MM/FLStudio/Hero 04.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "I Will Always Love You (Karaoke)",
+            "h2": "2/2022",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 360,
+            "GId": "/MM/FLStudio/I Will Always Love You 04.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Killing Me Softly (Karaoke)",
+            "h2": "2/2022",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Killing Me Softly 09~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "תחזור תחזור (קריוקי)",
+            "h2": "1/2022",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Tachzor Tachzor 02.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "אל נבקש (קריוקי)",
+            "h2": "1/2022",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Al Nevakesh 02~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "שמש שמש (קריוקי)",
+            "h2": "1/2022",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Shemesh Shemesh 02~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "אוהב אותך יותר (קריוקי)",
+            "h2": "1/2022",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Ohevet Otcha Yoter 03~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "ואיך שלא (קריוקי)",
+            "h2": "1/2022",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/VeEych She Lo 03~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "מה חשוב היום (קריוקי)",
+            "h2": "12/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Ma Chashuv Hayom Ma 02~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "עוד לא תמו כל פלאייך (קריוקי)",
+            "h2": "12/2021",
+            "mime_type": "video/mp4",
+            "width": 480,
+            "height": 360,
+            "GId": "/MM/FLStudio/Od Lo Tamu Kol Plaahich 01.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "הרדופים (קריוקי)",
+            "h2": "12/2021",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Hardufim 04~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "ילד השדה (קריוקי)",
+            "h2": "12/2021",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Yeled HaSadeh 06.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "אם (קריוקי)",
+            "h2": "11/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Im 01~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "עוד יבוא היום (קריוקי)",
+            "h2": "11/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Od Yavo HaYom 03~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "ואולי (קריוקי)",
+            "h2": "11/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/VeUlay 01~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "זה קורה (קריוקי)",
+            "h2": "11/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Zeh Koreh 01~2.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "דקה דומיה (קריוקי)",
+            "h2": "11/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Daka Dumiya 03~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "העיר הלבנה (קריוקי)",
+            "h2": "11/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Haeer Halevana 02~3.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "איש בלי נצח (קריוקי)",
+            "h2": "11/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Ish Bli Netzach 03~5.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "חלומות (קריוקי)",
+            "h2": "11/2021",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 480,
+            "GId": "/MM/FLStudio/Halomot 03.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "הו מה יהיה (קריוקי)",
+            "h2": "10/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Oh Ma Yihiye 02~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "מקום לדאגה (קריוקי)",
+            "h2": "10/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Makom LeDeaga 01.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "יש בי אהבה (קריוקי)",
+            "h2": "10/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Yesh Bi Ahava 01~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "סוף לסיפור (קריוקי)",
+            "h2": "10/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Sof LaSipur 01~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "חלקת אלוהים (קריוקי)",
+            "h2": "10/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Chelkat Elohim 01~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 79,
+                    "text": "מי זה יקח אותי אל אותה השלווה שידעתי"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "נאמר כבר הכל (קריוקי)",
+            "h2": "10/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Neemar Kvar Hakol 01~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "חיוכים (קריוקי)",
+            "h2": "9/2021",
+            "mime_type": "video/mp4",
+            "width": 480,
+            "height": 360,
+            "GId": "/MM/FLStudio/Hiyuhim 01.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 48.2,
+                    "text": "כדאי, כדאי ללמוד מן הפרחים"
+                },
+                {
+                    "time": 96,
+                    "text": "אדם הולך בעיר והיא שלו והיא זרה לו"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "The Rose (Karaoke)",
+            "h2": "9/2021",
+            "mime_type": "video/mp4",
+            "width": 712,
+            "height": 480,
+            "GId": "/MM/FLStudio/The Rose 01.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 134.2,
+                    "text": "When the night has been too lonely"
+                },
+                {
+                    "time": 162,
+                    "text": "Just remember in the winter"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "מאיר בנאי - גשם (קריוקי)",
+            "h2": "8/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Geshem 02~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 111,
+                    "text": "גשם, רד כבר גשם"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "היום היום (קריוקי)",
+            "h2": "8/2021",
+            "mime_type": "video/mp4",
+            "width": 480,
+            "height": 360,
+            "GId": "/MM/FLStudio/Hayom Hayom 01.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 43,
+                    "text": "אתה שומע"
+                },
+                {
+                    "time": 166,
+                    "text": "היום הזה ממש אני שואל אל האלוהים"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "אהבה קצרה (קריוקי)",
+            "h2": "שר: אריה טוכפלד 8/2021",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Ahava ktzara 04.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "וידוי (קריוקי)",
+            "h2": "שר: אריה טוכפלד 8/2021",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Viduy 02.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 94.5,
+                    "text": "אם יהיה זה שנית - אל יהיה זה אחרת"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "רואים רחוק רואים שקוף (קריוקי)",
+            "h2": "שר: אריה טוכפלד 8/2021",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Roim Rachok Roim Shakuf 04.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 33.5,
+                    "text": "בן אדם כעץ שתול על מים"
+                },
+                {
+                    "time": 104,
+                    "text": "בערה בי אש יצאתי לבקש"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "אחרי 20 שנה (קריוקי)",
+            "h2": "שר: אריה טוכפלד 8/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Achrey 20 Shana 05.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 75.5,
+                    "text": "עוד אותו הצליל עוד אותו הטעם"
+                },
+                {
+                    "time": 185.5,
+                    "text": "האם אתה שומע?"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "צל עץ תמר (קריוקי)",
+            "h2": "שר: אריה טוכפלד 8/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Tzel Etz Tamar 05.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "אריק סיני - סיבה טובה (קריוקי)",
+            "h2": "שר: אריה טוכפלד 8/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Heene Ze Bah 01~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "כוורת - נתתי לה חיי (קריוקי)",
+            "h2": "שר: אריה טוכפלד 8/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Natati 03.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "I Want To Know What Love Is (Karaoke)",
+            "h2": "7/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/I Want To Know What Love Is 03.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Forgiven (Karaoke)",
+            "h2": "11/2020",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/SYLVER - Forgiven 08~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "הולך נגד הרוח (קריוקי)",
+            "h2": "שר: אריה טוכפלד 7/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Holech Neged HaRuach 03~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Dream A Little Dream Of Me (Karaoke)",
+            "h2": "7/2021",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Dream A Little Dream Of Me 01.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "לא דיברנו עוד על אהבה (קריוקי)",
+            "h2": "שר: אריה טוכפלד 7/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Lo Dibarnu Od Al Ahava 01~2.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "The Show Must Go On (Karaoke)",
+            "h2": "שר: אריה טוכפלד 6/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/The Show Must Go On 03.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 59.1,
+                    "text": "The show must go on"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "לא עוזב את העיר (קריוקי)",
+            "h2": "שר: אריה טוכפלד 6/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/lo_ozev_et_hair 03~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "פתאום כשלא באת (קריוקי)",
+            "h2": "שר: אריה טוכפלד 6/2021",
+            "mime_type": "video/mp4",
+            "width": 400,
+            "height": 534,
+            "GId": "/MM/FLStudio/Pithom 02~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 56,
+                    "text": "פתאום כשלא באת"
+                },
+                {
+                    "time": 135,
+                    "text": "פתאום כשלא באת"
+                },
+                {
+                    "time": 222.5,
+                    "text": "פתאום כשלא באת"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "אהבנו (קריוקי)",
+            "h2": "שר: אריה טוכפלד 6/2021",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Ahavnu 03.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 153,
+                    "text": "אני אוהב אותך"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "שיר של יום חולין (קריוקי)",
+            "h2": "שר: אריה טוכפלד 6/2021",
+            "mime_type": "video/mp4",
+            "width": 600,
+            "height": 400,
+            "GId": "/MM/FLStudio/Shir She Yom Chulin 04.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 163,
+                    "text": "אם יש בי אהבה"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "דברים שרציתי לומר (קריוקי)",
+            "h2": "שר: אריה טוכפלד 6/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Dvarim SheRaziti Lomar 05.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 58.2,
+                    "text": "לא בכל הדרכים שרציתי ללכת הלכתי"
+                },
+                {
+                    "time": 98,
+                    "text": "חלומות שחלמתי..."
+                },
+                {
+                    "time": 128.4,
+                    "text": "אך בכל הדרכים מעולם לא אבדה לי דרכנו"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Knowing Me, Knowing You (Karaoke)",
+            "h2": "שר: אריה טוכפלד 6/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Knowing Me, Knowing You 03.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 181.5,
+                    "text": "with ABBA"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "שהשמש תעבור עלי (קריוקי)",
+            "h2": "שר: אריה טוכפלד 5/2021",
+            "mime_type": "video/mp4",
+            "width": 600,
+            "height": 400,
+            "GId": "/MM/FLStudio/SheHashemesh Taavor Alai 05~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 189.5,
+                    "text": "האם אמצא?"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "תן לי (קריוקי)",
+            "h2": "שר: אריה טוכפלד 5/2021",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Ma SheHaya 03.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 39,
+                    "text": "תן לי שמש"
+                },
+                {
+                    "time": 76,
+                    "text": "תן לי אהבה"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "If You Go Away (Karaoke)",
+            "h2": "שר: אריה טוכפלד 5/2021",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/If You Go Away 07.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 50,
+                    "text": "but if you stay..."
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "You're My Heart, You're My Soul - Modern Talking (Karaoke)",
+            "h2": "שר: אריה טוכפלד 4/2021",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 360,
+            "GId": "/MM/FLStudio/You're My Heart, You're My Soul 04.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 69,
+                    "text": "You're my heart, you're my soul"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Love Is In The Air - John Paul Young (Karaoke)",
+            "h2": "שר: אריה טוכפלד 4/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Love Is In The Air 01.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 79,
+                    "text": "Love is in the air"
+                },
+                {
+                    "time": 115,
+                    "text": "And I don't know if you're an illusion"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "The Beatles - All You Need Is Love (Karaoke)",
+            "h2": "שר: אריה טוכפלד 3/2021",
+            "mime_type": "video/mp4",
+            "width": 300,
+            "height": 240,
+            "GId": "/MM/FLStudio/All You Need Is Love 02.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "אהבה בת עשרים (קריוקי)",
+            "h2": "שר: אריה טוכפלד 3/2021",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/ahava bat esrim 04.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 157.5,
+                    "text": "אך אין מלכודת מסוכנת כשלוותם של אוהבים"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "שלום חנוך - ילדים של החיים (קריוקי)",
+            "h2": "שר: אריה טוכפלד 3/2021",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/yeladim_shel 02.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 196,
+                    "text": "את יודעת אמא..."
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Louis Armstrong - What A Wonderful World (Karaoke)",
+            "h2": "שר: אריה טוכפלד 3/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/What A Wonderful World 06.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 85.5,
+                    "text": "growing babies learn much more than I'll ever know 👶"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "משינה - אהובתי (קריוקי)",
+            "h2": "שר: אריה טוכפלד 3/2021",
+            "mime_type": "video/mp4",
+            "width": 440,
+            "height": 456,
+            "GId": "/MM/FLStudio/Ahuvati 13~2.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 67,
+                    "text": "לא אל תדאגי - מחכה, איפה שתהיי 💜"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "גלי עטרי - מהמרחקים (קריוקי)",
+            "h2": "שר: אריה טוכפלד 2/2021",
+            "mime_type": "video/mp4",
+            "width": 832,
+            "height": 444,
+            "GId": "/MM/FLStudio/MeHaMerchakim 11.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 171.8,
+                    "text": "כי אין תשובה טובה לכל השאלות"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "עוד נגיע - ירדנה ארזי (קריוקי)",
+            "h2": "שר: אריה טוכפלד 2/2021",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Od Nagiah 04~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 172,
+                    "text": "מי שלא ידע אהבה"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Britney Spears - Baby One More Time (Karaoke)",
+            "h2": "שר: אריה טוכפלד 2/2021",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Hit Me Baby One More Time 03.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 93.2,
+                    "text": "'Cause I need to know now"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Carpenters - Top Of The World (Karaoke)",
+            "h2": "שר: אריה טוכפלד 2/2021",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 360,
+            "GId": "/MM/FLStudio/Top Of The World 02.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 105,
+                    "text": "There is only one wish on my mind"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "ABBA - Take A Chance On Me (Karaoke)",
+            "h2": "שר: אריה טוכפלד 2/2021",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Take A Chance On Me 04.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 152,
+                    "text": "Let me tell you now"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "שם טוב לוי - שובי לביתך (קריוקי)",
+            "h2": "שר: אריה טוכפלד 2/2021",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Shui LeBeitech 01.4.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 123,
+                    "text": "La la la"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Ben E. King - Stand By Me (Karaoke)",
+            "h2": "שר: אריה טוכפלד 2/2021",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Ben E. King - Stand By Me 01.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 80.5,
+                    "text": "I won't cry, no I won't shed a tear"
+                },
+                {
+                    "time": 114.8,
+                    "text": "Musical transition"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "שלום חנוך - הדרכים הידועות (קריוקי)",
+            "h2": "שר: אריה טוכפלד 2/2021",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/HaDrachim HaYeduot 01.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 110.5,
+                    "text": "הדרכים הידועות בהן באתי"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Prince - Purple Rain (Karaoke)",
+            "h2": "שר: אריה טוכפלד 2/2021",
+            "mime_type": "video/mp4",
+            "width": 352,
+            "height": 240,
+            "GId": "/MM/FLStudio/Prince - Purple Rain 03.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 229,
+                    "text": "Instrumental ending..."
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Only You on FL Studio",
+            "h2": "שר: אריה טוכפלד 9/2005",
+            "mime_type": "video/mp4",
+            "width": 1392,
+            "height": 908,
+            "GId": "/MM/FLStudio/FL Only You 01.3.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 35,
+                    "text": "G-d we Love you"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Only You on Commodore 64",
+            "h2": "played by: Doron.J programmed by Aryeh.T (BASIC) 1983",
+            "mime_type": "video/mp4",
+            "width": 300,
+            "height": 252,
+            "GId": "/MM/FLStudio/Only You C64 03.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 35,
+                    "text": "Bass oscilator enters"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Yazoo - Only you (Karaoke)",
+            "h2": "שר: אריה טוכפלד 2/2021",
+            "mime_type": "video/mp4",
+            "width": 426,
+            "height": 240,
+            "GId": "/MM/FLStudio/Only You 13.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 125,
+                    "text": "Wonder if you'll understand"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Depeche Mode - Enjoy The Silence (Karaoke)",
+            "h2": "שר: אריה טוכפלד 2/2021",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 360,
+            "GId": "/MM/FLStudio/Depeche Mode - Enjoy The Silence 03.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 252.5,
+                    "text": "Enjoy The Silence"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Zedd - True Colors (Karaoke)",
+            "h2": "שר: אריה טוכפלד 1/2021",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/Zedd - True Colors 01.2.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 34.7,
+                    "text": "I'm not afraid, I'm not"
+                },
+                {
+                    "time": 133,
+                    "text": "Something tells me"
+                },
+                {
+                    "time": 185.4,
+                    "text": "Musical ending"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "ארכדי דוכין - היא לא דומה (קריוקי)",
+            "h2": "שר: אריה טוכפלד 1/2021",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 360,
+            "GId": "/MM/FLStudio/Hee Lo Doma 05.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 66,
+                    "text": "והלילה 🌙"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "שלמה ארצי - אחרי הכל את שיר (קריוקי)",
+            "h2": "שר: אריה טוכפלד 1/2021",
+            "mime_type": "video/mp4",
+            "width": 720,
+            "height": 368,
+            "GId": "/MM/FLStudio/ahreyhakolat 06.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 45,
+                    "text": "אז לפעמים כשקר לי"
+                },
+                {
+                    "time": 212.3,
+                    "text": "נה נה 💖"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Bett Midler - The Rose",
+            "h2": "תרגם ומקריא: אריה טוכפלד 2009",
+            "mime_type": "video/mp4",
+            "width": 480,
+            "height": 360,
+            "GId": "/MM/FLStudio/The Rose 02.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 162.707427,
+                    "text": "Just remember... 💖"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "מאיר בנאי - שער הרחמים (קריוקי)",
+            "h2": "שר: אריה טוכפלד 1/2021",
+            "mime_type": "video/mp4",
+            "width": 480,
+            "height": 360,
+            "GId": "/MM/FLStudio/The Gate of Mercy 02.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 88,
+                    "text": "חי פעם רק פעם"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "OMD - If You Leave (Karaoke)",
+            "h2": "שר: אריה טוכפלד 12/2020",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/If You Leave 12~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 0,
+                    "text": "from the film Pretty.in.Pink.1986"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "אביב גפן - המכתב (קריוקי)",
+            "h2": "שר: אריה טוכפלד 12/2020",
+            "mime_type": "video/mp4",
+            "width": 600,
+            "height": 480,
+            "GId": "/MM/FLStudio/Aviv Gefen - The Letter 02.02.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 180.202662,
+                    "text": "עוד ועוד... אף פעם אל תפסיק אל תפסיק לחלום"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Billy Joel - Just The Way You Are (Karaoke)",
+            "h2": "שר: אריה טוכפלד 11/2020",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Just The Way You Are 05~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 93.989851,
+                    "text": "I don't want clever conversation..."
+                },
+                {
+                    "time": 223.994655,
+                    "text": "End (instrumental)"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "גאיה - שיר לאהבה (קריוקי)",
+            "h2": "שר: אריה טוכפלד 11/2020",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Shir_LaAhava 10.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 102.173746,
+                    "text": "לה X6"
+                },
+                {
+                    "time": 174.583854,
+                    "text": "זה שיר לגאולה"
+                },
+                {
+                    "time": 199.215642,
+                    "text": "ורק אם נאמין.. ובלי שום דאווין"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Mariah Carey - Without You (Karaoke)",
+            "h2": "שר: אריה טוכפלד 11/2020",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 360,
+            "GId": "/MM/FLStudio/Without You 04.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 39.627742,
+                    "text": "No I can't forget tomorrow..."
+                },
+                {
+                    "time": 70.939079,
+                    "text": "I can't live. If living is without you..."
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "שרית חדד - כשהלב בוכה (קריוקי פסנתר)",
+            "h2": "שר: אריה טוכפלד 11/2020",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 360,
+            "GId": "/MM/FLStudio/When the Heart Cries 07.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 116.631027,
+                    "text": "לאלוהיו קורא על סף תהום..."
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "RagnBone Man - Human (Karaoke, Official Video)",
+            "h2": "שר: אריה טוכפלד 11/2020",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 304,
+            "GId": "/MM/FLStudio/Human 14~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 152.807027,
+                    "text": "I'm no prophet or Messiah"
+                },
+                {
+                    "time": 160.045759,
+                    "text": "You should go looking somewhere higher"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Alice Merton - No Roots (Karaoke, Official Video)",
+            "h2": "שר: אריה טוכפלד 11/2020",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 272,
+            "GId": "/MM/FLStudio/No Roots Official 02~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 53.177422,
+                    "text": "I've got no roots..."
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "The Police - Every Breath You Take (Karaoke, Official Video)",
+            "h2": "שר: אריה טוכפלד 11/2020",
+            "mime_type": "video/mp4",
+            "width": 480,
+            "height": 360,
+            "GId": "/MM/FLStudio/Every Breath You Take 26.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 209.305561,
+                    "text": "uuuoooo... I'll be watching you..."
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "F.R. David - Words (Karaoke)",
+            "h2": "שר: אריה טוכפלד 11/2020",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 360,
+            "GId": "/MM/FLStudio/F.R. David - Words 02.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 46.176604,
+                    "text": "Well, I'm just a music man..."
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "John Lennon - Jealous Guy (Karaoke)",
+            "h2": "שר: אריה טוכפלד 11/2020",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Jealous Guy 02~2.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 184.247214,
+                    "text": "I was trying to catch your eyes..."
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "What's Another Year (Karaoke)",
+            "h2": "שר: אריה טוכפלד 11/2020",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 360,
+            "GId": "/MM/FLStudio/What's Another Year 03.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 75.786436,
+                    "text": "I've been praying, such a long time..."
+                },
+                {
+                    "time": 131.762401,
+                    "text": "I've been crying such a long time..."
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Styx - Boat On The River (Karaoke)",
+            "h2": "שר: אריה טוכפלד 10/2020",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Styx - Boat On The River 03.01~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 81.303466,
+                    "text": "tranquility means: calm, serene, and worry-free..."
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Billy Joel - Honesty (Karaoke)",
+            "h2": "שר: אריה טוכפלד 10/2020",
+            "mime_type": "video/mp4",
+            "width": 636,
+            "height": 360,
+            "GId": "/MM/FLStudio/Billy Joel - Honesty 05.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 36.570683,
+                    "text": "Honesty is such a lonely word..."
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Frank Sinatra - My Way (Karaoke)",
+            "h2": "שר: אריה טוכפלד 10/2020",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/FLStudio/My Way 03.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 196.819698,
+                    "text": "what got a man, If not himself?"
+                },
+                {
+                    "time": 272.637762,
+                    "text": "my dog Chumpa is barking 🐶"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "George Michael, Elton John - Don't Let The Sun Go Down On Me (Live)",
+            "h2": "שר: אריה טוכפלד 10/2020",
+            "mime_type": "video/mp4",
+            "width": 480,
+            "height": 360,
+            "GId": "/MM/FLStudio/George Michael, Elton John - Don't Let The Sun Go Down On Me (Live) 11 - subtitled.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 177.496572,
+                    "text": "Ladies and gentlemen, Mr. Elton John"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Elton John - Don't Let The Sun Go Down On Me (Karaoke)",
+            "h2": "שר: אריה טוכפלד 10/2020",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 360,
+            "GId": "/MM/FLStudio/Don't Let The Sun Go Down On Me 05.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 151.415874,
+                    "text": "But losin' everything is like the sun goin' down..."
+                },
+                {
+                    "time": 173.015496,
+                    "text": "I can't find, oh, the right romantic line..."
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Elton John - Your Song (Karaoke)",
+            "h2": "שר: אריה טוכפלד 10/2020",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 360,
+            "GId": "/MM/FLStudio/Your Song 10.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 163.079519,
+                    "text": "Anyway..."
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Dusty Springfield - You Don't Have To Say You Love Me (Karaoke)",
+            "h2": "שר: אריה טוכפלד 10/2020",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 360,
+            "GId": "/MM/FLStudio/You Don't Have To Say You Love Me 04.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 94.769352,
+                    "text": "Left alone with just a memory..."
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Madness - It Must Be Love (Karaoke)",
+            "h2": "שר: אריה טוכפלד 8/2020",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Madness - It Must Be Love 04.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 110,
+                    "text": "Nothing more, nothing less Love is the best..."
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Celine Dion - Because You Loved Me (Karaoke)",
+            "h2": "שר: אריה טוכפלד 7/2020",
+            "mime_type": "video/mp4",
+            "width": 580,
+            "height": 428,
+            "GId": "/MM/FLStudio/Because You Loved Me 06.01~4.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 156.171912,
+                    "text": "You were always there for me..."
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Elvis Presley - Always on My Mind (Karaoke)",
+            "h2": "שר: אריה טוכפלד 7/2020",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Always on My Mind 03.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 28.96972,
+                    "text": "Little things I should have said and done"
+                },
+                {
+                    "time": 92.496401,
+                    "text": "Tell me that your sweet love hasn't died"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Eurythmics - Sweet Dreams (Karaoke)",
+            "h2": "שר: אריה טוכפלד 7/2020",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 360,
+            "GId": "/MM/FLStudio/Eurythmics - Sweet Dreams 03.01.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Gary Moore - Still Got The Blues (Karaoke)",
+            "h2": "שר: אריה טוכפלד 7/2020",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 360,
+            "GId": "/MM/FLStudio/Still Got The Blues - Aryeh 01.02~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 202.041969,
+                    "text": "... There is one thing I know..."
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Joe Cocker - Unchain My Heart (Karaoke)",
+            "h2": "שר: אריה טוכפלד 7/2020",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "GId": "/MM/FLStudio/Unchain My Heart 01.04~2.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 99.402989,
+                    "text": "... like a man in a TRANCE, baby..."
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "יהודית רביץ - מילה טובה (קריוקי)",
+            "h2": "שר: אריה טוכפלד 6/2020",
+            "mime_type": "video/mp4",
+            "width": 436,
+            "height": 452,
+            "GId": "/MM/FLStudio/Mila Tova 12~1.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 81,
+                    "text": "אפילו ברחוב ראשי סואן ראיתי איש יושב ומנגן"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "REM - Losing My Religion (Karaoke)",
+            "h2": "שר: אריה טוכפלד 6/2020",
+            "mime_type": "video/mp4",
+            "width": 640,
+            "height": 360,
+            "GId": "/MM/FLStudio/REM - Losing My Religion (Karaoke Version) 04.02.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 45.826159,
+                    "text": "That's me in the corner..."
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Yazoo - Nobody's Diary (Karaoke)",
+            "h2": "שר: אריה טוכפלד 5/2020",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId-old": "/MM/FLStudio/Yazoo - Nobody's Diary (Instrumental Cover) Karaoke 08.01~1.mp4",
+            "GId": "/MM/FLStudio/Yazoo - Nobody's Diary (Instrumental Cover) Karaoke 11.02-prod.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 88.991428,
+                    "text": "I don't want to be, a page in your diary babe"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "The End Of The World",
+            "h2": "שר: אריה טוכפלד 4/2020",
+            "mime_type": "video/mp4",
+            "width": 252,
+            "height": 240,
+            "GId": "/MM/FLStudio/The-End-Of-The-World 06.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 157.521485,
+                    "text": "It ended when you said, \"Good-bye\"..."
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "ילדות נשכחת",
+            "h2": "מילים: יעקב גלעד. לחן: יהודית רביץ. ניגן: דורון.י. שינה, שר והציג: אריה.ט 2/2020",
+            "mime_type": "video/mp4",
+            "width": 484,
+            "height": 404,
+            "GId1": "1NDCBE56Gtxii8cDQyhkBAwFK3h6oQwX-",
+            "GId": "/MM/FLStudio/Forgotten Childhood 03.03.flp 02.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 38.340265,
+                    "text": "...צריף ירוק לא רחוק בית הספר ..."
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "ילדות נשכחת (קריוקי)",
+            "h2": "מילים: יעקב גלעד. לחן: יהודית רביץ. ניגן: דורון.י. שינה והציג: אריה.ט 2/2020",
+            "mime_type": "video/mp4",
+            "width": 484,
+            "height": 404,
+            "GId1": "1gHQGf8sZ-5CEc2MJ_9cqql1IxRv1aD9u",
+            "GId": "/MM/FLStudio/Forgotten Childhood 03.03.flp - Karaoke 02.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "שיר לגאולה",
+            "h2": "לחן: יוריק בן דוד. נגינה ועיבוד: דורון.י. מילים, שירה, שינוי והצגה: אריה.ט. 9/2019",
+            "mime_type": "video/mp4",
+            "width": 800,
+            "height": 600,
+            "GId1": "14ScIfaPrKAybAgezelnUvdlT_xzDaG9s",
+            "GId": "/MM/FLStudio/ShlachNa_01.12.mp4",
+            "start_time": null,
+            "floating_msg": {
+                "msg": "ניגן: דורון יוסף",
+                "x": 15,
+                "y": 105
             },
-            {
-                "time": 126.313505,
-                "text": "יפית סולו"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "ואם השיר הזה נשמע לכם מוכר",
-        "h2": "נגינה ועיבוד: דורון.י. גירסת מצגת פרוטי 4/2019",
-        "mime_type": "video/mp4",
-        "width": 444,
-        "height": 564,
-        "GId": "/MM/FLStudio/And if this Song Sounds Familiar 02.03.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "אדון עולם",
-        "h2": "נגינה ועיבוד: שי.מ., דורון.י. ואריה.ט. על פרוטי 2008",
-        "mime_type": "video/mp4",
-        "width": 1280,
-        "height": 1024,
-        "GId1": "1RjFAYXuOcAaE2HIEVnqY8PztFAj9jqZ9",
-        "GId": "/MM/FLStudio/AdonOlam.pps.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 77.7,
-                "text": "התחלת השירה"
+            "time_marks": [
+                {
+                    "time": 17.4,
+                    "text": "התחלה"
+                },
+                {
+                    "time": 133.8,
+                    "text": "פיזמון"
+                },
+                {
+                    "time": 163,
+                    "text": "סיום"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "שיר לגאולה - קריוקי",
+            "h2": "לחן: יוריק בן דוד. נגינה ועיבוד: דורון.י. מילים, שינוי והצגה: אריה.ט. 9/2019",
+            "mime_type": "video/mp4",
+            "width": 800,
+            "height": 600,
+            "GId1": "1zQAEyA_-DMfgY-xzZgem4F3w5UQJpnGl",
+            "GId": "/MM/FLStudio/TniLi 02.07 - Karaoke + subtitles.mp4",
+            "start_time": null,
+            "floating_msg": {
+                "msg": "ניגן: דורון יוסף",
+                "x": 15,
+                "y": 105
             },
-            {
-                "time": 166,
-                "text": "מעבר תופים של דורון"
+            "time_marks": [
+                {
+                    "time": 17.4,
+                    "text": "התחלת השירה"
+                },
+                {
+                    "time": 133.8,
+                    "text": "פיזמון עם הקדמה דרמטית"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "שיר לגאולה - Loop חקירה Arp",
+            "h2": "לחן: יוריק בן דוד. נגינה ועיבוד: דורון.י. מילים, שינוי והצגה: אריה.ט. 9/2019",
+            "mime_type": "video/mp4",
+            "width": 460,
+            "height": 544,
+            "GId1": "1107eSv6zxHXXxKgQz0ZwH4JiuLnZi6tR",
+            "GId": "/MM/FLStudio/TniLi%24pres_2.mp4",
+            "start_time": null,
+            "floating_msg": {
+                "msg": "שינה: אריה.ט",
+                "x": 15,
+                "y": 44
             },
-            {
-                "time": 222,
-                "text": "Jean.M.J - Oxygene 8 - style"
+            "time_marks": [
+                {
+                    "time": 21.5,
+                    "text": "שר"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "כמו בלדה - קריוקי",
+            "h2": "נגינה ועיבוד: דורון.י. גירסת מצגת קריוקי עם כתוביות 6/2019",
+            "mime_type": "video/mp4",
+            "width": 202,
+            "height": 204,
+            "GId1": "1PtoDAaG3SyhV4UCqQPw9s7YHGtFN13-U",
+            "GId": "/MM/FLStudio/Balada 03.08 01.02 - subtitles - recompressed.mp4",
+            "start_time": null,
+            "floating_msg": {
+                "msg": "ניגן: דורון.י. שינה והציג: אריה.ט",
+                "x": 110,
+                "y": 17
             },
-            {
-                "time": 345,
-                "text": "קטע הסיום"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Sorry",
-        "h2": "שינוי מילים ושירה: אריה.ט. על פרוטי 9/2019",
-        "mime_type": "video/mp4",
-        "width": 860,
-        "height": 516,
-        "GId1": "19yWx_zqovF9LAG1oh9_dQNt0DqNsnOew",
-        "GId": "/MM/FLStudio/Sorry%2004.04.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 76.5,
-                "text": "but we can say.. Maybe.."
+            "time_marks": [
+                {
+                    "time": 16.6,
+                    "text": "מתחילה השירה"
+                },
+                {
+                    "time": 240.4,
+                    "text": "קטע סיום"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "דברים שרואים מכאן - מעבר",
+            "h2": "נגינה ועיבוד: דורון.י. 6/2019",
+            "mime_type": "video/mp4",
+            "width": 580,
+            "height": 240,
+            "GId1": "1E8y8duojZywAiCE2myYd15g0JWZEVXpH",
+            "GId": "/MM/FLStudio/Things we see here 02.01.mp4",
+            "start_time": null,
+            "floating_msg": {
+                "msg": "ניגן: דורון.י. שינה והציג: אריה.ט",
+                "x": 110,
+                "y": 17
             },
-            {
-                "time": 133,
-                "text": "but we can say.. Maybe.."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "Foreigner - Urgent",
-        "h2": "עיבוד ושירה: אריה.ט. על פרוטי 10/2019",
-        "mime_type": "video/mp4",
-        "width": 320,
-        "height": 240,
-        "GId1": "1oO6dl_W-ULoGWIW-YKEveDCrFYC1XsCI",
-        "GId": "/MM/FLStudio/Foreigner - Urgent 02.04.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 74.881877,
-                "text": "mixed with: Its Only Dreams (Psy Progressive Trance Mix 2013 By Space Noise)"
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "לא אני- מעבר",
+            "h2": "נגינה ועיבוד: דורון.י. גירסת מצגת פרוטי 3/2019",
+            "mime_type": "video/mp4",
+            "width": 700,
+            "height": 416,
+            "GId1": "1fAQ2XJHeJxxpg5_qifJWCXggj8636XWM",
+            "GId": "/MM/FLStudio/LoAni%2001.01.mp4",
+            "start_time": null,
+            "floating_msg": {
+                "msg": "ניגן: דורון.י. שינה והציג: אריה.ט",
+                "x": 145,
+                "y": 158
             },
-            {
-                "time": 159.812334,
-                "text": "סיום אנסטרומנטלי"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "מקיץ אל חלום",
-        "h2": "שינוי מילים ושירה: אריה.ט. על פרוטי 3/2009",
-        "mime_type": "video/mp4",
-        "width": 868,
-        "height": 612,
-        "GId1": "1P9qvLXMmqy9H97Z9O-x86kV-z1hTy2hW",
-        "GId": "/MM/FLStudio/Mekitz sbttls6.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 205.652546,
-                "text": "סיום"
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "מישהו",
-        "h2": "מילים: אהוד מנור. לחן: מתי כספי ניגן: דורון.י. עיבד ושר: אריה.ט. 11/2020",
-        "mime_type": "video/mp4",
-        "width": 648,
-        "height": 524,
-        "GId": "/MM/FLStudio/Mishehoo 52.01~2.mp4",
-        "GId2": "",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [
-            {
-                "time": 61.67019,
-                "text": "אנו נפגש בסוף דרכים ושאלות..."
-            }
-        ],
-        "cat_path_str": null
-    },
-    {
-        "h1": "מישהו",
-        "h2": "מילים: אהוד מנור. לחן: מתי כספי ניגן: דורון.י. עיבד ושר: אריה.ט. 12/2019",
-        "mime_type": "video/mp4",
-        "width": 720,
-        "height": 464,
-        "GId": "/MM/FLStudio/mishehoo 05.05.mp4",
-        "GId1": "1vZEJkRLBQc-4Q2cinAgbBHswABXjrJBf",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "מישהו - אימפרוביזציה",
-        "h2": "מילים: אהוד מנור. לחן: מתי כספי עיבד וניגן: דורון.י. שינה ושר: אריה.ט. 12/2019",
-        "mime_type": "video/mp4",
-        "width": 460,
-        "height": 524,
-        "GId": "/MM/FLStudio/Mishehoo 04.05 01.02 subtitled.mp4",
-        "GId1": "17Gm6gqe_mDHyzGtegL5-3h2ijhrzAsyr",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "הללויה",
-        "h2": "ניגן: דורון.י. שר: אריה.ט. 12/2019",
-        "mime_type": "video/mp4",
-        "width": 464,
-        "height": 348,
-        "GId": "/MM/FLStudio/Haleluya%2003.05.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    },
-    {
-        "h1": "ציטוטים מאמרותיו של גראוצ'ו מרקס",
-        "h2": "מציג ומקריא: אריה.ט. 4/2020",
-        "mime_type": "video/mp4",
-        "width": 900,
-        "height": 800,
-        "GId": "/MM/FLStudio/Groucho Marx Quotes with Hebrew subtitles.mp4",
-        "start_time": null,
-        "floating_msg": {},
-        "time_marks": [],
-        "cat_path_str": null
-    }
-]
+            "time_marks": [
+                {
+                    "time": 88.5,
+                    "text": "ארפג'יו"
+                },
+                {
+                    "time": 132.1,
+                    "text": "סיום דרמטי"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "לא אני- מעבר - דגש תופים",
+            "h2": "נגינה ועיבוד: דורון.י. גירסת מצגת פרוטי 3/2019",
+            "mime_type": "video/mp4",
+            "width": 864,
+            "height": 420,
+            "GId": "/MM/FLStudio/1903312247 Doron Take3 Left, Take4 Right 01.01.mp4",
+            "start_time": null,
+            "floating_msg": {
+                "msg": "ניגן: דורון.י. שינה והציג: אריה.ט",
+                "x": 79,
+                "y": 136
+            },
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "לא אני - מעבר",
+            "h2": "נגינה ועיבוד: דורון.י. גירסת מצגת פרוטי 3/2019",
+            "mime_type": "video/mp4",
+            "width": 572,
+            "height": 644,
+            "GId1": "1WHFtifj0-BcaT3aOOZMag4pIrSrYMNc7",
+            "GId": "/MM/FLStudio/1904020638 Lo Ani ver.1.4 02.06.mp4",
+            "start_time": null,
+            "floating_msg": {
+                "msg": "ניגן: דורון.י. שינה והציג: אריה.ט",
+                "x": 173,
+                "y": 85
+            },
+            "time_marks": [
+                {
+                    "time": 43.9,
+                    "text": "סוף דרמטי"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "לא אני- מעבר - Extreem variation",
+            "h2": "נגינה ועיבוד: דורון.י. גירסת מצגת פרוטי 3/2019",
+            "mime_type": "video/mp4",
+            "width": 1028,
+            "height": 376,
+            "GId1": "1y-NhEO_iMsBkG6AR9wDZjp3PFl-j7H8S",
+            "GId": "/MM/FLStudio/Lo Ani - Extreem Variation ver. 1.2 01.01.mp4",
+            "start_time": null,
+            "floating_msg": {
+                "msg": "ניגן: דורון.י. שינה והציג: אריה.ט",
+                "x": 41,
+                "y": 100
+            },
+            "time_marks": [
+                {
+                    "time": 90.5,
+                    "text": "סיום אקסטרים של דורון"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "לא אני - מעבר + קליפ של צביקה פיק",
+            "h2": "נגינה ועיבוד: דורון.י. גירסת מצגת פרוטי 3/2019",
+            "mime_type": "video/mp4",
+            "width": 320,
+            "height": 142,
+            "GId1": "1shssut_N-BO0uQjHdpMJSlfClmkwvwVN",
+            "GId": "/MM/FLStudio/LoAni%20-%20Zvika%20clip%2001.02.mp4",
+            "start_time": null,
+            "floating_msg": {
+                "msg": "ניגן: דורון.י. שינה והציג: אריה.ט",
+                "x": 140,
+                "y": 131
+            },
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "ביום לפני הגאולה",
+            "h2": "מילים: דניאל.ב. ואריה.ט. + כתוביות 6/2013",
+            "mime_type": "video/mp4",
+            "width": 800,
+            "height": 600,
+            "GId1": "1d-z2VnXmuYLEwhqA-H9CtesFElzVHDpU",
+            "GId": "/MM/FLStudio/TDBYC - trimmed 01 - sbttls 10.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 76,
+                    "text": "ביום לפני הגאולה"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Something Stupid",
+            "h2": "שרים: אני עם אחותי יפית.מ. 1/2008",
+            "mime_type": "video/mp4",
+            "width": 1004,
+            "height": 496,
+            "GId1": "1BHlYNDtZ812L9y5QdnGAeqzSuntGIDz-",
+            "GId": "/MM/FLStudio/16121720%20Something%20Stupid%2002.07%20-%20Yafit%20%26%20Aryeh.%20January%202008.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Something Stupid - 2nd voice",
+            "h2": "שרים: אני עם אחותי יפית.מ. 1/2008 הופק שוב ב-2/2020",
+            "mime_type": "video/mp4",
+            "width": 376,
+            "height": 476,
+            "GId1": "1DJsuhDzM6jL1u0b-KiIaiMcUTTgwMRau",
+            "GId": "/MM/FLStudio/Something Stupid - Yafit & Aryeh - Voices version.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 107.374186,
+                    "text": "מעבר"
+                },
+                {
+                    "time": 126.313505,
+                    "text": "יפית סולו"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "ואם השיר הזה נשמע לכם מוכר",
+            "h2": "נגינה ועיבוד: דורון.י. גירסת מצגת פרוטי 4/2019",
+            "mime_type": "video/mp4",
+            "width": 444,
+            "height": 564,
+            "GId": "/MM/FLStudio/And if this Song Sounds Familiar 02.03.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "אדון עולם",
+            "h2": "נגינה ועיבוד: שי.מ., דורון.י. ואריה.ט. על פרוטי 2008",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 1024,
+            "GId1": "1RjFAYXuOcAaE2HIEVnqY8PztFAj9jqZ9",
+            "GId": "/MM/FLStudio/AdonOlam.pps.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 77.7,
+                    "text": "התחלת השירה"
+                },
+                {
+                    "time": 166,
+                    "text": "מעבר תופים של דורון"
+                },
+                {
+                    "time": 222,
+                    "text": "Jean.M.J - Oxygene 8 - style"
+                },
+                {
+                    "time": 345,
+                    "text": "קטע הסיום"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Sorry",
+            "h2": "שינוי מילים ושירה: אריה.ט. על פרוטי 9/2019",
+            "mime_type": "video/mp4",
+            "width": 860,
+            "height": 516,
+            "GId1": "19yWx_zqovF9LAG1oh9_dQNt0DqNsnOew",
+            "GId": "/MM/FLStudio/Sorry%2004.04.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 76.5,
+                    "text": "but we can say.. Maybe.."
+                },
+                {
+                    "time": 133,
+                    "text": "but we can say.. Maybe.."
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "Foreigner - Urgent",
+            "h2": "עיבוד ושירה: אריה.ט. על פרוטי 10/2019",
+            "mime_type": "video/mp4",
+            "width": 320,
+            "height": 240,
+            "GId1": "1oO6dl_W-ULoGWIW-YKEveDCrFYC1XsCI",
+            "GId": "/MM/FLStudio/Foreigner - Urgent 02.04.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 74.881877,
+                    "text": "mixed with: Its Only Dreams (Psy Progressive Trance Mix 2013 By Space Noise)"
+                },
+                {
+                    "time": 159.812334,
+                    "text": "סיום אנסטרומנטלי"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "מקיץ אל חלום",
+            "h2": "שינוי מילים ושירה: אריה.ט. על פרוטי 3/2009",
+            "mime_type": "video/mp4",
+            "width": 868,
+            "height": 612,
+            "GId1": "1P9qvLXMmqy9H97Z9O-x86kV-z1hTy2hW",
+            "GId": "/MM/FLStudio/Mekitz sbttls6.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 205.652546,
+                    "text": "סיום"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "מישהו",
+            "h2": "מילים: אהוד מנור. לחן: מתי כספי ניגן: דורון.י. עיבד ושר: אריה.ט. 11/2020",
+            "mime_type": "video/mp4",
+            "width": 648,
+            "height": 524,
+            "GId": "/MM/FLStudio/Mishehoo 52.01~2.mp4",
+            "GId2": "",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [
+                {
+                    "time": 61.67019,
+                    "text": "אנו נפגש בסוף דרכים ושאלות..."
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "מישהו",
+            "h2": "מילים: אהוד מנור. לחן: מתי כספי ניגן: דורון.י. עיבד ושר: אריה.ט. 12/2019",
+            "mime_type": "video/mp4",
+            "width": 720,
+            "height": 464,
+            "GId": "/MM/FLStudio/mishehoo 05.05.mp4",
+            "GId1": "1vZEJkRLBQc-4Q2cinAgbBHswABXjrJBf",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "מישהו - אימפרוביזציה",
+            "h2": "מילים: אהוד מנור. לחן: מתי כספי עיבד וניגן: דורון.י. שינה ושר: אריה.ט. 12/2019",
+            "mime_type": "video/mp4",
+            "width": 460,
+            "height": 524,
+            "GId": "/MM/FLStudio/Mishehoo 04.05 01.02 subtitled.mp4",
+            "GId1": "17Gm6gqe_mDHyzGtegL5-3h2ijhrzAsyr",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "הללויה",
+            "h2": "ניגן: דורון.י. שר: אריה.ט. 12/2019",
+            "mime_type": "video/mp4",
+            "width": 464,
+            "height": 348,
+            "GId": "/MM/FLStudio/Haleluya%2003.05.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        },
+        {
+            "h1": "ציטוטים מאמרותיו של גראוצ'ו מרקס",
+            "h2": "מציג ומקריא: אריה.ט. 4/2020",
+            "mime_type": "video/mp4",
+            "width": 900,
+            "height": 800,
+            "GId": "/MM/FLStudio/Groucho Marx Quotes with Hebrew subtitles.mp4",
+            "start_time": null,
+            "floating_msg": {},
+            "time_marks": [],
+            "cat_path_str": null
+        }
+    ]
+}

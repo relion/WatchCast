@@ -1,554 +1,560 @@
-[
-  {
-    "h1": "React Native Tutorial for Beginners - Build a React Native App [2020]",
-    "h2": "by Mosh Hamedani. time-marked by Aryeh.T",
-    "header_div": "on Youtube: <a href='https://www.youtube.com/watch?v=0-S5a0eXPoc' target='_blank'>https://www.youtube.com/watch?v=0-S5a0eXPoc</a>",
-    "mime_type": "video/mp4",
-    "width": 1920,
-    "height": 1080,
-    "GId2": "1Fl0yOVleX3vi6KuhBqsrdl_6NFawr2ur",
-    "GId1": "/MM/$videos/$dev/React Tutorial - Learn React - React Crash Course [2019].mp4",
-    "GId": "/MM/$videos/$dev/React Native Tutorial for Beginners - Build a React Native App [2020].mp4",
-    "start_time": null,
-    "floating_msg": null,
-    "time_marks": [
-      {
-        "time": 11,
-        "text": "Introduction"
-      },
-      {
-        "time": 140,
-        "text": "Prerequisites"
-      },
-      {
-        "time": 178,
-        "text": "What is React Native?"
-      },
-      {
-        "time": 273,
-        "text": "Expo"
-      },
-      {
-        "time": 379,
-        "text": "Setting up the development environment "
-      },
-      {
-        "time": 557,
-        "text": "Your First React Native App"
-      },
-      {
-        "time": 878,
-        "text": "Running on an iOS simulator"
-      },
-      {
-        "time": 1082,
-        "text": "Running on an Android emulator"
-      },
-      {
-        "time": 1608,
-        "text": "Running on a physical device"
-      },
-      {
-        "time": 1674,
-        "text": "Logging"
-      },
-      {
-        "time": 1756,
-        "text": "Debugging with Chrome"
-      },
-      {
-        "time": 2067,
-        "text": "Debugging in VSCode"
-      },
-      {
-        "time": 2499,
-        "text": "Publishing"
-      },
-      {
-        "time": 2790,
-        "text": "Fundamental Concepts"
-      },
-      {
-        "time": 2900,
-        "text": "View"
-      },
-      {
-        "time": 3068,
-        "text": "Text"
-      },
-      {
-        "time": 3230,
-        "text": "Image"
-      },
-      {
-        "time": 3565,
-        "text": "Touchables"
-      },
-      {
-        "time": 3861,
-        "text": "Button"
-      },
-      {
-        "time": 3961,
-        "text": "Alert"
-      },
-      {
-        "time": 4195,
-        "text": "StyleSheet"
-      },
-      {
-        "time": 4489,
-        "text": "Platform-specific code"
-      },
-      {
-        "time": 4686,
-        "text": "Layouts"
-      },
-      {
-        "time": 4723,
-        "text": "Dimensions"
-      },
-      {
-        "time": 4942,
-        "text": "Detecting orientation changes"
-      },
-      {
-        "time": 5259,
-        "text": "Flexbox"
-      },
-      {
-        "time": 5456,
-        "text": "flexDirection"
-      },
-      {
-        "time": 5568,
-        "text": "justifyContent, alignItems and alignSelf "
-      },
-      {
-        "time": 5842,
-        "text": "flexWrap and alignContent"
-      },
-      {
-        "time": 6022,
-        "text": "flexBasis, flexGrow and flexShrink "
-      },
-      {
-        "time": 6187,
-        "text": "Absolute and Relative Positioning "
-      },
-      {
-        "time": 6359,
-        "text": "Exercises"
-      },
-      {
-        "time": 6418,
-        "text": "Welcome Screen"
-      },
-      {
-        "time": 7075,
-        "text": "View Image Screen"
-      },
-      {
-        "time": 7371,
-        "text": "Refactoring"
-      }
-    ],
-    "cat_path_str": null
-  },
-  {
-    "h1": "React Tutorial - React Crash Course [2019]",
-    "h2": "by Mosh Hamedani. time-marked by Aryeh.T",
-    "header_div": "on Youtube: <a href='https://www.youtube.com/watch?v=Ke90Tje7VS0' target='_blank'>https://www.youtube.com/watch?v=Ke90Tje7VS0</a></br>Source-code on github: <a href='https://github.com/yangricardo/react-crash-course-mosh' target='_blank'>https://github.com/yangricardo/react-crash-course-mosh</a>",
-    "mime_type": "video/mp4",
-    "width": 1920,
-    "height": 1080,
-    "GId2": "1Fl0yOVleX3vi6KuhBqsrdl_6NFawr2ur",
-    "GId": "/MM/$videos/$dev/React Tutorial - Learn React - React Crash Course [2019].mp4",
-    "start_time": null,
-    "floating_msg": null,
-    "time_marks": [
-      {
-        "time": 0,
-        "text": "1. Introduction"
-      },
-      {
-        "time": 74,
-        "text": "2. What is React"
-      },
-      {
-        "time": 348,
-        "text": "3. Setting Up the Development Environment"
-      },
-      {
-        "time": 567,
-        "text": "4. Your First React App"
-      },
-      {
-        "time": 963,
-        "text": "5. Hello World"
-      },
-      {
-        "time": 1346,
-        "text": "6. Components"
-      },
-      {
-        "time": 1446,
-        "text": "7. Setting Up the Project"
-      },
-      {
-        "time": 1575,
-        "text": "8. Your First React Component"
-      },
-      {
-        "time": 1898,
-        "text": "9. Specifying Children"
-      },
-      {
-        "time": 2156,
-        "text": "10. Embedding Expressions"
-      },
-      {
-        "time": 2449,
-        "text": "11. Setting Attributes"
-      },
-      {
-        "time": 2796,
-        "text": "12. Rendering Classes Dynamically"
-      },
-      {
-        "time": 3057,
-        "text": "13. Rendering Lists"
-      },
-      {
-        "time": 3298,
-        "text": "14. Conditional Rendering"
-      },
-      {
-        "time": 3664,
-        "text": "15. Handling Events"
-      },
-      {
-        "time": 3836,
-        "text": "16. Binding Event Handlers"
-      },
-      {
-        "time": 4114,
-        "text": "17. Updating the State"
-      },
-      {
-        "time": 4251,
-        "text": "18. What Happens When State Changes"
-      },
-      {
-        "time": 4378,
-        "text": "19. Passing Event Arguments"
-      },
-      {
-        "time": 4565.76062,
-        "text": "Summary"
-      },
-      {
-        "time": 4651,
-        "text": "20. Composing Components"
-      },
-      {
-        "time": 4878,
-        "text": "21. Passing Data to Components"
-      },
-      {
-        "time": 5071,
-        "text": "22. Passing Children"
-      },
-      {
-        "time": 5264,
-        "text": "23. Debugging React Apps"
-      },
-      {
-        "time": 5515,
-        "text": "24. Props vs State"
-      },
-      {
-        "time": 5662,
-        "text": "25. Raising and Handling Events"
-      },
-      {
-        "time": 5956,
-        "text": "26. Updating the State"
-      },
-      {
-        "time": 6237,
-        "text": "27. Single Source of Truth"
-      },
-      {
-        "time": 6475,
-        "text": "28. Removing the Local State"
-      },
-      {
-        "time": 6884,
-        "text": "29. Multiple Components in Sync"
-      },
-      {
-        "time": 7239,
-        "text": "30. Lifting the State Up"
-      },
-      {
-        "time": 7578,
-        "text": "31. Stateless Functional Components"
-      },
-      {
-        "time": 7729,
-        "text": "32. Destructuring Arguments"
-      },
-      {
-        "time": 7852,
-        "text": "33. Lifecycle Hooks"
-      },
-      {
-        "time": 7952,
-        "text": "34. Mounting Phase"
-      },
-      {
-        "time": 8289,
-        "text": "35. Updating Phase"
-      },
-      {
-        "time": 8551,
-        "text": "36. Unmounting Phase"
-      }
-    ],
-    "cat_path_str": null
-  },
-  {
-    "h1": "React <u>Native</u> Crash Course [2020]",
-    "h2": "by <a href='https://linode.com/traversy' target='_blank'>Linode Hosting</a>. time-marked by Aryeh.T",
-    "header_div": "on Youtube: <a href='https://www.youtube.com/watch?v=Hf4MJH0jDb4' target='_blank'>https://www.youtube.com/watch?v=Hf4MJH0jDb4</a></br>This course talks about what React Native is and get setup, look at some of the built in components and build a small shopping list app. See: <a href='https://reactnative.dev/' target='_blank'>React Native official Site</a>",
-    "mime_type": "video/mp4",
-    "width": 1920,
-    "height": 1080,
-    "GId2": "15-mXtPnXbaiKGTc4vOQWc7fseLrTgn2r",
-    "GId": "/MM/$videos/$dev/React Native Crash Course 2020.mp4",
-    "start_time": null,
-    "floating_msg": null,
-    "time_marks": [
-      {
-        "time": 75.496618,
-        "text": "What is React Native? and it's advantage"
-      },
-      {
-        "time": 176.793956,
-        "text": "Requirements (skip)"
-      },
-      {
-        "time": 226.36833,
-        "text": "React Native Components"
-      },
-      {
-        "time": 305.52552,
-        "text": "React Docs choosing react-native-cli way"
-      },
-      {
-        "time": 391.491334,
-        "text": "Setup the Emulator for Android"
-      },
-      {
-        "time": 492.146411,
-        "text": "installation for iOS (skip)"
-      },
-      {
-        "time": 524.081451,
-        "text": "Install react-native-cli"
-      },
-      {
-        "time": 568.346038,
-        "text": "Initialize an Application"
-      },
-      {
-        "time": 722.039016,
-        "text": "Run the Application"
-      },
-      {
-        "time": 2200.663095,
-        "text": "Icon"
-      },
-      {
-        "time": 2415.252716,
-        "text": "Add button"
-      },
-      {
-        "time": 2944.716839,
-        "text": "Alert"
-      },
-      {
-        "time": 3028.416083,
-        "text": "Conclussions"
-      }
-    ],
-    "cat_path_str": null
-  },
-  {
-    "h1": "SQL vs NoSQL or MySQL vs MongoDB",
-    "h2": "by Academind. time-marked by Aryeh.T",
-    "header_div": "on Youtube: <a href='https://www.youtube.com/watch?v=ZS_kXvOeQ5Y' target='_blank'>https://www.youtube.com/watch?v=ZS_kXvOeQ5Y</a>",
-    "mime_type": "video/mp4",
-    "width": 1920,
-    "height": 1080,
-    "GId": "/MM/$videos/$dev/SQL vs NoSQL or MySQL vs MongoDB.mp4",
-    "start_time": null,
-    "floating_msg": null,
-    "time_marks": [
-      {
-        "time": 36,
-        "text": "SQL"
-      },
-      {
-        "time": 540,
-        "text": "NoSQL"
-      },
-      {
-        "time": 793,
-        "text": "Differences"
-      },
-      {
-        "time": 902.430905,
-        "text": "Scaling - NoSQL is better!"
-      }
-    ],
-    "cat_path_str": null
-  },
-  {
-    "h1": "MongoDB Tutorial for Beginners",
-    "h2": "in 90 Minutes",
-    "header_div": "on Youtube: <a href='https://www.youtube.com/watch?v=waN5-o1quks' target='_blank'>https://www.youtube.com/watch?v=waN5-o1quks</a>",
-    "mime_type": "video/mp4",
-    "width": 1280,
-    "height": 692,
-    "GId": "/MM/$videos/$dev/MongoDB Tutorial for Beginners In 90 Minutes.mp4",
-    "start_time": null,
-    "floating_msg": null,
-    "time_marks": [
-      {
-        "time": 128.222287,
-        "text": "MongoDB vs. SQL"
-      },
-      {
-        "time": 223.035435,
-        "text": "install MongoDB"
-      },
-      {
-        "time": 673.443543,
-        "text": "install MongoChef - a graphical tool"
-      },
-      {
-        "time": 1021.230808,
-        "text": "use MongoChef"
-      },
-      {
-        "time": 1184.622174,
-        "text": "Create Database and Drop Database"
-      },
-      {
-        "time": 1575.021507,
-        "text": "Create Collection and Drop Collection"
-      },
-      {
-        "time": 1829.665078,
-        "text": "Insert Documents"
-      },
-      {
-        "time": 1898.271804,
-        "text": "what is json?"
-      },
-      {
-        "time": 1979.265323,
-        "text": "continue..."
-      },
-      {
-        "time": 2132.961498,
-        "text": "Query Documents"
-      },
-      {
-        "time": 2622.218944,
-        "text": "Query Documents - AND OR Condition"
-      },
-      {
-        "time": 2969.989195,
-        "text": "MongoDB Update Document"
-      },
-      {
-        "time": 3542.521701,
-        "text": "MongoDB Delete Document"
-      },
-      {
-        "time": 3824.83716,
-        "text": "MongoDB Projection"
-      },
-      {
-        "time": 4004.844547,
-        "text": "Using Sort Skip and Limit in MongoDB"
-      },
-      {
-        "time": 4302.191367,
-        "text": "MongoDB Indexing"
-      },
-      {
-        "time": 4769.25772,
-        "text": "MongoDB Aggregation"
-      },
-      {
-        "time": 5170.012355,
-        "text": "MongoDB BackUp and Restore"
-      }
-    ],
-    "cat_path_str": null
-  },
-  {
-    "h1": "MongoDB Crash Course 2019",
-    "h2": "in 36 Minutes",
-    "header_div": "on Youtube: <a href='https://www.youtube.com/watch?v=-56x56UppqQ' target='_blank'>https://www.youtube.com/watch?v=-56x56UppqQ</a>",
-    "mime_type": "video/mp4",
-    "width": 1920,
-    "height": 1080,
-    "GId": "/MM/$videos/$dev/MongoDB Crash Course 2019.mp4",
-    "start_time": null,
-    "floating_msg": null,
-    "time_marks": [
-      {
-        "time": 221.377449,
-        "text": "Installation"
-      },
-      {
-        "time": 284.998636,
-        "text": "on Mac"
-      },
-      {
-        "time": 350.577049,
-        "text": "Compass - a usefull Local GUI Application"
-      },
-      {
-        "time": 464.390083,
-        "text": "back to the Cmd"
-      },
-      {
-        "time": 1325.893349,
-        "text": "Sub-Documents"
-      },
-      {
-        "time": 1620.798929,
-        "text": "greater/less/equal/not equal than.."
-      },
-      {
-        "time": 1754.232167,
-        "text": "using Compass"
-      },
-      {
-        "time": 1815.292696,
-        "text": "Atlas - a Cloud mongoDB and browser GUI"
-      },
-      {
-        "time": 2181.327254,
-        "text": "End summary"
-      }
-    ],
-    "cat_path_str": null
-  }
-]
+{
+    "title": "React & MongoDB tutorials — time-marked by Aryeh.T",
+    "lang": "en",
+    "dir": "ltr",
+    "description": "React, React Native, and MongoDB video tutorials with chapter time marks.",
+    "videos": [
+        {
+            "h1": "React Native Tutorial for Beginners - Build a React Native App [2020]",
+            "h2": "by Mosh Hamedani. time-marked by Aryeh.T",
+            "header_div": "on Youtube: <a href='https://www.youtube.com/watch?v=0-S5a0eXPoc' target='_blank'>https://www.youtube.com/watch?v=0-S5a0eXPoc</a>",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId2": "1Fl0yOVleX3vi6KuhBqsrdl_6NFawr2ur",
+            "GId1": "/MM/$videos/$dev/React Tutorial - Learn React - React Crash Course [2019].mp4",
+            "GId": "/MM/$videos/$dev/React Native Tutorial for Beginners - Build a React Native App [2020].mp4",
+            "start_time": null,
+            "floating_msg": null,
+            "time_marks": [
+                {
+                    "time": 11,
+                    "text": "Introduction"
+                },
+                {
+                    "time": 140,
+                    "text": "Prerequisites"
+                },
+                {
+                    "time": 178,
+                    "text": "What is React Native?"
+                },
+                {
+                    "time": 273,
+                    "text": "Expo"
+                },
+                {
+                    "time": 379,
+                    "text": "Setting up the development environment "
+                },
+                {
+                    "time": 557,
+                    "text": "Your First React Native App"
+                },
+                {
+                    "time": 878,
+                    "text": "Running on an iOS simulator"
+                },
+                {
+                    "time": 1082,
+                    "text": "Running on an Android emulator"
+                },
+                {
+                    "time": 1608,
+                    "text": "Running on a physical device"
+                },
+                {
+                    "time": 1674,
+                    "text": "Logging"
+                },
+                {
+                    "time": 1756,
+                    "text": "Debugging with Chrome"
+                },
+                {
+                    "time": 2067,
+                    "text": "Debugging in VSCode"
+                },
+                {
+                    "time": 2499,
+                    "text": "Publishing"
+                },
+                {
+                    "time": 2790,
+                    "text": "Fundamental Concepts"
+                },
+                {
+                    "time": 2900,
+                    "text": "View"
+                },
+                {
+                    "time": 3068,
+                    "text": "Text"
+                },
+                {
+                    "time": 3230,
+                    "text": "Image"
+                },
+                {
+                    "time": 3565,
+                    "text": "Touchables"
+                },
+                {
+                    "time": 3861,
+                    "text": "Button"
+                },
+                {
+                    "time": 3961,
+                    "text": "Alert"
+                },
+                {
+                    "time": 4195,
+                    "text": "StyleSheet"
+                },
+                {
+                    "time": 4489,
+                    "text": "Platform-specific code"
+                },
+                {
+                    "time": 4686,
+                    "text": "Layouts"
+                },
+                {
+                    "time": 4723,
+                    "text": "Dimensions"
+                },
+                {
+                    "time": 4942,
+                    "text": "Detecting orientation changes"
+                },
+                {
+                    "time": 5259,
+                    "text": "Flexbox"
+                },
+                {
+                    "time": 5456,
+                    "text": "flexDirection"
+                },
+                {
+                    "time": 5568,
+                    "text": "justifyContent, alignItems and alignSelf "
+                },
+                {
+                    "time": 5842,
+                    "text": "flexWrap and alignContent"
+                },
+                {
+                    "time": 6022,
+                    "text": "flexBasis, flexGrow and flexShrink "
+                },
+                {
+                    "time": 6187,
+                    "text": "Absolute and Relative Positioning "
+                },
+                {
+                    "time": 6359,
+                    "text": "Exercises"
+                },
+                {
+                    "time": 6418,
+                    "text": "Welcome Screen"
+                },
+                {
+                    "time": 7075,
+                    "text": "View Image Screen"
+                },
+                {
+                    "time": 7371,
+                    "text": "Refactoring"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "React Tutorial - React Crash Course [2019]",
+            "h2": "by Mosh Hamedani. time-marked by Aryeh.T",
+            "header_div": "on Youtube: <a href='https://www.youtube.com/watch?v=Ke90Tje7VS0' target='_blank'>https://www.youtube.com/watch?v=Ke90Tje7VS0</a></br>Source-code on github: <a href='https://github.com/yangricardo/react-crash-course-mosh' target='_blank'>https://github.com/yangricardo/react-crash-course-mosh</a>",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId2": "1Fl0yOVleX3vi6KuhBqsrdl_6NFawr2ur",
+            "GId": "/MM/$videos/$dev/React Tutorial - Learn React - React Crash Course [2019].mp4",
+            "start_time": null,
+            "floating_msg": null,
+            "time_marks": [
+                {
+                    "time": 0,
+                    "text": "1. Introduction"
+                },
+                {
+                    "time": 74,
+                    "text": "2. What is React"
+                },
+                {
+                    "time": 348,
+                    "text": "3. Setting Up the Development Environment"
+                },
+                {
+                    "time": 567,
+                    "text": "4. Your First React App"
+                },
+                {
+                    "time": 963,
+                    "text": "5. Hello World"
+                },
+                {
+                    "time": 1346,
+                    "text": "6. Components"
+                },
+                {
+                    "time": 1446,
+                    "text": "7. Setting Up the Project"
+                },
+                {
+                    "time": 1575,
+                    "text": "8. Your First React Component"
+                },
+                {
+                    "time": 1898,
+                    "text": "9. Specifying Children"
+                },
+                {
+                    "time": 2156,
+                    "text": "10. Embedding Expressions"
+                },
+                {
+                    "time": 2449,
+                    "text": "11. Setting Attributes"
+                },
+                {
+                    "time": 2796,
+                    "text": "12. Rendering Classes Dynamically"
+                },
+                {
+                    "time": 3057,
+                    "text": "13. Rendering Lists"
+                },
+                {
+                    "time": 3298,
+                    "text": "14. Conditional Rendering"
+                },
+                {
+                    "time": 3664,
+                    "text": "15. Handling Events"
+                },
+                {
+                    "time": 3836,
+                    "text": "16. Binding Event Handlers"
+                },
+                {
+                    "time": 4114,
+                    "text": "17. Updating the State"
+                },
+                {
+                    "time": 4251,
+                    "text": "18. What Happens When State Changes"
+                },
+                {
+                    "time": 4378,
+                    "text": "19. Passing Event Arguments"
+                },
+                {
+                    "time": 4565.76062,
+                    "text": "Summary"
+                },
+                {
+                    "time": 4651,
+                    "text": "20. Composing Components"
+                },
+                {
+                    "time": 4878,
+                    "text": "21. Passing Data to Components"
+                },
+                {
+                    "time": 5071,
+                    "text": "22. Passing Children"
+                },
+                {
+                    "time": 5264,
+                    "text": "23. Debugging React Apps"
+                },
+                {
+                    "time": 5515,
+                    "text": "24. Props vs State"
+                },
+                {
+                    "time": 5662,
+                    "text": "25. Raising and Handling Events"
+                },
+                {
+                    "time": 5956,
+                    "text": "26. Updating the State"
+                },
+                {
+                    "time": 6237,
+                    "text": "27. Single Source of Truth"
+                },
+                {
+                    "time": 6475,
+                    "text": "28. Removing the Local State"
+                },
+                {
+                    "time": 6884,
+                    "text": "29. Multiple Components in Sync"
+                },
+                {
+                    "time": 7239,
+                    "text": "30. Lifting the State Up"
+                },
+                {
+                    "time": 7578,
+                    "text": "31. Stateless Functional Components"
+                },
+                {
+                    "time": 7729,
+                    "text": "32. Destructuring Arguments"
+                },
+                {
+                    "time": 7852,
+                    "text": "33. Lifecycle Hooks"
+                },
+                {
+                    "time": 7952,
+                    "text": "34. Mounting Phase"
+                },
+                {
+                    "time": 8289,
+                    "text": "35. Updating Phase"
+                },
+                {
+                    "time": 8551,
+                    "text": "36. Unmounting Phase"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "React <u>Native</u> Crash Course [2020]",
+            "h2": "by <a href='https://linode.com/traversy' target='_blank'>Linode Hosting</a>. time-marked by Aryeh.T",
+            "header_div": "on Youtube: <a href='https://www.youtube.com/watch?v=Hf4MJH0jDb4' target='_blank'>https://www.youtube.com/watch?v=Hf4MJH0jDb4</a></br>This course talks about what React Native is and get setup, look at some of the built in components and build a small shopping list app. See: <a href='https://reactnative.dev/' target='_blank'>React Native official Site</a>",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId2": "15-mXtPnXbaiKGTc4vOQWc7fseLrTgn2r",
+            "GId": "/MM/$videos/$dev/React Native Crash Course 2020.mp4",
+            "start_time": null,
+            "floating_msg": null,
+            "time_marks": [
+                {
+                    "time": 75.496618,
+                    "text": "What is React Native? and it's advantage"
+                },
+                {
+                    "time": 176.793956,
+                    "text": "Requirements (skip)"
+                },
+                {
+                    "time": 226.36833,
+                    "text": "React Native Components"
+                },
+                {
+                    "time": 305.52552,
+                    "text": "React Docs choosing react-native-cli way"
+                },
+                {
+                    "time": 391.491334,
+                    "text": "Setup the Emulator for Android"
+                },
+                {
+                    "time": 492.146411,
+                    "text": "installation for iOS (skip)"
+                },
+                {
+                    "time": 524.081451,
+                    "text": "Install react-native-cli"
+                },
+                {
+                    "time": 568.346038,
+                    "text": "Initialize an Application"
+                },
+                {
+                    "time": 722.039016,
+                    "text": "Run the Application"
+                },
+                {
+                    "time": 2200.663095,
+                    "text": "Icon"
+                },
+                {
+                    "time": 2415.252716,
+                    "text": "Add button"
+                },
+                {
+                    "time": 2944.716839,
+                    "text": "Alert"
+                },
+                {
+                    "time": 3028.416083,
+                    "text": "Conclussions"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "SQL vs NoSQL or MySQL vs MongoDB",
+            "h2": "by Academind. time-marked by Aryeh.T",
+            "header_div": "on Youtube: <a href='https://www.youtube.com/watch?v=ZS_kXvOeQ5Y' target='_blank'>https://www.youtube.com/watch?v=ZS_kXvOeQ5Y</a>",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/$videos/$dev/SQL vs NoSQL or MySQL vs MongoDB.mp4",
+            "start_time": null,
+            "floating_msg": null,
+            "time_marks": [
+                {
+                    "time": 36,
+                    "text": "SQL"
+                },
+                {
+                    "time": 540,
+                    "text": "NoSQL"
+                },
+                {
+                    "time": 793,
+                    "text": "Differences"
+                },
+                {
+                    "time": 902.430905,
+                    "text": "Scaling - NoSQL is better!"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "MongoDB Tutorial for Beginners",
+            "h2": "in 90 Minutes",
+            "header_div": "on Youtube: <a href='https://www.youtube.com/watch?v=waN5-o1quks' target='_blank'>https://www.youtube.com/watch?v=waN5-o1quks</a>",
+            "mime_type": "video/mp4",
+            "width": 1280,
+            "height": 692,
+            "GId": "/MM/$videos/$dev/MongoDB Tutorial for Beginners In 90 Minutes.mp4",
+            "start_time": null,
+            "floating_msg": null,
+            "time_marks": [
+                {
+                    "time": 128.222287,
+                    "text": "MongoDB vs. SQL"
+                },
+                {
+                    "time": 223.035435,
+                    "text": "install MongoDB"
+                },
+                {
+                    "time": 673.443543,
+                    "text": "install MongoChef - a graphical tool"
+                },
+                {
+                    "time": 1021.230808,
+                    "text": "use MongoChef"
+                },
+                {
+                    "time": 1184.622174,
+                    "text": "Create Database and Drop Database"
+                },
+                {
+                    "time": 1575.021507,
+                    "text": "Create Collection and Drop Collection"
+                },
+                {
+                    "time": 1829.665078,
+                    "text": "Insert Documents"
+                },
+                {
+                    "time": 1898.271804,
+                    "text": "what is json?"
+                },
+                {
+                    "time": 1979.265323,
+                    "text": "continue..."
+                },
+                {
+                    "time": 2132.961498,
+                    "text": "Query Documents"
+                },
+                {
+                    "time": 2622.218944,
+                    "text": "Query Documents - AND OR Condition"
+                },
+                {
+                    "time": 2969.989195,
+                    "text": "MongoDB Update Document"
+                },
+                {
+                    "time": 3542.521701,
+                    "text": "MongoDB Delete Document"
+                },
+                {
+                    "time": 3824.83716,
+                    "text": "MongoDB Projection"
+                },
+                {
+                    "time": 4004.844547,
+                    "text": "Using Sort Skip and Limit in MongoDB"
+                },
+                {
+                    "time": 4302.191367,
+                    "text": "MongoDB Indexing"
+                },
+                {
+                    "time": 4769.25772,
+                    "text": "MongoDB Aggregation"
+                },
+                {
+                    "time": 5170.012355,
+                    "text": "MongoDB BackUp and Restore"
+                }
+            ],
+            "cat_path_str": null
+        },
+        {
+            "h1": "MongoDB Crash Course 2019",
+            "h2": "in 36 Minutes",
+            "header_div": "on Youtube: <a href='https://www.youtube.com/watch?v=-56x56UppqQ' target='_blank'>https://www.youtube.com/watch?v=-56x56UppqQ</a>",
+            "mime_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "GId": "/MM/$videos/$dev/MongoDB Crash Course 2019.mp4",
+            "start_time": null,
+            "floating_msg": null,
+            "time_marks": [
+                {
+                    "time": 221.377449,
+                    "text": "Installation"
+                },
+                {
+                    "time": 284.998636,
+                    "text": "on Mac"
+                },
+                {
+                    "time": 350.577049,
+                    "text": "Compass - a usefull Local GUI Application"
+                },
+                {
+                    "time": 464.390083,
+                    "text": "back to the Cmd"
+                },
+                {
+                    "time": 1325.893349,
+                    "text": "Sub-Documents"
+                },
+                {
+                    "time": 1620.798929,
+                    "text": "greater/less/equal/not equal than.."
+                },
+                {
+                    "time": 1754.232167,
+                    "text": "using Compass"
+                },
+                {
+                    "time": 1815.292696,
+                    "text": "Atlas - a Cloud mongoDB and browser GUI"
+                },
+                {
+                    "time": 2181.327254,
+                    "text": "End summary"
+                }
+            ],
+            "cat_path_str": null
+        }
+    ]
+}

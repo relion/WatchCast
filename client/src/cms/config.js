@@ -1,10 +1,4 @@
-/** URL slug → CMStudio JSON id (basename) + optional metadata. */
-import registry from "../../../shared/cmsPageRegistry.json";
-
-const CMS_SLUG_ALIASES = registry.slugAliases || {};
-const CMS_PAGE_META = registry.pageMeta || {};
-
-export const CMS_PAGES = CMS_PAGE_META;
+/** URL slug === CMStudio JSON basename under server/public/DATA/CMStudio/. */
 
 export function isValidCmsSlug(slug) {
   return (
@@ -16,21 +10,13 @@ export function isValidCmsSlug(slug) {
 
 export function resolveCmsPageId(slug) {
   if (!isValidCmsSlug(slug)) return null;
-  return CMS_SLUG_ALIASES[slug] ?? slug;
+  return slug;
 }
 
 export function getCmsPageConfig(slug) {
   const pageId = resolveCmsPageId(slug);
   if (!pageId) return null;
-  const override = CMS_PAGE_META[slug] || CMS_PAGE_META[pageId] || {};
-  return {
-    slug,
-    pageId,
-    title: override.title || pageId.replace(/_/g, " "),
-    lang: override.lang || "en",
-    dir: override.dir || "ltr",
-    description: override.description || "",
-  };
+  return { slug, pageId };
 }
 
 export const CMS_GOOGLE_CLIENT_ID =

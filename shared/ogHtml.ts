@@ -1,9 +1,16 @@
 import { createRequire } from "node:module";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import type { Request } from "express";
 
 const require = createRequire(import.meta.url);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const serverPublicDir = path.join(__dirname, "..", "server", "public");
+const cmsStudio = require("../server/cmsStudioPages.cjs") as {
+  cmsOgTitle: (serverPublicDir: string, slug: string) => string;
+  cmsSlugIsPublished: (serverPublicDir: string, slug: string) => boolean;
+};
 const cmsPages = require("./cmsPages.cjs") as {
-  cmsOgTitle: (slug: string) => string;
   resolveCmsPageId: (slug: string) => string | null;
 };
 
@@ -36,7 +43,10 @@ export function spaOgTitle(pathname: string, query: Request["query"]): string {
   if (/^\/cms\//i.test(pathname)) {
     const slug = pathname.replace(/^\/cms\/?/i, "").split("/")[0] || "";
     if (slug && cmsPages.resolveCmsPageId(slug)) {
-      return cmsPages.cmsOgTitle(slug);
+      if (!cmsStudio.cmsSlugIsPublished(serverPublicDir, slug)) {
+        return "CMS page not found | Watchcast";
+      }
+      return cmsStudio.cmsOgTitle(serverPublicDir, slug);
     }
     return "CMS page not found | Watchcast";
   }

@@ -7,20 +7,22 @@ import CmsVideoCard from "./CmsVideoCard";
 import { getCmsPageConfig, isValidCmsSlug } from "./config";
 import {
   CmStudioNotFoundError,
-  loadCmStudioVideos,
-  saveCmStudioVideos,
+  loadCmStudioPage,
+  saveCmStudioPage,
 } from "./cmStudioApi";
 import { cmsOperatorLog } from "./operatorLog";
 import { cmsLocalhostEditQuery } from "./authUtils";
+
 export default function CmsPage() {
   const { slug } = useParams();
-  const config = useMemo(
+  const routeConfig = useMemo(
     () => (slug ? getCmsPageConfig(slug) : null),
     [slug],
   );
-  const pageId = config?.pageId ?? null;
-  const slugValid = Boolean(slug && isValidCmsSlug(slug) && config);
+  const pageId = routeConfig?.pageId ?? null;
+  const slugValid = Boolean(slug && isValidCmsSlug(slug) && routeConfig);
 
+  const [pageMeta, setPageMeta] = useState(null);
   const [videos, setVideos] = useState([]);
   const [initialLoading, setInitialLoading] = useState(true);
   const [loadError, setLoadError] = useState(null);
@@ -32,10 +34,10 @@ export default function CmsPage() {
   const total = videos.length;
 
   useEffect(() => {
-    if (!config) return;
-    document.documentElement.lang = config.lang;
-    document.documentElement.dir = config.dir;
-    document.title = config.title;
+    if (!pageMeta) return;
+    document.documentElement.lang = pageMeta.lang;
+    document.documentElement.dir = pageMeta.dir;
+    document.title = pageMeta.title;
     const root = document.getElementById("root");
     if (root) {
       root.setAttribute(
@@ -51,9 +53,9 @@ export default function CmsPage() {
         );
       }
     };
-  }, [slug, config?.lang, config?.dir, config?.title]);
+  }, [slug, pageMeta?.lang, pageMeta?.dir, pageMeta?.title]);
 
-  const fetchVideos = useCallback(async () => {
+  const fetchPage = useCallback(async () => {
     if (!pageId) {
       setNotFound(true);
       return null;
@@ -61,7 +63,7 @@ export default function CmsPage() {
     setLoadError(null);
     setNotFound(false);
     try {
-      return await loadCmStudioVideos(pageId);
+      return await loadCmStudioPage(pageId);
     } catch (e) {
       if (e instanceof CmStudioNotFoundError) {
         setNotFound(true);
@@ -77,26 +79,28 @@ export default function CmsPage() {
     let cancelled = false;
     setInitialLoading(true);
     void (async () => {
-      const data = await fetchVideos();
+      const data = await fetchPage();
       if (cancelled) return;
       if (data) {
-        setVideos(data);
-        setAvailable(data.length);
+        setPageMeta(data.meta);
+        setVideos(data.videos);
+        setAvailable(data.videos.length);
       }
       setInitialLoading(false);
     })();
     return () => {
       cancelled = true;
     };
-  }, [pageId, fetchVideos]);
+  }, [pageId, fetchPage]);
 
-  const refreshVideos = useCallback(async () => {
-    const data = await fetchVideos();
+  const refreshPage = useCallback(async () => {
+    const data = await fetchPage();
     if (data) {
-      setVideos(data);
-      setAvailable(data.length);
+      setPageMeta(data.meta);
+      setVideos(data.videos);
+      setAvailable(data.videos.length);
     }
-  }, [fetchVideos]);
+  }, [fetchPage]);
 
   const onAuthChange = useCallback((p, mode) => {
     setProfile((prev) => {
@@ -114,10 +118,10 @@ export default function CmsPage() {
   }, []);
 
   const onSave = useCallback(async () => {
-    if (!config) return;
-    await saveCmStudioVideos(config.pageId, videos, profile?.email ?? null);
-    await refreshVideos();
-  }, [config, videos, profile, refreshVideos]);
+    if (!pageId || !pageMeta) return;
+    await saveCmStudioPage(pageId, pageMeta, videos, profile?.email ?? null);
+    await refreshPage();
+  }, [pageId, pageMeta, videos, profile, refreshPage]);
 
   const countLabel = useMemo(() => {
     return `${available}${available === total ? "" : ` / ${total}`} videos available.`;
@@ -127,9 +131,11 @@ export default function CmsPage() {
     return <CmsNotFound slug={slug} />;
   }
 
-  if (!config) {
+  if (!routeConfig) {
     return <CmsNotFound slug={slug} />;
   }
+
+  const pageLang = pageMeta?.lang ?? "en";
 
   return (
     <div className="cms-page">
@@ -141,7 +147,7 @@ export default function CmsPage() {
           onAuthChange={onAuthChange}
           onEditToggleAudit={(enabled) => {
             cmsOperatorLog(
-              config.pageId,
+              pageId,
               "cms_edit_mode_toggled",
               { enabled },
               profile?.email ?? null,
@@ -165,13 +171,13 @@ export default function CmsPage() {
                 item={item}
                 videoIndex={i}
                 editMode={editMode}
-                pageId={config.pageId}
+                pageId={pageId}
                 editorEmail={profile?.email ?? null}
                 videos={videos}
                 setVideos={setVideos}
                 onSave={onSave}
                 onFatalError={() => setAvailable((n) => Math.max(0, n - 1))}
-                pageLang={config.lang}
+                pageLang={pageLang}
                 cmsUrlSlug={slug}
               />
             ))}

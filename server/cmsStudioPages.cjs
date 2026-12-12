@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const cms = require("../shared/cmsPages.cjs");
+const { parseCmStudioDocument } = require("../shared/cmStudioDocument.cjs");
 
 function cmStudioDir(serverPublicDir) {
   return path.join(serverPublicDir, "DATA", "CMStudio");
@@ -35,12 +36,28 @@ function listCmStudioPageIds(serverPublicDir) {
     .filter((id) => cms.isValidCmsPageId(id));
 }
 
+function readCmStudioPage(serverPublicDir, pageId) {
+  const fp = cmStudioJsonPath(serverPublicDir, pageId);
+  if (!fp || !fs.existsSync(fp)) return null;
+  const raw = fs.readFileSync(fp, "utf8");
+  return parseCmStudioDocument(raw, pageId);
+}
+
+function getPageMetaForSlug(serverPublicDir, slug) {
+  const pageId = cms.resolveCmsPageId(slug);
+  if (!pageId) return null;
+  const doc = readCmStudioPage(serverPublicDir, pageId);
+  return doc?.meta ?? null;
+}
+
 function cmsLegacyRedirectSlugs(serverPublicDir) {
-  const slugs = new Set(listCmStudioPageIds(serverPublicDir));
-  for (const alias of Object.keys(cms.CMS_SLUG_ALIASES)) {
-    slugs.add(alias);
-  }
-  return [...slugs];
+  return listCmStudioPageIds(serverPublicDir);
+}
+
+function cmsOgTitle(serverPublicDir, slug) {
+  const meta = getPageMetaForSlug(serverPublicDir, slug);
+  if (!meta?.title) return "CMS | Watchcast";
+  return `${meta.title} | Watchcast`;
 }
 
 function cmsNotFoundHtml(slug) {
@@ -72,6 +89,9 @@ module.exports = {
   cmStudioJsonExists,
   cmsSlugIsPublished,
   listCmStudioPageIds,
+  readCmStudioPage,
+  getPageMetaForSlug,
   cmsLegacyRedirectSlugs,
   cmsNotFoundHtml,
+  cmsOgTitle,
 };

@@ -27,7 +27,7 @@ Use **`npm run dev`** (Vite HMR + Express on one port).
 
 Comments: `http://localhost:8089/comments?title=test_room`
 
-CMS (React SPA): `http://localhost:8089/cms/{slug}?edit=1` — one `server/public/DATA/CMStudio/{pageId}.json` per page; URL slug usually matches the JSON basename (aliases in `shared/cmsPageRegistry.json`, server helpers in `shared/cmsPages.cjs`). Unknown slugs → 404.
+CMS (React SPA): `http://localhost:8089/cms/{slug}?edit=1` — one `server/public/DATA/CMStudio/{slug}.json` per page (`title`, `lang`, `dir`, `description`, `videos[]`). Unknown slugs → 404.
 
 ## Production
 
