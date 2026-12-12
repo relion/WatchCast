@@ -1,16 +1,16 @@
 import { createRequire } from "node:module";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import type { Request } from "express";
 
-const require = createRequire(import.meta.url);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const serverPublicDir = path.join(__dirname, "..", "server", "public");
-const cmsStudio = require("../server/cmsStudioPages.cjs") as {
+/** Runtime paths from repo root (PM2/npm start cwd), not from bundled dist/index.js. */
+const projectRoot = process.cwd();
+const serverRequire = createRequire(path.join(projectRoot, "package.json"));
+const serverPublicDir = path.join(projectRoot, "server", "public");
+const cmsStudio = serverRequire("./server/cmsStudioPages.cjs") as {
   cmsOgTitle: (serverPublicDir: string, slug: string) => string;
   cmsSlugIsPublished: (serverPublicDir: string, slug: string) => boolean;
 };
-const cmsPages = require("./cmsPages.cjs") as {
+const cmsPages = serverRequire("./shared/cmsPages.cjs") as {
   resolveCmsPageId: (slug: string) => string | null;
 };
 
