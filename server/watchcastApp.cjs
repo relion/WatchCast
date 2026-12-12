@@ -522,7 +522,6 @@ http_server.get("/robots.txt", (req, res) => {
 http_server.get("/", function (req, res) {
   const homeCandidates = [
     path.join(__dirname, "home-page.html"),
-    path.join(projectRoot, "legacy", "frontend", "public", "home-page.html"),
     path.join(templatesDir, "pages", "home-page.html"),
   ];
   const filePath = homeCandidates.find((p) => fs.existsSync(p));

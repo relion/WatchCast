@@ -6,7 +6,7 @@ watchcast/
 ├── server/                 # Express + WebSocket + static CMS/DATA
 │   ├── index.ts            # Entry (dev: Vite middleware; prod: dist/public)
 │   ├── vite.ts             # HMR + static serving
-│   ├── watchcastApp.cjs    # API, WS, Mongo, legacy routes (CommonJS)
+│   ├── watchcastApp.cjs    # API, WS, Mongo, CMS redirects (CommonJS)
 │   ├── home-page.html      # Static bilingual homepage at /
 │   └── public/             # cms, DATA, etc.
 ├── shared/                 # Shared TS (e.g. OG HTML helpers)
@@ -14,9 +14,6 @@ watchcast/
 │   ├── index.js            # Bundled server
 │   └── public/             # Vite client build
 ├── MM/                     # Media files (MEDIA_DIR)
-├── legacy/                 # Archived frontend/ + backend/ (reference only)
-│   ├── frontend/           # Old CRA client
-│   └── backend/            # Old standalone Express app + public/ (duplicate of server/)
 └── package.json            # npm run dev | build | start
 ```
 

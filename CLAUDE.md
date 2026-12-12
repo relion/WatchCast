@@ -18,13 +18,12 @@ npm run server:pm2   # after build
 - `client/` — SPA (`/comments`, `/monitor`, `/tnc`)
 - `server/` — `index.ts`, `vite.ts`, `watchcastApp.cjs`, `home-page.html`, `public/` (cms, DATA)
 - `shared/` — shared TS utilities
-- `legacy/` — archived CRA `frontend/` and pre-Vite `backend/` (not used by `npm run dev`)
 
 Home `/` is static `server/home-page.html` (not React).
 
 ## Dev
 
-Use **`npm run dev`** only — do not rely on `legacy/backend/app.js` + `frontend/build` (no HMR).
+Use **`npm run dev`** (Vite HMR + Express on one port).
 
 Comments: `http://localhost:8089/comments?title=test_room`
 

@@ -28,7 +28,6 @@ yarn-error.log*
 /frontend/src/static/
 /frontend/build
 
-/legacy/backend/node_modules
 /frontend/src/pages/ZONE-TRAC-rotating-baseball/static/
 server/public/DATA/CMStudio/*old*.json
 

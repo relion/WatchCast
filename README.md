@@ -21,7 +21,7 @@ The home page (`/`) lists the main apps:
 
 **VPS deployment (install, PM2, Nginx, updates):** see [`DEPLOY-VPS.md`](DEPLOY-VPS.md).
 
-**Layout:** `client/` + `server/` + `shared/` (Vite + React 18, Express, WebSocket). Legacy CRA code may live under `legacy/`. Details: [`README-STRUCTURE.md`](README-STRUCTURE.md).
+**Layout:** `client/` + `server/` + `shared/` (Vite + React 18, Express, WebSocket). Details: [`README-STRUCTURE.md`](README-STRUCTURE.md).
 
 ## App snapshots
 

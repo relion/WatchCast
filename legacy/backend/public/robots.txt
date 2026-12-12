@@ -1,7 +1,0 @@
-# Allow Facebook's crawler to access the site for social sharing
-User-agent: facebookexternalhit
-Allow: /
-
-# Allow other crawlers
-User-agent: *
-Allow: /

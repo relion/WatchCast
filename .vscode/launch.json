@@ -42,17 +42,6 @@
       ]
     },
     {
-      "type": "node",
-      "request": "launch",
-      "name": "Legacy — legacy/backend/app.js",
-      "program": "${workspaceFolder}/legacy/backend/app.js",
-      "cwd": "${workspaceFolder}/legacy/backend",
-      "envFile": "${workspaceFolder}/.env",
-      "console": "internalConsole",
-      "internalConsoleOptions": "neverOpen",
-      "skipFiles": ["<node_internals>/**"]
-    },
-    {
       "type": "chrome",
       "request": "launch",
       "name": "Debug Client (Chrome)",
